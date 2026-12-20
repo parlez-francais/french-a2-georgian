@@ -19410,9 +19410,12 @@ function levelFor(xp){
    the segment end so the next phrase never bleeds in). If that path
    stays silent — as it did in the Muse iOS preview (WKWebView)
    while GitHub Pages played — it falls back to WebAudio decoded
-   buffers playing exactly [start, end] with sample-accurate
-   duration. If both fail, the learner sees a clear error message
-   instead of a silent button. */
+   buffers playing exactly [start, end] at the recording's native
+   rate: a buffer source cannot preserve pitch, so slowing it would
+   deepen Titouan's voice. The watchdog waits while a pack is still
+   loading (word/sentence packs are the largest) instead of
+   hijacking healthy-but-slow playback. If both fail, the learner
+   sees a clear error message instead of a silent button. */
 var audioEl=null, playToken=0, audioCtx=null, audioUnlocked=false;
 var audioBuffers={}, audioBufferOrder=[], audioBufferSeconds=0;
 var audioWarmQueue=[], audioWarmActive=0, audioWarmTimer=null;
@@ -19444,13 +19447,12 @@ function unlockAudio(){
 }
 document.addEventListener('pointerdown',unlockAudio,{passive:true});
 document.addEventListener('touchend',unlockAudio,{passive:true});
-function playbackRateFor(rate){
-  /* Recordings were made at speed 85; map the learner's speed choice
-     to a buffer rate (very slow / slow / normal). */
-  if(rate<=0.6)return 0.65;
-  if(rate<=0.9)return 0.88;
-  return 1.12;
-}
+/* No buffer-rate mapping on purpose: WebAudio buffer sources have
+   no pitch preservation, so any rate other than 1 changes the
+   voice itself (0.88 already drops it about two semitones). The
+   fallback therefore plays the recording exactly as recorded —
+   it was made slowly (speed 85) — and the learner's speed choice
+   is applied only on the pitch-preserving media-element path. */
 function loadPackBuffer(packId){
   var rec=audioBuffers[packId];
   if(rec&&rec.buffer){ touchBuffer(packId); return Promise.resolve(rec.buffer); }
@@ -19606,7 +19608,7 @@ function speak(fr,opts){
   var token=++playToken;
   var tapStarted=(window.performance&&performance.now)?performance.now():Date.now();
   var times=((opts.repeat!==undefined?opts.repeat:state.repeatTwice)?2:1);
-  var rate=playbackRateFor(opts.rate!==undefined?opts.rate:state.rate);
+  var rate=1; /* native rate only — see note above; never pitch-shift the voice */
   var mediaRate=(opts.rate!==undefined?opts.rate:state.rate)/0.85;
   stopCurrentSource();
   if(audioEl){ clearAudioTimers(audioEl); try{ audioEl.pause(); }catch(e){} }
@@ -19638,7 +19640,7 @@ function speak(fr,opts){
     setAudioState('playing',engine);
     if(state.loadingSpeaking===fr){ state.loadingSpeaking=null; refreshSpeaking(); }
   }
-  var mediaAudible=false, fallbackStarted=false, fallbackFailed=false;
+  var mediaAudible=false, fallbackStarted=false, fallbackFailed=false, mediaSuperseded=false;
   function fallbackToBuffer(){
     if(finished||playToken!==token||mediaAudible||fallbackStarted)return;
     fallbackStarted=true;
@@ -19646,7 +19648,11 @@ function speak(fr,opts){
     if(!ctx||typeof fetch==='undefined'){ fail(); return; }
     loadPackBuffer(packId).then(function(buffer){
       if(!finished&&playToken===token&&!mediaAudible){
-        if(audioEl){ try{ audioEl.pause(); }catch(e){} }
+        /* The buffer is about to speak: silence the media element
+           for good on this tap so the two paths can never overlap
+           as two offset voices. */
+        mediaSuperseded=true;
+        if(audioEl){ clearAudioTimers(audioEl); try{ audioEl.pause(); }catch(e){} }
         playBuffer(buffer);
       }
     }).catch(function(){
@@ -19662,7 +19668,7 @@ function speak(fr,opts){
     stopCurrentSource();
     var src=ctx.createBufferSource();
     src.buffer=buffer;
-    src.playbackRate.value=rate;
+    src.playbackRate.value=1; /* native rate: any other value pitch-shifts the voice */
     var gain=ctx.createGain();
     var dur=(end-start)/rate;
     var now=ctx.currentTime;
@@ -19713,7 +19719,7 @@ function speak(fr,opts){
       audio._stopPoll=setInterval(checkEnd,10);
     }
     function begin(){
-      if(finished||playToken!==token||seeked)return;
+      if(finished||playToken!==token||seeked||mediaSuperseded)return;
       seeked=true;
       try{ audio.defaultPlaybackRate=mediaRate; audio.playbackRate=mediaRate; audio.preservesPitch=true; }catch(e){}
       var p; try{ p=audio.play(); }catch(e){ fallbackToBuffer(); return; }
@@ -19735,7 +19741,11 @@ function speak(fr,opts){
     audio.addEventListener('seeked',onSeeked);
     audio.addEventListener('canplay',onCanPlay);
     audio.addEventListener('timeupdate',checkEnd);
-    audio.onplaying=function(){ if(playToken===token&&seeked){ mediaAudible=true; markPlaying('media'); armStop(); } };
+    audio.onplaying=function(){
+      if(playToken!==token)return;
+      if(mediaSuperseded){ try{ audio.pause(); }catch(e){} return; }
+      if(seeked){ mediaAudible=true; markPlaying('media'); armStop(); }
+    };
     audio.onended=function(){ if(playToken===token&&seeked)mediaFinish(); };
     audio.onerror=function(){
       if(finished||playToken!==token)return;
@@ -19743,7 +19753,7 @@ function speak(fr,opts){
       else { cleanup(); fallbackToBuffer(); }
     };
     function load(){
-      if(finished||playToken!==token)return;
+      if(finished||playToken!==token||mediaSuperseded)return;
       seeked=false;
       audio.src=packUrl(packId);
       audio.load();
@@ -19752,13 +19762,24 @@ function speak(fr,opts){
     }
     if(audio._packId===packId&&audio.readyState>=1&&audio.src){ seekAndPlay(); }
     else { audio._packId=packId; load(); }
-    /* Watchdog: if the media element has not become audible shortly
-       after the tap (Muse iOS preview silence), switch to WebAudio. */
-    setTimeout(function(){
-      if(finished||playToken!==token||mediaAudible)return;
-      if(seeked&&!audio.paused&&audio.currentTime>start+0.02){ mediaAudible=true; return; }
-      fallbackToBuffer();
-    },1600);
+    /* Watchdog: if the media element never becomes audible (Muse
+       iOS preview silence), switch to WebAudio. But word/sentence
+       packs are the largest files, so a healthy load on a slow
+       connection can take a few seconds: while the pack is still
+       loading, keep waiting for the pitch-preserving media path
+       instead of hijacking it. Only give up early when the element
+       should already be playing and is not, or on error; if the
+       buffer is already decoded, the fallback is instant anyway. */
+    var watchdogDeadline=Date.now()+((audioBuffers[packId]&&audioBuffers[packId].buffer)?2200:6500);
+    (function watchdog(){
+      setTimeout(function(){
+        if(finished||playToken!==token||mediaAudible||mediaSuperseded)return;
+        if(seeked&&!audio.paused&&audio.currentTime>start+0.02){ mediaAudible=true; return; }
+        var shouldBePlaying=seeked&&audio.readyState>=2&&audio.paused;
+        if(!audio.error&&!shouldBePlaying&&Date.now()<watchdogDeadline){ watchdog(); return; }
+        fallbackToBuffer();
+      },700);
+    })();
   }
   playMedia();
 }
