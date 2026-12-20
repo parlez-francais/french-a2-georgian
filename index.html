@@ -37,7 +37,7 @@
   --flag-blue-strong:rgba(0,85,164,.37);--flag-white-strong:rgba(245,247,255,.13);--flag-red-strong:rgba(239,65,53,.31);}
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scroll-padding-bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scroll-padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;color:var(--text);background-color:var(--bg);
   background-image:
     linear-gradient(180deg,transparent 0%,transparent 42%,var(--bg) 100%),
@@ -71,13 +71,19 @@ header.top{padding-top:26px}
 nav.tabs{display:none;gap:10px;margin-top:28px;flex-wrap:wrap}
 nav.tabs button{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:800;background:var(--surface);color:var(--dim);border:1px solid var(--border)}
 nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-main.wrap{padding-top:30px;padding-bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+main.wrap{padding-top:30px;padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #voice-audio{display:none}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--border);background:var(--surface);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 nav.bottom .grid{display:grid;grid-template-columns:repeat(6,1fr)}
 nav.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 11px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:var(--dim);white-space:nowrap}
 nav.bottom button[aria-current="page"]{color:var(--accent)}
+/* While the on-screen keyboard is up (a text field is focused), the fixed
+   bottom bar must go away entirely: iOS Safari anchors fixed elements to
+   the layout viewport, so the bar otherwise floats mid-screen above the
+   keyboard and leaves a smeared ghost strip under it. */
+body.kb-open nav.bottom{display:none}
+body.kb-open #toast{display:none!important}
 @media(min-width:640px){nav.tabs{display:flex}nav.bottom{display:none}main.wrap{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
 .stack>*+*{margin-top:18px}
 .home-stack>*+*,.dialogue-stack>*+*{margin-top:28px}
@@ -358,7 +364,7 @@ audio{max-width:100%}
 .unlock-label{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:11px}
 .unlock-label .ic{color:var(--accent)}
 .unlock-row{display:flex;gap:10px;flex-wrap:wrap}
-.unlock-row input{flex:1;min-width:210px;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text);font-size:16px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.unlock-row input{flex:1;min-width:210px;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text);font-size:16px;outline:none}
 .unlock-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
 .unlock-row input::placeholder{color:var(--dim)}
 .unlock-row .pill{padding:13px 22px}
@@ -21326,7 +21332,7 @@ function unlockFormHtml(){
   var h='<div class="unlock-box">';
   h+='<p class="unlock-label">'+icon('key',19)+t('haveCode')+'</p>';
   h+='<div class="unlock-row">';
-  h+='<input type="text" id="license-key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'">';
+  h+='<input type="text" id="license-key" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'">';
   h+='<button type="button" class="pill solid" data-action="unlock-course">'+t('unlockBtn')+'</button></div>';
   h+='<p id="unlock-status" class="dim unlock-status" role="status"></p></div>';
   return adminNote+h;
@@ -22451,6 +22457,44 @@ document.getElementById('settings-overlay').addEventListener('click',function(e)
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&document.getElementById('settings-overlay').classList.contains('open'))closeSettings();
+  if(e.key==='Enter'&&e.target&&e.target.id==='license-key'){ e.preventDefault(); verifyLicense(); }
+});
+
+/* On-screen keyboard handling: hide the fixed bottom bar while a text
+   field is focused (see body.kb-open in the CSS), and once the keyboard
+   has finished sliding up, ease the field into view only if it is
+   actually hidden behind the keyboard — never fight iOS's own scroll,
+   which is what made focusing the licence field feel laggy. */
+var kbScrollTimer=null;
+function isTextField(el){
+  if(!el)return false;
+  if(el.tagName==='TEXTAREA')return true;
+  if(el.tagName!=='INPUT')return false;
+  var type=(el.getAttribute('type')||'text').toLowerCase();
+  return type==='text'||type==='search'||type==='email'||type==='password'||type==='tel'||type==='url'||type==='number';
+}
+document.addEventListener('focusin',function(e){
+  if(!isTextField(e.target))return;
+  document.body.classList.add('kb-open');
+  var el=e.target;
+  clearTimeout(kbScrollTimer);
+  kbScrollTimer=setTimeout(function(){
+    if(document.activeElement!==el)return;
+    var vv=window.visualViewport;
+    var viewH=vv?vv.height:window.innerHeight;
+    var r=el.getBoundingClientRect();
+    if(r.bottom>viewH-16||r.top<8){
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+    }
+  },340);
+});
+document.addEventListener('focusout',function(e){
+  if(!isTextField(e.target))return;
+  clearTimeout(kbScrollTimer);
+  setTimeout(function(){
+    if(!isTextField(document.activeElement))document.body.classList.remove('kb-open');
+  },60);
 });
 
 render();
