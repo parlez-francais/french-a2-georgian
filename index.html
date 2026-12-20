@@ -18,19 +18,23 @@
   --border:#d5dcf2;--accent:#1e2a78;--on-accent:#ffffff;
   --coral:#d92d20;--coral-soft:#fde8e9;--mint:#0b7a6a;--mint-soft:#dcf3ee;
   --amber:#b96f04;--amber-soft:#fdf0d7;
+  --flag-blue:rgba(0,85,164,.11);--flag-white:rgba(255,255,255,.42);--flag-red:rgba(239,65,53,.09);
+  --flag-blue-strong:rgba(0,85,164,.27);--flag-white-strong:rgba(255,255,255,.55);--flag-red-strong:rgba(239,65,53,.23);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0d1126;--surface:#171d3d;--surface-2:#1f2750;--text:#f2f4ff;--dim:#aeb6d8;
   --border:#2b3468;--accent:#7d8ff5;--on-accent:#0d1126;--coral:#ff7a7e;--coral-soft:#3d1e2e;
-  --mint:#2fd3b8;--mint-soft:#123a36;--amber:#ffb63d;--amber-soft:#3d2f12;}
+  --mint:#2fd3b8;--mint-soft:#123a36;--amber:#ffb63d;--amber-soft:#3d2f12;
+  --flag-blue:rgba(0,85,164,.17);--flag-white:rgba(245,247,255,.055);--flag-red:rgba(239,65,53,.14);
+  --flag-blue-strong:rgba(0,85,164,.37);--flag-white-strong:rgba(245,247,255,.13);--flag-red-strong:rgba(239,65,53,.31);}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-body{margin:0;color:var(--text);
-  background:
-    linear-gradient(90deg,rgba(0,85,164,.10) 0%,rgba(0,85,164,.03) 30%,rgba(255,255,255,.05) 50%,rgba(239,65,53,.03) 70%,rgba(239,65,53,.10) 100%),
-    var(--bg);
-  background-attachment:fixed;
+body{margin:0;color:var(--text);background-color:var(--bg);
+  background-image:
+    linear-gradient(180deg,transparent 0%,transparent 42%,var(--bg) 100%),
+    linear-gradient(90deg,var(--flag-blue) 0%,var(--flag-blue) 26%,var(--flag-white) 40%,var(--flag-white) 60%,var(--flag-red) 74%,var(--flag-red) 100%);
+  background-size:100% 680px,100% 680px;background-repeat:no-repeat;
   font-family:"Noto Sans Georgian",system-ui,-apple-system,"Segoe UI",sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit;min-height:2.25rem}
@@ -39,16 +43,16 @@ img{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media(min-width:640px){.wrap{padding:0 28px}}
-header.top{padding-top:30px}
+header.top{padding-top:26px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brandrow{display:flex;align-items:center;gap:14px;min-width:0;flex:1;background-color:var(--surface);
-  background-image:linear-gradient(90deg,rgba(0,85,164,.20) 0%,rgba(0,85,164,.05) 32%,rgba(255,255,255,.06) 50%,rgba(239,65,53,.05) 68%,rgba(239,65,53,.20) 100%);border:1px solid var(--border);border-radius:26px;padding:14px 18px 14px 14px;box-shadow:0 10px 28px rgba(20,26,51,.08)}
-.logo-mark{flex:0 0 auto;width:58px;height:64px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none}
-.logo-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(37,99,235,.24))}
-.brand{font-size:clamp(20px,5.4vw,25px);font-weight:900;line-height:1.15;letter-spacing:-.01em;white-space:nowrap}
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0;flex:1;background:none;border:0;box-shadow:none;padding:2px 0}
+.logo-mark{flex:0 0 auto;width:56px;height:62px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none}
+.logo-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(37,99,235,.28))}
+.brand{font-size:clamp(23px,6.9vw,34px);font-weight:900;line-height:1.12;letter-spacing:-.015em;white-space:nowrap;background:none;border:0;padding:0}
+@media(min-width:480px){.brandrow{gap:16px}.logo-mark{width:68px;height:74px}.brand{font-size:34px}}
 .brand .red{color:var(--coral)}
-.brand small{display:block;margin-top:6px;font-size:15px;font-weight:650;line-height:1.4;color:var(--dim);white-space:nowrap}
-@media(min-width:640px){header.top{padding-top:36px}.brandrow{gap:18px;max-width:540px;padding:16px 24px 16px 18px}.logo-mark{width:72px;height:78px}.brand{font-size:29px}.brand small{font-size:15.5px}}
+.brand small{display:block;margin-top:5px;font-size:16px;font-weight:650;line-height:1.4;color:var(--dim);white-space:nowrap}
+@media(min-width:640px){header.top{padding-top:36px}.brandrow{gap:20px}.logo-mark{width:84px;height:92px}.brand{font-size:40px}.brand small{font-size:17px}}
 .speed{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .speed .lbl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--dim)}
 .seg{display:flex;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:4px}
@@ -273,13 +277,48 @@ audio{max-width:100%}
 .dv-people{background:linear-gradient(145deg,#0369a1,#2dd4bf)}
 .dv-home{background:linear-gradient(145deg,#7c2d12,#db2777)}
 .dv-default{background:linear-gradient(145deg,#1e3a8a,#7c3aed)}
-.price{border:2px solid var(--accent)}
-.price .amount{font-size:40px;font-weight:900;line-height:1}
-.price ul{margin:12px 0 0;padding-left:22px;font-size:17px;line-height:1.65}
+.price{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:30px;padding:26px 22px 24px;
+  background:linear-gradient(115deg,var(--flag-blue) 0%,transparent 38%,transparent 64%,var(--flag-red) 100%),linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface-2) 55%,var(--surface)));
+  box-shadow:0 10px 30px rgba(20,26,51,.08)}
+.price:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;opacity:.55;background:linear-gradient(90deg,#0055a4 0 33%,#f5f7ff 33% 66%,#ef4135 66% 100%)}
+@media(min-width:640px){.price{padding:32px 34px 30px}}
+.price-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
+.price-eyebrow{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:var(--coral-soft);color:var(--coral);padding:6px 13px;font-size:13.5px;font-weight:800;letter-spacing:.02em}
+.price-title{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.01em;margin-top:13px}
+.price-sub{margin-top:7px;font-size:16.5px;font-weight:600;line-height:1.55;color:var(--dim);max-width:34em}
+.price-amount{text-align:right;margin-left:auto}
+.price .amount{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.price-amount .once{display:block;margin-top:8px;font-size:14px;font-weight:800;color:var(--mint)}
+.price-amount .nosub{display:block;margin-top:2px;font-size:13.5px;font-weight:650;color:var(--dim)}
+@media(max-width:480px){.price-amount{text-align:left;margin-left:0}.price .amount{font-size:42px}.price-title{font-size:25px}}
+.price-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
+@media(min-width:760px){.price-list{grid-template-columns:1fr 1fr;gap:14px 30px}}
+.price-list li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px;line-height:1.55}
+.price-check{flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--mint-soft);color:var(--mint);display:flex;align-items:center;justify-content:center}
+.buy-btn{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;margin-top:24px;border-radius:999px;padding:17px 24px;
+  font-size:18px;font-weight:900;text-align:center;text-decoration:none;color:var(--on-accent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 86%,var(--coral)),var(--accent));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:filter .15s ease,transform .08s ease}
+.buy-btn:hover{filter:brightness(1.07)}
+.buy-btn:active{transform:scale(.99)}
+.buy-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media(max-width:480px){.buy-btn{font-size:17px;padding:15px 20px}}
+.price-note{display:flex;gap:11px;align-items:flex-start;margin-top:16px;font-size:15.5px;font-weight:600;line-height:1.6;color:var(--dim)}
+.price-note .note-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.unlock-box{margin-top:22px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.unlock-label{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:11px}
+.unlock-label .ic{color:var(--accent)}
+.unlock-row{display:flex;gap:10px;flex-wrap:wrap}
+.unlock-row input{flex:1;min-width:210px;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text);font-size:16px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.unlock-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.unlock-row input::placeholder{color:var(--dim)}
+.unlock-row .pill{padding:13px 22px}
+.unlock-status{margin-top:9px;font-weight:600}
+.unlock-status:empty{margin-top:0}
 .goalrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .goalrow .lbl{font-weight:800;color:var(--dim)}
 .save-note{border-radius:16px;background:var(--mint-soft);padding:12px;font-weight:600;line-height:1.55;margin-top:12px}
-.gearbtn{flex-shrink:0;width:50px;height:50px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--dim);display:flex;align-items:center;justify-content:center}
+.gearbtn{flex-shrink:0;align-self:flex-start;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--dim);display:flex;align-items:center;justify-content:center}
 .gearbtn:active{transform:scale(.95)}
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(5,8,25,.55);display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex}
@@ -484,7 +523,7 @@ var LESSONS = [
       {
         heading: "პირველი წინადადებები",
         body: [
-          "EPIDE-ში პირველ დღეს ამ წინადადებებს ბევრჯერ იტყვი. ისწავლე ზეპირად — მერე თავდაჯერებულად იგრძნობ თავს.",
+          "სასწავლო ცენტრში პირველ დღეს ამ წინადადებებს ბევრჯერ იტყვი. ისწავლე ზეპირად — მერე თავდაჯერებულად იგრძნობ თავს.",
         ],
         examples: [
           { fr: "Bonjour, je m'appelle Léo.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ლე-ო", ka: "გამარჯობა, მე ლეო მქვია." },
@@ -497,7 +536,7 @@ var LESSONS = [
       {
         heading: "tu თუ vous?",
         body: [
-          "ფრანგულში „შენ“ ორი სიტყვაა. tu — მეგობრებისთვის და შენი ასაკის ხალხისთვის. vous — უფროსებისთვის, მასწავლებლისთვის და უცნობებისთვის. EPIDE-ში პერსონალს ყოველთვის vous-ით მიმართე. მეგობრებთან — tu.",
+          "ფრანგულში „შენ“ ორი სიტყვაა. tu — მეგობრებისთვის და შენი ასაკის ხალხისთვის. vous — უფროსებისთვის, მასწავლებლისთვის და უცნობებისთვის. სასწავლო ცენტრში პერსონალს ყოველთვის vous-ით მიმართე. მეგობრებთან — tu.",
         ],
         table: {
           head: ["", "tu (შენ)", "vous (თქვენ)"],
@@ -947,7 +986,7 @@ var LESSONS = [
       },
       {
         heading: "devoir = ვალდებულება (უნდა)",
-        body: ["devoir წესებსა და მოვალეობაზეა: Je dois me lever à six heures — 6 საათზე უნდა ავდგე. EPIDE-ში ამ ზმნას ბევრჯერ გაიგონებ."],
+        body: ["devoir წესებსა და მოვალეობაზეა: Je dois me lever à six heures — 6 საათზე უნდა ავდგე. სასწავლო ცენტრში ამ ზმნას ბევრჯერ გაიგონებ."],
         table: {
           head: ["ვინ", "devoir", "იკითხება"],
           rows: [
@@ -1006,7 +1045,7 @@ var LESSONS = [
         ],
       },
       {
-        heading: "ერთი დღე EPIDE-ში",
+        heading: "ერთი დღე სასწავლო ცენტრში",
         body: ["მოუსმინე თითოეულ წინადადებას და ხმამაღლა გაიმეორე. მერე შენი დღე მოყევი იმავე სიტყვებით."],
         examples: [
           { fr: "D'abord, je me lève à six heures et demie.", pron: "და-ბორ ჟე მე ლევ ა სი-ზერ ე დე-მი", ka: "ჯერ 6:30-ზე ვდგები." },
@@ -1375,13 +1414,13 @@ var LESSONS = [
 ];
 
 
-// Everyday dialogues for life at EPIDE and in France.
+// Everyday dialogues for life at a training centre and in France.
 // A = the learner (you), B = the other person. Role-play mode hides your lines.
 var DIALOGUES = [
   {
     id: "first-day",
     title: "პირველი დღე ცენტრში",
-    place: "EPIDE — მიღება",
+    place: "სასწავლო ცენტრი — მიღება",
     image: "a1",
     lines: [
       { speaker: "B", name: "პერსონალი", fr: "Bonjour ! Bienvenue au centre. Comment vous appelez-vous ?", pron: "ბო(ნ)-ჟურ ბიე(ნ)-ვე-ნიუ ო სა(ნ)ტრ კო-მა(ნ) ვუ ზა-პლე ვუ", ka: "გამარჯობა! კეთილი იყოს თქვენი მობრძანება ცენტრში. რა გქვიათ?" },
@@ -1403,7 +1442,7 @@ var DIALOGUES = [
   {
     id: "canteen",
     title: "სასადილოში",
-    place: "EPIDE — სასადილო",
+    place: "სასწავლო ცენტრი — სასადილო",
     image: "cantine",
     lines: [
       { speaker: "B", name: "მზარეული", fr: "Bonjour ! Qu'est-ce que vous voulez aujourd'hui ?", pron: "ბო(ნ)-ჟურ კეს კე ვუ ვუ-ლე ო-ჟურ-დიუი", ka: "გამარჯობა! დღეს რა გნებავთ?" },
@@ -1425,7 +1464,7 @@ var DIALOGUES = [
   {
     id: "classroom",
     title: "საკლასო ოთახში",
-    place: "EPIDE — გაკვეთილი",
+    place: "სასწავლო ცენტრი — გაკვეთილი",
     image: "classroom",
     lines: [
       { speaker: "B", name: "მასწავლებელი", fr: "Bonjour à tous ! Ouvrez vos livres à la page dix.", pron: "ბო(ნ)-ჟურ ა ტუს უ-ვრე ვო ლივრ ა ლა პაჟ დის", ka: "გამარჯობა ყველას! გახსენით წიგნები მე-10 გვერდზე." },
@@ -1447,7 +1486,7 @@ var DIALOGUES = [
   {
     id: "nurse",
     title: "ექთანთან — ცუდად ვარ",
-    place: "EPIDE — სამედიცინო ოთახი",
+    place: "სასწავლო ცენტრი — სამედიცინო ოთახი",
     lines: [
       { speaker: "A", name: "მოსწავლე", fr: "Bonjour, excusez-moi. Je ne me sens pas bien.", pron: "ბო(ნ)-ჟურ ექს-კიუ-ზე მუა ჟე ნე მე სა(ნ) პა ბიე(ნ)", ka: "გამარჯობა, მაპატიეთ. კარგად არ ვგრძნობ თავს." },
       { speaker: "B", name: "ექთანი", fr: "Bonjour. Qu'est-ce qui ne va pas ?", pron: "ბო(ნ)-ჟურ კეს კი ნე ვა პა", ka: "გამარჯობა. რა გაწუხებთ?" },
@@ -1531,7 +1570,7 @@ var DIALOGUES = [
   {
     id: "friends-plans",
     title: "მეგობართან — გეგმები შაბათ-კვირას",
-    place: "EPIDE — დასვენების ოთახი",
+    place: "სასწავლო ცენტრი — დასვენების ოთახი",
     lines: [
       { speaker: "B", name: "მეგობარი", fr: "Salut Léo ! Ça va ? Qu'est-ce que tu fais ce week-end ?", pron: "სა-ლიუ ლე-ო სა ვა კეს კე ტიუ ფე სე უიკ-ენდ", ka: "სალამი, ლეო! როგორ ხარ? ამ შაბათ-კვირას რას აკეთებ?" },
       { speaker: "A", name: "მოსწავლე", fr: "Salut ! Ça va bien. Samedi, je vais faire du sport.", pron: "სა-ლიუ სა ვა ბიე(ნ) სამ-დი ჟე ვე ფერ დიუ სპორ", ka: "სალამი! კარგად ვარ. შაბათს სპორტს გავაკეთებ." },
@@ -1552,7 +1591,7 @@ var DIALOGUES = [
   {
     id: "sport",
     title: "სპორტდარბაზში",
-    place: "EPIDE — სპორტი",
+    place: "სასწავლო ცენტრი — სპორტი",
     image: "sport",
     lines: [
       { speaker: "B", name: "მწვრთნელი", fr: "Bonjour à tous ! Aujourd'hui, on fait de la course et de la musculation.", pron: "ბო(ნ)-ჟურ ა ტუს ო-ჟურ-დიუი ო(ნ) ფე დე ლა კურს ე დე ლა მიუს-კიუ-ლა-სიო(ნ)", ka: "გამარჯობა ყველას! დღეს სირბილს და ძალის ვარჯიშებს ვაკეთებთ." },
@@ -7047,7 +7086,7 @@ var SENTENCE_GROUPS = [
  },
  {
   "id": "epide-day",
-  "title": "დღე ცენტრში (EPIDE)",
+  "title": "დღე სასწავლო ცენტრში",
   "items": [
    {
     "fr": "Je me lève à six heures.",
@@ -11911,7 +11950,7 @@ var SENTENCE_GROUPS = [
  }
 ];
 
-// Pre-recorded audio in Titouan's voice: every word, sentence and
+// Pre-recorded audio in a slow recorded voice: every word, sentence and
 // dialogue line, packed per category. Generated at build time from
 // the course data; do not edit by hand.
 
@@ -19188,12 +19227,12 @@ var STR = {
   ka:{today:'დღეს',lessons:'გაკვეთილები',lessonShort:'გაკვეთილი',dialogues:'დიალოგები',dialogueShort:'დიალოგი',
     words:'სიტყვები',sentences:'წინადადებები',sentenceShort:'წინადადება',speak:'ლაპარაკი',
     settings:'პარამეტრები',closeSettings:'პარამეტრების დახურვა',language:'ენა / Language',
-    voiceSpeed:'ტიტუანის ხმა · სიჩქარე',verySlow:'ძალიან ნელა',slow:'ნელა',normal:'ჩვეულებრივ',
+    voiceSpeed:'ნელი ჩაწერილი ხმა · სიჩქარე',verySlow:'ძალიან ნელა',slow:'ნელა',normal:'ჩვეულებრივ',
     repeatTwice:'გაიმეორე 2-ჯერ',dailyGoal:'დღიური მიზანი',progressBackup:'პროგრესი და სარეზერვო ფაილი',
-    backupNote:'პროგრესი ავტომატურად ინახება <b>ამ მოწყობილობაზე, ამ ბრაუზერში</b>. სარეზერვო ფაილი მხოლოდ მაშინ დაგჭირდება, თუ ტელეფონს ან კომპიუტერს შეცვლი ან ბრაუზერის მონაცემებს წაშლი: გადმოწერე ფაილი აქ და ატვირთე ახალ მოწყობილობაზე.',
+    backupNote:'პროგრესი ავტომატურად ინახება. სარეზერვო ფაილი მხოლოდ მაშინ დაგჭირდება, თუ ტელეფონს ან კომპიუტერს შეცვლი ან ბრაუზერის მონაცემებს წაშლი: გადმოწერე ფაილი აქ და ატვირთე ახალ მოწყობილობაზე.',
     exportBackup:'სარეზერვო ფაილის გადმოწერა',importBackup:'სარეზერვო ფაილის ატვირთვა',
     importAria:'ატვირთე პროგრესის სარეზერვო ფაილი',resetProgress:'პროგრესის წაშლა',
-    resetConfirm:'ნამდვილად წავშალო პროგრესი?',restored:'პროგრესი აღდგენილია ამ მოწყობილობაზე.',
+    resetConfirm:'ნამდვილად წავშალო პროგრესი?',restored:'პროგრესი აღდგენილია.',
     brandSub:'A1–A2 ქართულად',fromZero:'ნულიდან დაწყება',continueLvl:'გაგრძელება',
     lessonsWord:'გაკვეთილი',wordsWord:'სიტყვა',dialoguesWord:'დიალოგი',levelChoice:'დონის არჩევა',
     xpToday:'XP დღეს',streakDays:'სერია · დღე',levelWord:'დონე',goalToday:'დღევანდელი მიზანი',
@@ -19207,7 +19246,7 @@ var STR = {
     lockedTitle:'სრული კურსი ჩაკეტილია',lockedText:'უფასო წინასწარი ნახვა ღიაა. სრული A1 + A2 კურსის გასახსნელად იყიდე Gumroad-ზე (€4.99) და აქ შეიყვანე შენი ლიცენზიის კოდი, რომელიც ელფოსტაზე მოგივა.',
     buyNow:'Gumroad-ით ყიდვა — 4,99 €',haveCode:'უკვე იყიდე? შეიყვანე ლიცენზიის კოდი:',
     codePlaceholder:'ლიცენზიის კოდი Gumroad-დან',unlockBtn:'კურსის გახსნა',
-    checking:'ვამოწმებთ კოდს…',unlockedOk:'კურსი გახსნილია ამ მოწყობილობაზე. წარმატებები!',
+    checking:'ვამოწმებთ კოდს…',unlockedOk:'კურსი გახსნილია. წარმატებები!',
     codeBad:'კოდი ვერ მოიძებნა. შეამოწმე და ისევ სცადე.',codeNet:'კავშირის შეცდომა. ინტერნეტი შეამოწმე და ისევ სცადე.',
     previewTitle:'უფასო წინასწარი ნახვა — სცადე ახლავე',
     grammar:'გრამატიკა',grammarFull:'გრამატიკის ცნობარი',
@@ -19217,12 +19256,12 @@ var STR = {
   en:{today:'Today',lessons:'Lessons',lessonShort:'Lesson',dialogues:'Dialogues',dialogueShort:'Dialogue',
     words:'Words',sentences:'Sentences',sentenceShort:'Sentence',speak:'Speaking',
     settings:'Settings',closeSettings:'Close settings',language:'ენა / Language',
-    voiceSpeed:'Titouan voice · speed',verySlow:'Very slow',slow:'Slow',normal:'Normal',
+    voiceSpeed:'Slow recorded voice · speed',verySlow:'Very slow',slow:'Slow',normal:'Normal',
     repeatTwice:'Repeat twice',dailyGoal:'Daily goal',progressBackup:'Progress & backup file',
-    backupNote:'Progress is saved automatically <b>on this device, in this browser</b>. You only need a backup file if you change phone or computer or clear browser data: download the file here and upload it on the new device.',
+    backupNote:'Progress is saved automatically. You only need a backup file if you change phone or computer or clear browser data: download the file here and upload it on the new device.',
     exportBackup:'Download backup file',importBackup:'Upload backup file',
     importAria:'Upload a progress backup file',resetProgress:'Delete progress',
-    resetConfirm:'Really delete all progress?',restored:'Progress restored on this device.',
+    resetConfirm:'Really delete all progress?',restored:'Progress restored.',
     brandSub:'A1–A2 ქართულად',fromZero:'Start from zero',continueLvl:'Continuation',
     lessonsWord:'lessons',wordsWord:'words',dialoguesWord:'dialogues',levelChoice:'Choose level',
     xpToday:'XP today',streakDays:'Streak · days',levelWord:'Level',goalToday:"Today's goal",
@@ -19236,7 +19275,7 @@ var STR = {
     lockedTitle:'The full course is locked',lockedText:'The free preview is open. To unlock the full A1 + A2 course, buy it on Gumroad (€4.99) and enter your licence key here — it arrives by email after payment.',
     buyNow:'Buy on Gumroad — €4.99',haveCode:'Already bought it? Enter your licence key:',
     codePlaceholder:'Licence key from Gumroad',unlockBtn:'Unlock the course',
-    checking:'Checking your key…',unlockedOk:'Course unlocked on this device. Happy learning!',
+    checking:'Checking your key…',unlockedOk:'Course unlocked. Happy learning!',
     codeBad:'Key not found. Check it and try again.',codeNet:'Connection error. Check your internet and try again.',
     previewTitle:'Free preview — try it now',
     grammar:'Grammar',grammarFull:'Grammar reference',
@@ -19403,8 +19442,8 @@ function levelFor(xp){
   return {level:level,title:titles[Math.min(level-1,titles.length-1)],nextAt:nextAt,prevAt:prevAt};
 }
 
-/* ===== Speech: Titouan's pre-recorded voice, one segment per phrase =====
-   Titouan's recorded voice is unchanged. Playback first uses the
+/* ===== Speech: slow pre-recorded voice, one segment per phrase =====
+   The recorded voice is unchanged. Playback first uses the
    in-DOM <audio> element exactly as before (pitch-preserved speed,
    never muted, seek after metadata, poll/timer to stop exactly at
    the segment end so the next phrase never bleeds in). If that path
@@ -19412,7 +19451,7 @@ function levelFor(xp){
    while GitHub Pages played — it falls back to WebAudio decoded
    buffers playing exactly [start, end] at the recording's native
    rate: a buffer source cannot preserve pitch, so slowing it would
-   deepen Titouan's voice. The watchdog waits while a pack is still
+   deepen the recorded voice. The watchdog waits while a pack is still
    loading (word/sentence packs are the largest) instead of
    hijacking healthy-but-slow playback. If both fail, the learner
    sees a clear error message instead of a silent button. */
@@ -19831,7 +19870,7 @@ function heroImg(src,alt,big,sub){
 
 /* ===== Grammar reference =====
    Quick-check tables with simple Georgian explanations. Every French
-   form/example carries Georgian-letter pronunciation and Titouan\'s
+   form/example carries Georgian-letter pronunciation and the
    recorded slow voice (grammar-reference pack + existing packs). */
 var GRAMMAR_VERBS = [
   {inf:'être', pron:'ეტრ', ka:'ყოფნა (ვარ, ხარ, არის)', color:'mint',
@@ -20070,7 +20109,7 @@ function grammarResultsHtml(){
   var h='';
   if(verbs.length){
     h+='<section id="g-verbs"><h2 class="sec" style="font-size:22px">ზმნები აწმყო დროში</h2>';
-    h+='<p class="dim" style="margin:6px 0 16px;line-height:1.55">დააჭირე ნებისმიერ ფორმას — ტიტუანი ნელა იტყვის. მერე ხმამაღლა გაიმეორე. ფორმები წინადადების დასაწყისივით არის დაწერილი, დიდი ასოთი.</p>';
+    h+='<p class="dim" style="margin:6px 0 16px;line-height:1.55">დააჭირე ნებისმიერ ფორმას — ნელი ჩაწერილი ხმა გაისმება. მერე ხმამაღლა გაიმეორე. ფორმები წინადადების დასაწყისივით არის დაწერილი, დიდი ასოთი.</p>';
     h+='<div class="verb-grid">';
     verbs.forEach(function(v){ h+=verbCardHtml(v); });
     h+='</div></section>';
@@ -20192,13 +20231,13 @@ function backupHtml(){
 
 /* ===== Gumroad licence unlock (verified against Gumroad, saved on device) ===== */
 function unlockFormHtml(){
-  if(state.unlocked)return '<p class="done-note">'+t('unlockedOk')+'</p>';
-  var h='<div style="margin-top:16px">';
-  h+='<p style="font-weight:700;margin-bottom:8px">'+t('haveCode')+'</p>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap">';
-  h+='<input type="text" id="license-key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'" style="flex:1;min-width:200px;padding:12px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px">';
+  if(state.unlocked)return '<div class="unlock-box"><p class="done-note">'+t('unlockedOk')+'</p></div>';
+  var h='<div class="unlock-box">';
+  h+='<p class="unlock-label">'+icon('key',19)+t('haveCode')+'</p>';
+  h+='<div class="unlock-row">';
+  h+='<input type="text" id="license-key" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'">';
   h+='<button type="button" class="pill solid" data-action="unlock-course">'+t('unlockBtn')+'</button></div>';
-  h+='<p id="unlock-status" class="dim" style="margin-top:8px;font-weight:600" role="status"></p></div>';
+  h+='<p id="unlock-status" class="dim unlock-status" role="status"></p></div>';
   return h;
 }
 function verifyLicense(){
@@ -20267,7 +20306,7 @@ function lockedPreviewHtml(tab){
     h+='</div>';
   }else if(tab==='speak'){
     h+='<h2 class="sec" style="margin-bottom:12px">'+t('speakPractice')+' · '+levelName(level)+'</h2>';
-    h+='<p class="body-text">'+(en?'Listen to Titouan slowly, repeat out loud, record your own voice and compare. One phrase at a time, with Georgian pronunciation under every phrase.':'მოუსმინე ტიტუანს ნელა, ხმამაღლა გაიმეორე, ჩაწერე შენი ხმა და შეადარე. ერთი ფრაზა ერთ ჯერზე, ქართული გამოთქმით ყოველ ფრაზასთან.')+'</p>';
+    h+='<p class="body-text">'+(en?'Listen to the slow recorded voice, repeat out loud, record your own voice and compare. One phrase at a time, with Georgian pronunciation under every phrase.':'მოუსმინე ნელ ჩაწერილ ხმას, ხმამაღლა გაიმეორე, ჩაწერე შენი ხმა და შეადარე. ერთი ფრაზა ერთ ჯერზე, ქართული გამოთქმით ყოველ ფრაზასთან.')+'</p>';
     h+='<div class="phraselist">';
     h+=phraseRow({fr:'Excusez-moi, où est la gare, s\'il vous plaît ?',pron:'ექს-კიუ-ზე მუა უ ე ლა გარ სილ ვუ პლე',ka:'უკაცრავად, სად არის სადგური, გეთაყვა?'});
     h+='</div>';
@@ -20291,7 +20330,7 @@ function lockView(tab){
   h+='<h1 class="page">'+esc(titles[tab]||t('lockedTitle'))+'</h1>';
   h+='<p style="font-size:17px;line-height:1.6;margin-top:8px">'+t('lockedText')+'</p>';
   h+='<div style="margin-top:20px">'+lockedPreviewHtml(tab)+'</div>';
-  h+='<a class="bigbtn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);margin-top:20px">'+t('buyNow')+'</a>';
+  h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=unlockFormHtml();
   h+='</section>';
   return h+'</div>';
@@ -20306,21 +20345,36 @@ function previewHtml(){
   return h+'</div></section>';
 }
 function pricingHtml(){
-  var h='<section class="card price"><div class="row-between" style="align-items:flex-start"><div>';
-  h+='<h2 class="sec" style="font-size:22px">სრული პაკეტი A1 + A2</h2>';
-  h+='<p class="dim" style="margin-top:4px;font-weight:600">ერთჯერადი გადახდა Gumroad-ით. არა ყოველთვიური გამოწერა.</p></div>';
-  h+='<p class="amount">4,99&nbsp;€</p></div>';
-  h+='<ul>';
-  h+='<li><b>A1 სრული დონე</b> — 12 გაკვეთილი, 18 დიალოგი (9 პაკეტი × 50 მაგალითი), 300 სიტყვა, 220 წინადადება</li>';
-  h+='<li><b>A2 სრული დონე</b> — 12 გაკვეთილი, 22 დიალოგი (9 პაკეტი × 50 მაგალითი), 1000 სიტყვა, 1000 წინადადება</li>';
-  h+='<li>ყველა ფრაზა <b>ტიტუანის ნელი ხმით</b>, ქართული ასოებით გამოთქმით</li>';
-  h+='<li>ქართული ახსნები, ტესტები და მოტივაცია ყოველ გაკვეთილში</li>';
-  h+='<li><b>გრამატიკის ცნობარი</b> — 13 ზმნის ცხრილი, passé composé, imparfait, futur proche, კითხვები და უარყოფა, ხმით ყოველ ფორმაზე</li>';
-  h+='<li>ლაპარაკის ვარჯიში — ჩაწერე შენი ხმა და შეადარე</li>';
-  h+='<li>პროგრესი, XP, დღიური მიზანი და დღეების სერია ამ მოწყობილობაზე</li>';
+  var en=state.lang==='en';
+  var benefits=en?[
+    '<b>A1 full level</b> — 12 lessons, 18 dialogues (9 packs × 50 examples), 300 words, 220 sentences',
+    '<b>A2 full level</b> — 12 lessons, 22 dialogues (9 packs × 50 examples), 1000 words, 1000 sentences',
+    'Every phrase in a <b>slow recorded voice</b>, with pronunciation in Georgian letters',
+    'Georgian explanations, quizzes and motivation in every lesson',
+    '<b>Grammar reference</b> — 13 verb tables, passé composé, imparfait, futur proche, questions and negation, with voice on every form',
+    'Speaking practice — record your voice and compare',
+    'Progress, XP, daily goal and day streak'
+  ]:[
+    '<b>A1 სრული დონე</b> — 12 გაკვეთილი, 18 დიალოგი (9 პაკეტი × 50 მაგალითი), 300 სიტყვა, 220 წინადადება',
+    '<b>A2 სრული დონე</b> — 12 გაკვეთილი, 22 დიალოგი (9 პაკეტი × 50 მაგალითი), 1000 სიტყვა, 1000 წინადადება',
+    'ყველა ფრაზა <b>ნელი ჩაწერილი ხმით</b>, ქართული ასოებით გამოთქმით',
+    'ქართული ახსნები, ტესტები და მოტივაცია ყოველ გაკვეთილში',
+    '<b>გრამატიკის ცნობარი</b> — 13 ზმნის ცხრილი, passé composé, imparfait, futur proche, კითხვები და უარყოფა, ხმით ყოველ ფორმაზე',
+    'ლაპარაკის ვარჯიში — ჩაწერე შენი ხმა და შეადარე',
+    'პროგრესი, XP, დღიური მიზანი და დღეების სერია'
+  ];
+  var h='<section class="card price"><div class="price-head"><div>';
+  h+='<p class="price-eyebrow">'+icon('sparkles',16)+(en?'The full course':'სრული კურსი')+'</p>';
+  h+='<h2 class="price-title">'+(en?'Full package A1 + A2':'სრული პაკეტი A1 + A2')+'</h2>';
+  h+='<p class="price-sub">'+(en?'Everything in one package — from your first A1 steps to A2.':'ყველაფერი ერთ პაკეტში — A1-ის პირველი ნაბიჯებიდან A2-მდე.')+'</p></div>';
+  h+='<div class="price-amount"><p class="amount">'+(en?'€4.99':'4,99&nbsp;€')+'</p>';
+  h+='<span class="once">'+(en?'One-time payment':'ერთჯერადი გადახდა')+'</span>';
+  h+='<span class="nosub">'+(en?'No monthly subscription':'გამოწერის გარეშე')+'</span></div></div>';
+  h+='<ul class="price-list">';
+  benefits.forEach(function(b){ h+='<li><span class="price-check">'+icon('check',15)+'</span><span>'+b+'</span></li>'; });
   h+='</ul>';
-  h+='<a class="bigbtn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);margin-top:16px">Gumroad-ით ყიდვა — 4,99 €</a>';
-  h+='<p class="dim" style="margin-top:10px;font-weight:600">გადახდა ხდება Gumroad-ის უსაფრთხო გვერდზე. გადახდის შემდეგ ლიცენზიის კოდს ელფოსტაზე მიიღებ — შეიყვანე აქ და კურსი ამ მოწყობილობაზე გაიხსნება.</p>';
+  h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+='<p class="price-note"><span class="note-ic">'+icon('key',16)+'</span><span>'+(en?'Payment happens on Gumroad’s secure page. After paying, your licence key arrives by email — enter it here and the course unlocks.':'გადახდა ხდება Gumroad-ის უსაფრთხო გვერდზე. გადახდის შემდეგ ლიცენზიის კოდს ელფოსტაზე მიიღებ — შეიყვანე აქ და კურსი გაიხსნება.')+'</span></p>';
   h+=unlockFormHtml();
   return h+'</section>';
 }
@@ -20723,7 +20777,7 @@ function viewSpeak(){
   h+='<div style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:12px">';
   h+=speakBtn(current.item.fr,'lg','მოუსმინე ნელა');
   h+='<button type="button" class="pill ghost" style="padding:14px 20px" data-action="speak-normal" data-speak="'+esc(current.item.fr)+'">ჩვეულებრივი სიჩქარე</button></div>';
-  h+='<p class="dim" style="margin-top:12px">ნაბიჯი 1: მოუსმინე ტიტუანს. ნაბიჯი 2: ხმამაღლა გაიმეორე 3-ჯერ და ყოველ ჯერზე დააჭირე ღილაკს.</p>';
+  h+='<p class="dim" style="margin-top:12px">ნაბიჯი 1: მოუსმინე ნელ ჩაწერილ ხმას. ნაბიჯი 2: ხმამაღლა გაიმეორე 3-ჯერ და ყოველ ჯერზე დააჭირე ღილაკს.</p>';
   h+='<button type="button" class="pill '+(s.repeats>=3?'mint':'amber-soft')+'" style="margin-top:12px;padding:14px 24px;font-size:18px" data-action="speak-repeat" aria-label="გავიმეორე ხმამაღლა, '+s.repeats+' სამიდან">'
     +(s.repeats>=3?'სამჯერ თქვი — ყოჩაღ!':'გავიმეორე ხმამაღლა ('+s.repeats+'/3)')+'</button>';
   h+='</section>';
@@ -20739,7 +20793,7 @@ function viewSpeak(){
   if(s.audioUrl){
     h+='<div class="btnrow" style="align-items:center;margin-top:16px">';
     h+='<audio id="my-audio" controls src="'+s.audioUrl+'" aria-label="შენი ჩაწერილი ხმა"></audio>';
-    h+='<button type="button" class="pill solid" data-action="compare">'+icon('volume',20)+' შეადარე: ჯერ ტიტუანი, მერე შენ</button></div>';
+    h+='<button type="button" class="pill solid" data-action="compare">'+icon('volume',20)+' შეადარე: ჯერ ჩაწერილი ხმა, მერე შენ</button></div>';
   }
   /* recognition */
   h+='<div class="divider"><h3 class="sec" style="display:flex;align-items:center;gap:8px"><span style="color:var(--mint)">'+icon('ear',22)+'</span> კომპიუტერი მოგისმენს</h3>';
@@ -20758,7 +20812,7 @@ function viewSpeak(){
           :score+'% დაემთხვა. მოუსმინე კიდევ ერთხელ ნელა და გაიმეორე.')+'</p></div>';
     }
   }else{
-    h+='<p class="dim" style="margin-top:8px">ამ მოწყობილობაზე ხმის ამოცნობა არ არის. არაუშავს — ჩაწერე შენი ხმა ზემოთ და დააჭირე „შეადარეს“: ჯერ ტიტუანს მოისმენ, მერე შენს თავს. თუ ერთნაირად ჟღერს, გამოგივიდა!</p>';
+    h+='<p class="dim" style="margin-top:8px">ამ მოწყობილობაზე ხმის ამოცნობა არ არის. არაუშავს — ჩაწერე შენი ხმა ზემოთ და დააჭირე „შეადარეს“: ჯერ ჩაწერილ ხმას მოისმენ, მერე შენს თავს. თუ ერთნაირად ჟღერს, გამოგივიდა!</p>';
   }
   h+='</div></section>';
   h+='<div class="grid2" style="grid-template-columns:1fr 1fr;padding-bottom:8px">';
