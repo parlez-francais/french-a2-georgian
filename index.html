@@ -29,7 +29,7 @@
   --flag-blue-strong:rgba(0,85,164,.37);--flag-white-strong:rgba(245,247,255,.13);--flag-red-strong:rgba(239,65,53,.31);}
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scroll-padding-bottom:calc(320px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;color:var(--text);background-color:var(--bg);
   background-image:
     linear-gradient(180deg,transparent 0%,transparent 42%,var(--bg) 100%),
@@ -46,13 +46,13 @@ h1,h2,h3,p{margin:0}
 header.top{padding-top:26px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brandrow{display:flex;align-items:center;gap:12px;min-width:0;flex:1;background:none;border:0;box-shadow:none;padding:2px 0}
-.logo-mark{flex:0 0 auto;width:56px;height:62px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;box-shadow:none}
-.logo-mark img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(37,99,235,.28))}
+.logo-mark{flex:0 0 auto;width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.42) 0%,rgba(233,240,255,.26) 38%,rgba(206,220,250,.10) 62%,rgba(206,220,250,0) 82%);border:0;box-shadow:none;padding:4px;user-select:none;-webkit-user-select:none;pointer-events:none}
+.logo-mark img{width:100%;height:100%;object-fit:contain;filter:saturate(1.6) contrast(1.25) brightness(.88) drop-shadow(0 4px 8px rgba(29,78,216,.36));user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
 .brand{font-size:clamp(23px,6.9vw,34px);font-weight:900;line-height:1.12;letter-spacing:-.015em;white-space:nowrap;background:none;border:0;padding:0}
-@media(min-width:480px){.brandrow{gap:16px}.logo-mark{width:68px;height:74px}.brand{font-size:34px}}
+@media(min-width:480px){.brandrow{gap:16px}.logo-mark{width:74px;height:74px;padding:5px}.brand{font-size:34px}}
 .brand .red{color:var(--coral)}
 .brand small{display:block;margin-top:5px;font-size:16px;font-weight:650;line-height:1.4;color:var(--dim);white-space:nowrap}
-@media(min-width:640px){header.top{padding-top:36px}.brandrow{gap:20px}.logo-mark{width:84px;height:92px}.brand{font-size:40px}.brand small{font-size:17px}}
+@media(min-width:640px){header.top{padding-top:36px}.brandrow{gap:20px}.logo-mark{width:92px;height:92px;padding:6px}.brand{font-size:40px}.brand small{font-size:17px}}
 .speed{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .speed .lbl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--dim)}
 .seg{display:flex;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:4px}
@@ -251,10 +251,10 @@ audio{max-width:100%}
 .case-title{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.35}
 .case-meta{color:var(--dim);font-weight:650;font-size:14px;white-space:nowrap}
 .case-body{padding:4px 14px 16px;display:flex;flex-direction:column;gap:12px}
-.admin-bar{border:2px dashed var(--amber);background:var(--amber-soft);border-radius:20px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.admin-bar{border:1px solid color-mix(in srgb,var(--amber) 34%,var(--border));background:color-mix(in srgb,var(--amber-soft) 52%,var(--surface));border-radius:18px;padding:12px 16px;margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .admin-bar .admin-txt{flex:1;min-width:220px}
-.admin-bar b{font-size:17px}
-.admin-bar p{color:var(--dim);font-weight:600;margin-top:2px;line-height:1.45}
+.admin-bar b{font-size:15px;letter-spacing:.01em}
+.admin-bar p{color:var(--dim);font-size:14.5px;font-weight:600;margin-top:2px;line-height:1.45}
 .dialogue-visual{position:relative;flex:0 0 94px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff}
 .dialogue-visual:before,.dialogue-visual:after,.dialogue-banner:before,.dialogue-banner:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
 .dialogue-visual:before{width:92px;height:92px;right:-42px;top:-38px}
@@ -293,22 +293,42 @@ audio{max-width:100%}
 .price{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));border-radius:30px;padding:26px 22px 24px;
   background:linear-gradient(115deg,var(--flag-blue) 0%,transparent 38%,transparent 64%,var(--flag-red) 100%),linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface-2) 55%,var(--surface)));
   box-shadow:0 10px 30px rgba(20,26,51,.08)}
-.price:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;opacity:.55;background:linear-gradient(90deg,#0055a4 0 33%,#f5f7ff 33% 66%,#ef4135 66% 100%)}
-@media(min-width:640px){.price{padding:32px 34px 30px}}
-.price-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
-.price-eyebrow{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:var(--coral-soft);color:var(--coral);padding:6px 13px;font-size:13.5px;font-weight:800;letter-spacing:.02em}
-.price-title{font-size:27px;font-weight:900;line-height:1.25;letter-spacing:-.01em;margin-top:13px}
-.price-sub{margin-top:7px;font-size:16.5px;font-weight:600;line-height:1.55;color:var(--dim);max-width:34em}
-.price-amount{text-align:right;margin-left:auto}
-.price .amount{font-size:46px;font-weight:900;line-height:1;letter-spacing:-.02em}
-.price-amount .once{display:block;margin-top:8px;font-size:14px;font-weight:800;color:var(--mint)}
-.price-amount .nosub{display:block;margin-top:2px;font-size:13.5px;font-weight:650;color:var(--dim)}
-@media(max-width:480px){.price-amount{text-align:left;margin-left:0}.price .amount{font-size:42px}.price-title{font-size:25px}}
-.price-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:13px}
+.price:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;opacity:.9;background:linear-gradient(90deg,#0055a4 0 33.333%,#eef2ff 33.333% 66.666%,#ef4135 66.666% 100%)}
+/* French tricolour strip along the top edge of the main boxes */
+.card:not(.price),.levelcard,.levelcard[aria-pressed="true"],.tile,.cat{background-image:linear-gradient(90deg,rgba(0,85,164,.88) 0 33.333%,rgba(238,242,255,.95) 33.333% 66.666%,rgba(239,65,53,.88) 66.666% 100%);background-size:100% 6px;background-repeat:no-repeat;background-position:top left}
+@media(min-width:640px){.price{padding:28px 30px 26px}}
+.price-head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center}
+@media(min-width:720px){.price-head{grid-template-columns:minmax(0,1fr) 248px;gap:26px}}
+.price-copy{min-width:0}
+.price-eyebrow{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:var(--coral-soft);color:var(--coral);padding:5px 12px;font-size:13px;font-weight:800;letter-spacing:.02em}
+.price-title{font-size:23px;font-weight:800;line-height:1.35;letter-spacing:0;margin-top:11px;overflow-wrap:break-word}
+.price-sub{margin-top:7px;font-size:15.5px;font-weight:550;line-height:1.55;color:var(--dim);max-width:34em}
+.price-moments{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
+@media(min-width:760px){.price-moments{grid-template-columns:repeat(4,1fr);gap:12px}}
+.price-moments li{display:flex;align-items:center;gap:10px;min-width:0;height:100%;box-sizing:border-box;overflow-wrap:break-word;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:16px;background:color-mix(in srgb,var(--surface) 72%,transparent);padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.4}
+.price-moments .m-ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--amber-soft);color:var(--amber);display:flex;align-items:center;justify-content:center}
+.price-moments li:nth-child(2) .m-ic{background:var(--mint-soft);color:var(--mint)}
+.price-moments li:nth-child(3) .m-ic{background:var(--coral-soft);color:var(--coral)}
+.price-moments li:nth-child(4) .m-ic{background:var(--surface-2);color:var(--accent)}
+.price-moments li>span:last-child{min-width:0;overflow-wrap:break-word}
+@media(max-width:480px){.price-moments li{padding:11px 10px;font-size:13.5px;gap:7px}.price-moments .m-ic{width:28px;height:28px}}
+.price-why{margin-top:16px;border-radius:18px;background:color-mix(in srgb,var(--surface-2) 62%,transparent);padding:16px 18px}
+.price-why h3{font-size:16px;font-weight:800;line-height:1.35}
+.price-why p{margin-top:6px;font-size:15.5px;font-weight:550;line-height:1.6;color:var(--dim)}
+.price-why p b{color:var(--text)}
+.price-close{margin-top:18px;text-align:center;font-size:16px;font-weight:700;line-height:1.5}
+.price-close .dim{display:block;margin-top:3px;font-size:14.5px;font-weight:600}
+.price-amount{box-sizing:border-box;border:1px solid color-mix(in srgb,var(--accent) 26%,var(--border));border-radius:20px;background:color-mix(in srgb,var(--surface) 78%,transparent);padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center}
+.price .amount{grid-row:1/3;font-size:56px;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.price-amount .once{display:block;text-align:right;font-size:14.5px;font-weight:800;line-height:1.35;color:var(--mint)}
+.price-amount .nosub{display:block;text-align:right;margin-top:2px;font-size:13.5px;font-weight:650;line-height:1.35;color:var(--dim)}
+@media(min-width:720px){.price-amount{display:block;text-align:center;padding:22px 16px 19px}.price .amount{font-size:68px}.price-amount .once{text-align:center;margin-top:10px;font-size:15px}.price-amount .nosub{text-align:center;margin-top:3px}}
+@media(max-width:480px){.price{padding:22px 18px 20px}.price-title{font-size:21px}.price-sub{font-size:15px}.price-amount{padding:14px 16px;column-gap:12px}.price .amount{font-size:48px}.price-amount .once{font-size:13.5px}.price-amount .nosub{font-size:12.5px}}
+.price-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
 @media(min-width:760px){.price-list{grid-template-columns:1fr 1fr;gap:14px 30px}}
 .price-list li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px;line-height:1.55}
 .price-check{flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--mint-soft);color:var(--mint);display:flex;align-items:center;justify-content:center}
-.buy-btn{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;margin-top:24px;border-radius:999px;padding:17px 24px;
+.buy-btn{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;margin-top:20px;border-radius:999px;padding:16px 24px;
   font-size:18px;font-weight:900;text-align:center;text-decoration:none;color:var(--on-accent);
   background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 86%,var(--coral)),var(--accent));
   box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:filter .15s ease,transform .08s ease}
@@ -328,20 +348,51 @@ audio{max-width:100%}
 .unlock-row .pill{padding:13px 22px}
 .unlock-status{margin-top:9px;font-weight:600}
 .unlock-status:empty{margin-top:0}
+.homescreen{margin-top:22px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:18px;background:color-mix(in srgb,var(--surface-2) 55%,transparent);padding:18px 20px}
+.homescreen .hs-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;line-height:1.35}
+.homescreen .hs-title .ic{color:var(--accent)}
+.homescreen .hs-intro{margin-top:7px;font-size:15.5px;font-weight:600;line-height:1.6;color:var(--dim)}
+.homescreen .hs-intro b{color:var(--text)}
+.hs-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+@media(min-width:640px){.hs-grid{grid-template-columns:1fr 1fr;gap:22px}}
+.hs-os h4{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:900}
+.hs-os h4 .ic{color:var(--coral)}
+.hs-os ol{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:9px;counter-reset:hs}
+.hs-os li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;line-height:1.5;color:var(--dim)}
+.hs-os li::before{counter-increment:hs;content:counter(hs);flex:0 0 auto;width:23px;height:23px;margin-top:1px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.hs-os li b{color:var(--text)}
+.hs-note{margin-top:15px;font-size:14.5px;font-weight:650;line-height:1.55;color:var(--dim)}
+.panel .homescreen{margin-top:0;padding:16px}
 .goalrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .goalrow .lbl{font-weight:800;color:var(--dim)}
 .save-note{border-radius:16px;background:var(--mint-soft);padding:12px;font-weight:600;line-height:1.55;margin-top:12px}
-.gearbtn{flex-shrink:0;align-self:flex-start;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--dim);display:flex;align-items:center;justify-content:center}
-.gearbtn:active{transform:scale(.95)}
-.overlay{position:fixed;inset:0;z-index:60;background:rgba(5,8,25,.55);display:none;align-items:flex-end;justify-content:center}
-.overlay.open{display:flex}
-.panel{background:var(--bg);color:var(--text);width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 20px calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media(min-width:640px){.overlay{align-items:center;padding:24px}.panel{border-radius:24px}}
+.gearbtn{flex-shrink:0;align-self:flex-start;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--dim);display:flex;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.3,.75,.2,1),color .25s ease,border-color .25s ease}
+@media(hover:hover){.gearbtn:hover{transform:rotate(24deg);color:var(--text)}}
+.gearbtn:active{transform:scale(.93) rotate(12deg);transition-duration:.14s}
+/* Settings sheet: transform/opacity only (compositor-driven), with a long
+   soft ease in both directions. The dim backdrop is its own layer fading
+   by opacity; its backdrop blur is a small constant radius that is never
+   animated, so it stays light and does not make the motion lag. */
+.overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear .5s}
+.overlay::before{content:"";position:absolute;inset:0;background:rgba(5,8,25,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;will-change:opacity;transition:opacity .44s cubic-bezier(.33,0,.2,1)}
+.overlay.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.overlay.open::before{opacity:1;transition:opacity .58s cubic-bezier(.33,0,.2,1)}
+.panel{position:relative;background:var(--bg);color:var(--text);width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-bottom:none;border-radius:24px 24px 0 0;box-shadow:0 24px 64px rgba(3,5,20,.38);padding:20px 20px calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;transform:translate3d(0,72px,0) scale(.98);transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden;transition:transform .48s cubic-bezier(.42,.02,.28,1),opacity .36s ease}
+.overlay.open .panel{opacity:1;transform:translate3d(0,0,0) scale(1);transition:transform .64s cubic-bezier(.3,.75,.2,1),opacity .46s ease-out}
+@media(min-width:640px){.overlay{align-items:center;padding:24px}.panel{border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-radius:24px;transform:translate3d(0,30px,0) scale(.955);transform-origin:50% 50%}.overlay.open .panel{transform:translate3d(0,0,0) scale(1)}}
+/* Settings scrollbar: completely hidden in every browser — the panel
+   still scrolls (wheel, touch, keyboard), but no grey stick is drawn
+   on its right edge or pokes past its rounded corners. */
+#settings-overlay .panel,#settings-overlay .panel *{scrollbar-width:none;-ms-overflow-style:none;scrollbar-gutter:auto}
+#settings-overlay .panel::-webkit-scrollbar,#settings-overlay .panel *::-webkit-scrollbar{width:0;height:0;display:none;background:transparent}
+#settings-overlay .panel::-webkit-scrollbar-track,#settings-overlay .panel::-webkit-scrollbar-thumb,#settings-overlay .panel *::-webkit-scrollbar-track,#settings-overlay .panel *::-webkit-scrollbar-thumb{display:none;background:transparent;border:none}
 .panel .setsec{margin-top:22px}
 .panel .setsec h3{font-size:16px;font-weight:900;margin-bottom:10px}
 .panel .save-note{margin-top:0;font-size:15px}
 .panel .btnrow{margin-top:12px}
-.closebtn{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.closebtn{flex-shrink:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--dim);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;transition:transform .5s cubic-bezier(.3,.75,.2,1),color .25s ease}
+@media(hover:hover){.closebtn:hover{transform:rotate(90deg);color:var(--text)}}
+.closebtn:active{transform:scale(.92);transition-duration:.1s}
 body.locked{overflow:hidden}
 button:disabled{cursor:not-allowed;opacity:.65}
 
@@ -371,24 +422,24 @@ button:disabled{cursor:not-allowed;opacity:.65}
 .locked-lessons .n{width:40px;height:40px;flex-basis:40px;border-radius:13px;font-size:17px}
 .locked-lessons .ttl{font-size:16.5px}
 .grammar-note{margin-top:14px;border-radius:16px;background:var(--surface-2);padding:14px 16px;font-weight:600;line-height:1.6}
-@media(prefers-reduced-motion:reduce){.pop-in{animation:none}.bar>div{transition:none}.speakbtn{transition:none}.speakbtn.loading:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.pop-in{animation:none}.bar>div{transition:none}.speakbtn{transition:none}.speakbtn.loading:after{animation:none}.overlay,.overlay.open,.overlay::before,.overlay.open::before,.panel,.overlay.open .panel,.gearbtn,.closebtn{transition:none}.panel,.overlay.open .panel{transform:none}.gearbtn:hover,.gearbtn:active,.closebtn:hover,.closebtn:active{transform:none}}
 </style>
 </head>
 <body>
 <header class="top wrap">
   <div class="toprow">
     <div class="brandrow">
-      <span class="logo-mark"><img src="assets/logo-blue-droplet.png" alt="კურსის ლოგო — ლურჯი მომღიმარი წვეთი" width="476" height="512" /></span>
+      <span class="logo-mark"><img src="assets/logo-blue-droplet.png" alt="კურსის ლოგო — ლურჯი მომღიმარი წვეთი" width="476" height="512" draggable="false" /></span>
       <p class="brand">Parlez <span class="red">français</span>
         <small id="brand-sub">A1–A2 ქართულად</small></p>
     </div>
-    <button type="button" class="gearbtn" id="gear-btn" data-action="open-settings" aria-label="პარამეტრები" aria-haspopup="dialog" title="პარამეტრები"><span class="ic" style="font-size:26px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span></button>
+    <button type="button" class="gearbtn" id="gear-btn" data-action="open-settings" aria-expanded="false" aria-label="პარამეტრები" aria-haspopup="dialog" title="პარამეტრები"><span class="ic" style="font-size:26px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span></button>
   </div>
   <nav class="tabs" id="tabs" aria-label="მთავარი ნავიგაცია"></nav>
 </header>
 <main class="wrap" id="main"></main>
 <nav class="bottom" aria-label="მთავარი ნავიგაცია"><div class="grid" id="bottomnav"></div></nav>
-<div class="overlay" id="settings-overlay">
+<div class="overlay" id="settings-overlay" aria-hidden="true">
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="row-between" style="align-items:center">
       <h2 id="settings-title" style="font-size:22px;font-weight:900">პარამეტრები</h2>
@@ -20195,6 +20246,8 @@ var ICONS = {
   dumbbell:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>',
   users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  share:'<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>',
+  dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
   turtle:'<path d="M4 16a8 6 0 0 1 16 0z"/><circle cx="21" cy="14" r="2"/><path d="M6 20v-4M18 20v-4M2 20h20"/>'
 };
 function icon(name, size){
@@ -20225,8 +20278,8 @@ var STR = {
     speakPractice:'ლაპარაკის ვარჯიში',speakSub:'მოუსმინე, გაიმეორე, ჩაწერე შენი ხმა',
     yourProgress:'შენი პროგრესი',sentencesWord:'წინადადებები',levelSuffix:'დონე',
     a1HeroBig:'A1 · დაიწყე ნულიდან',a1HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — პირველი ფრანგული წინადადებები ქართულად.',
-    a2HeroBig:'A2 · გააგრძელე',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — დღესაც ვსწავლობთ ფრანგულს.',
-    lockedTitle:'სრული კურსი ჩაკეტილია',lockedText:'უფასო წინასწარი ნახვა ღიაა. სრული A1 + A2 კურსის გასახსნელად იყიდე Gumroad-ზე (€4.99) და აქ შეიყვანე შენი ლიცენზიის კოდი, რომელიც ელფოსტაზე მოგივა.',
+    a2HeroBig:'A2 · გააგრძელე',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — ფრანგული ქართულად, მარტივად და თავდაჯერებულად.',
+    lockedTitle:'სრული კურსი ჩაკეტილია',lockedText:'უფასო ნაწილი ღიაა, რომ ჯერ ნახო, როგორ მუშაობს კურსი. სრული ვერსია გაგიხსნის ყველა გაკვეთილს, 480 რეალურ სიტუაციას, 1 300 სიტყვასა და 1 220 წინადადებას — ყველაფერს ქართულად, ნელი ხმით. ერთჯერადი გადახდაა, 4,99 €, გამოწერის გარეშე: იყიდე Gumroad-ზე და აქ შეიყვანე ლიცენზიის კოდი, რომელიც ელფოსტაზე მოგივა.',
     buyNow:'Gumroad-ით ყიდვა — 4,99 €',haveCode:'უკვე იყიდე? შეიყვანე ლიცენზიის კოდი:',
     codePlaceholder:'ლიცენზიის კოდი Gumroad-დან',unlockBtn:'კურსის გახსნა',
     checking:'ვამოწმებთ კოდს…',unlockedOk:'კურსი გახსნილია. წარმატებები!',
@@ -20254,8 +20307,8 @@ var STR = {
     speakPractice:'Speaking practice',speakSub:'Listen, repeat, record your voice',
     yourProgress:'Your progress',sentencesWord:'Sentences',levelSuffix:'level',
     a1HeroBig:'A1 · Start from zero',a1HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — your first French sentences, explained in Georgian.',
-    a2HeroBig:'A2 · Keep going',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — learning French again today.',
-    lockedTitle:'The full course is locked',lockedText:'The free preview is open. To unlock the full A1 + A2 course, buy it on Gumroad (€4.99) and enter your licence key here — it arrives by email after payment.',
+    a2HeroBig:'A2 · Keep going',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — French in Georgian, simple and confidence-building.',
+    lockedTitle:'The full course is locked',lockedText:'The free part is open so you can see how the course works first. The full version unlocks every lesson, 480 real-life situations, 1,300 words and 1,220 sentences — all explained in Georgian, with a slow recorded voice. It is a one-time payment of €4.99, with no subscription: buy it on Gumroad and enter your licence key here — it arrives by email after payment.',
     buyNow:'Buy on Gumroad — €4.99',haveCode:'Already bought it? Enter your licence key:',
     codePlaceholder:'Licence key from Gumroad',unlockBtn:'Unlock the course',
     checking:'Checking your key…',unlockedOk:'Course unlocked. Happy learning!',
@@ -20269,7 +20322,7 @@ var STR = {
 function t(key){ var d=STR[state.lang]||STR.ka; return d[key]||STR.ka[key]||key; }
 function tx(ka,en){ return state.lang==='en'?en:ka; }
 function tt(str){ return (state.lang==='en'&&TITLE_EN[str])?TITLE_EN[str]:str; }
-var TITLE_EN = {"A1 · პირველი გაცნობა": "A1 · First introductions", "A1 · კაფე და რესტორანი": "A1 · Café and restaurant", "A1 · პურის მაღაზიაში": "A1 · At the bakery", "A1 · გზა და ტრანსპორტი": "A1 · Directions and transport", "A1 · მაღაზია და სუპერმარკეტი": "A1 · Shop and supermarket", "A1 · ექიმი და აფთიაქი": "A1 · Doctor and pharmacy", "A1 · ტელეფონი და შეხვედრა": "A1 · Phone and appointments", "A1 · პირველი გაკვეთილი": "A1 · First lesson", "A1 · ამინდი და პარკი": "A1 · Weather and the park", "A1 · სამსახური და გასაუბრება": "A1 · Work and job interviews", "A1 · საცხოვრებელი და მეპატრონე": "A1 · Housing and the landlord", "A1 · პრეფექტურა და საბუთები": "A1 · Prefecture and documents", "A2 · პირველი დღე ცენტრში": "A2 · First day at the centre", "A2 · სასადილო და კაფე": "A2 · Canteen and café", "A2 · საკლასო ოთახში": "A2 · In the classroom", "A2 · ჯანმრთელობა: ექთანი, ექიმი, აფთიაქი": "A2 · Health: nurse, doctor, pharmacy", "A2 · გზა, ავტობუსი და მატარებელი": "A2 · Directions, bus and train", "A2 · მაღაზია და სუპერმარკეტი": "A2 · Shop and supermarket", "A2 · მეგობრები და გეგმები": "A2 · Friends and plans", "A2 · სპორტდარბაზში": "A2 · At the gym", "A2 · ადმინისტრაცია და პრეფექტურა": "A2 · Administration and prefecture", "A2 · ტელეფონი და შეხვედრა": "A2 · Phone and appointments", "A2 · სამსახური და გასაუბრება": "A2 · Work and job interviews", "A2 · საცხოვრებელი და მეპატრონე": "A2 · Housing and the landlord", "ბინა / მეპატრონე": "Flat / landlord", "ბულანჟერი, დილით": "Bakery, in the morning", "ექიმის კაბინეტი და აფთიაქი": "Doctor's office and pharmacy", "კაფე, დილით": "Café, in the morning", "მაღაზია — ტანსაცმელი": "Shop — clothes", "მაღაზია, შაბათს": "Shop, on Saturday", "მეგობართან — შაბათ-კვირა": "With a friend — the weekend", "ოფისი — საბუთები": "Office — documents", "პრეფექტურა / ადმინისტრაცია": "Prefecture / administration", "საკლასო ოთახი": "Classroom", "სამედიცინო ოთახი და აფთიაქი": "Medical room and pharmacy", "სამსახური / გასაუბრება": "Work / interview", "სასტუმრო — გასაუბრება": "Hotel — interview", "სასწავლო ცენტრი — გაკვეთილი": "Training centre — lesson", "სასწავლო ცენტრი — მიღება": "Training centre — reception", "სასწავლო ცენტრი — სასადილო": "Training centre — canteen", "სასწავლო ცენტრი — სპორტი": "Training centre — sport", "ტელეფონი": "Phone", "ტელეფონი, საღამოს": "Phone, in the evening", "ქალაქი — ქუჩა და სადგური": "City — street and station", "ქალაქში, ქუჩაში და სადგურზე": "In the city, street and station", "ქუჩაში, ახალი მეგობარი": "On the street, a new friend", "ქუჩაში, მეგობართან": "On the street, with a friend", "ადმინისტრატორი": "Receptionist", "ანა": "Anna", "გამვლელი": "Passer-by", "გამყიდველი": "Shop assistant", "დამსაქმებელი": "Employer", "ექთანი": "Nurse", "ექიმი": "Doctor", "თანამშრომელი": "Staff member", "კანდიდატი": "Candidate", "ლეო": "Léo", "მასწავლებელი": "Teacher", "მეგობარი": "Friend", "მეპატრონე": "Landlord", "მზარეული": "Cook", "მოლარე": "Ticket clerk", "მოსწავლე": "Student", "მოქირავნე": "Tenant", "მწვრთნელი": "Coach", "ოფიციანტი": "Waiter", "პერსონალი": "Staff", "ადგილი და ჯავშანი": "A table and a reservation", "ადგილი მატარებელში": "Your seat on the train", "ადმინისტრაციაში — დოკუმენტები": "At the office — documents", "ავად ვარ, ვერ მოვალ": "I'm ill, I can't come", "ავეჯი": "Furniture", "ავტობუსი და მატარებელი": "Bus and train", "ავტობუსის გაჩერება": "The bus stop", "ავტობუსში ასვლა": "Getting on the bus", "ალერგია": "Allergy", "ალერგია წამალზე": "Allergy to medicine", "ამინდი და პარკი": "Weather and the park", "ამინდი და პატარა საუბარი": "Weather and small talk", "ამინდი დღეს": "Today's weather", "ანალიზები": "Medical tests", "არ მესმის ადმინისტრაციული ენა": "I don't understand admin language", "არასწორი ზომა": "Wrong size", "არასწორი ნომერი": "Wrong number", "არასწორი შეკვეთა": "Wrong order", "აფთიაქი ღამით": "Pharmacy at night", "აფთიაქში წამალი": "Medicine at the pharmacy", "აღჭურვილობა": "Equipment", "ბანკის ანგარიში": "Bank account", "ბარათი არ მუშაობს": "The card doesn't work", "ბარგი და ჩანთა": "Luggage and bags", "ბილეთის ყიდვა": "Buying a ticket", "ბილეთის შეცვლა": "Changing a ticket", "ბინის დატოვება": "Leaving the flat", "გადადება": "Postponing", "გადახდა": "Paying", "გადახდა და დაზღვევა": "Payment and insurance", "გადახდა და მარკა": "Payment and the tax stamp", "გადაჯდომა": "Changing trains", "გათბობა არ მუშაობს": "The heating doesn't work", "გაიმეორეთ ნელა": "Repeat slowly", "გაკვეთილის გადადება": "Lesson postponed", "გამგზავრების დრო": "Departure time", "გამოცდა": "The exam", "გამოცდილება": "Experience", "განრიგი": "Schedule", "გასატანად": "To take away", "გასაუბრება": "The interview", "გასაღები დაიკარგა": "Lost key", "გაუქმება": "Cancelling", "გაუქმებული მატარებელი": "Cancelled train", "გაცვლა": "Exchanging", "გზის კითხვა": "Asking for directions", "გზის კითხვა ქალაქში": "Asking for directions in the city", "გირაო": "The deposit", "დაბადების დღე": "Birthday", "დაბრუნება": "Returning an item", "დაგვიანება": "Delay", "დაგვიანება გაკვეთილზე": "Late for the lesson", "დაგვიანება მეგობართან": "Late meeting a friend", "დაგვიანება სამსახურში": "Late for work", "დაგვიანების გაფრთხილება": "Warning you'll be late", "დაკარგული გზა": "Lost on the way", "დაკარგული ნივთი": "Lost property", "დაკარგული საბუთი": "Lost document", "დამატება": "Asking for more", "დასვენება და სამსახური": "Rest and work", "დაღლილი ვარ": "I'm tired", "დახმარების თხოვნა კოლეგას": "Asking a colleague for help", "დეფექტი": "A defect", "დროის შეთანხმება": "Agreeing a time", "ექთანთან — ცუდად ვარ": "At the nurse — I feel ill", "ექიმთან": "At the doctor", "ვადის გაგრძელება": "Renewing a document", "ვაქცინა": "Vaccination", "ველოსიპედი და გაქირავება": "Renting a bicycle", "ვერ გავიგე": "I didn't understand", "ვერ გავიგე, გაიმეორეთ": "I didn't understand, repeat please", "ზამთარი და სიცივე": "Winter and cold", "ზეგანაკვეთური სამუშაო": "Overtime work", "ზომა": "Size", "თანხის დაბრუნება": "Getting a refund", "თარგმანი საბუთის": "Translating a document", "თვალის პრობლემა": "Eye problems", "ინტერნეტი და კომუნალურები": "Internet and utilities", "ინტერნეტი სახლში": "Internet at home", "კარგი ამბავი": "Good news", "კაფეში": "At the café", "კბილის ტკივილი": "Toothache", "კითხვის დასმა": "Asking a question", "კონტრაქტი": "The contract", "კონტროლიორი": "Ticket inspector", "ლოდინი და რიგი": "Waiting and queues", "ლოდინის დრო": "Waiting time", "მადლობა და დამშვიდობება": "Thanks and goodbye", "მადლობა ოფიციალური": "Formal thanks", "მარაგში აღარ არის": "Out of stock", "მაღაზიაში": "In the shop", "მეგობართან შეხვედრა": "Meeting a friend", "მეგობართან — გეგმები შაბათ-კვირას": "With a friend — weekend plans", "მეზობელთან გაცნობა": "Meeting the neighbour", "მეზობლები და ხმაური": "Neighbours and noise", "მეტრო და რუკა": "Metro and map", "მზად არის თუ არა საბუთი": "Is the document ready?", "მიზანი და გეგმა": "Goals and plans", "მისამართის დაზუსტება": "Checking the address", "მისამართის შეცვლა": "Changing your address", "მიტანა სახლში": "Home delivery", "მოსინჯვა": "Trying it on", "მოწვევა": "An invitation", "მუცლის ტკივილი": "Stomach ache", "ნელი ლაპარაკი": "Speaking slowly", "ნომრის კითხვა": "Asking for a number", "ოთახები და ზომა": "Rooms and size", "ორ ადამიანზე": "For two people", "ორი ნივთის შედარება": "Comparing two items", "ოჯახზე საუბარი": "Talking about family", "პარკინგი": "Parking", "პირველი გაკვეთილი": "First lesson", "პირველი გაცნობა": "First introductions", "პირველი დღე სამსახურში": "First day at work", "პირველი დღე ცენტრში": "First day at the centre", "პრეფექტურა და საბუთები": "Prefecture and documents", "პრობლემა უფროსთან": "A problem with the boss", "პურის მაღაზიაში": "At the bakery", "რანდევუს გადადება": "Rescheduling an appointment", "რანდევუს დანიშვნა": "Making an appointment", "რაღაცის გარეშე": "Without something", "რეკომენდაცია": "Recommendation", "რემონტი და შეღებვა": "Repairs and painting", "რიგი და ნომერი": "Queue and ticket number", "როგორ მივიღო წამალი": "How to take the medicine", "როდის ვიწყებ": "When do I start?", "საბუთები რა მოვიტანო": "Which documents to bring", "საბუთების სია": "List of documents", "საბუთი მიღებულია": "Document received", "სად არის განყოფილება": "Where is the department?", "სად არის ოთახი": "Where is the room?", "საიდან ხარ": "Where are you from?", "საკლასო ოთახში": "In the classroom", "სალაროს რიგი": "Queue at the till", "სამსახური და გასაუბრება": "Work and job interviews", "სამსახურის გასაუბრება": "Job interview", "სამსახურის დატოვება": "Leaving a job", "სამუშაო საათები": "Opening hours", "სამუშაო საათები ტელეფონით": "Opening hours by phone", "სასადილოში": "In the canteen", "სასწრაფო დახმარება": "Emergency help", "საშინაო დავალება": "Homework", "საჩუქარი": "A gift", "საცხოვრებელი და მეპატრონე": "Housing and the landlord", "საჭმელი და გემოვნება": "Food and tastes", "სიმპტომები": "Symptoms", "სოციალური ნომერი": "Social security number", "სპორტდარბაზში": "At the gym", "ტანსაცმლის მაღაზიაში": "At the clothes shop", "ტაქსი": "Taxi", "ტელეფონით საუბარი": "Talking on the phone", "ტელეფონით შეხვედრა": "Appointment by phone", "ტელეფონის პრობლემა": "Phone problems", "ტკივილი": "Pain", "ტკივილი ვარჯიშისას": "Pain during exercise", "ტუალეტი და ვაიფაი": "Toilets and wifi", "უარი თავაზიანად": "Saying no politely", "უკეთ ვარ": "I'm feeling better", "უნიფორმა და ტანსაცმელი": "Uniform and clothes", "ფასდაკლება": "Discount", "ფასის კითხვა": "Asking the price", "ფასის კითხვა ტელეფონით": "Asking the price by phone", "ფერი": "Colour", "ფეხით რამდენი წუთია": "How many minutes on foot?", "ფილმი და კინო": "Films and cinema", "ფორმულარის შევსება": "Filling in a form", "ფოსტა და წერილი": "Post and letters", "ფოტოები": "ID photos", "ფრანგულის სწავლა": "Learning French", "ქვითარი": "Receipt", "ქვითარი და გარანტია": "Receipt and guarantee", "ქირის გადახდა": "Paying the rent", "ქირის დაგვიანება": "Late rent", "ქირის ფასი": "Rent price", "შაბათ-კვირის გეგმები": "Weekend plans", "შეკვეთის შეცვლა": "Changing your order", "შესვენება": "Break time", "შესვლის თარიღი": "Move-in date", "შეტყობინების დატოვება": "Leaving a message", "შეცდომა სახელში": "A mistake in your name", "შეხვედრის ადგილი": "Meeting place", "შეხვედრის დანიშვნა": "Making an appointment", "შვებულება": "Holidays / leave", "ჩანთა": "A bag", "ჩემი პროგრესი": "My progress", "ცნობა სკოლისთვის": "Certificate for school", "ცუდი ამბავი და მხარდაჭერა": "Bad news and support", "ცუდი კავშირი": "Bad connection", "ცხელი თუ ცივი": "Hot or cold", "ცხოველი სახლში": "Pets at home", "ძვირია": "It's expensive", "წვიმა და ქოლგა": "Rain and umbrellas", "წიგნი დამავიწყდა": "I forgot my book", "წყვილებში მუშაობა": "Working in pairs", "წყლის გაჟონვა": "Water leak", "ხარისხის პრობლემა": "Quality problem", "ხელახლა დარეკვა": "Calling back", "ხელფასი": "Salary", "ხელფასი არ მიუღია": "Salary not received", "ხელშეკრულება": "The contract", "ჰობი და თავისუფალი დრო": "Hobbies and free time", "როგორ წავიკითხოთ ფრანგული": "How to read French", "ისწავლე 7 მთავარი წესი — და ფრანგულ სიტყვებს თავად წაიკითხავ.": "Learn 7 main rules — and you'll read French words yourself.", "გაცნობა და მისალმება": "Introductions and greetings", "თქვი ვინ ხარ, საიდან ხარ და რამდენი წლის ხარ.": "Say who you are, where you're from and how old you are.", "être და avoir — ორი მთავარი ზმნა": "être and avoir — the two main verbs", "ისწავლე „ყოფნა“ და „ქონა“ — ამ ორი ზმნით 100 წინადადებას ააწყობ.": "Learn 'to be' and 'to have' — with these two verbs you'll build 100 sentences.", "le, la, un, une — პატარა სიტყვები არსებით სახელთან": "le, la, un, une — little words with nouns", "გაიგე, რატომ არის le pain და la table — და როგორ დაიმახსოვრო.": "Understand why it's le pain and la table — and how to remember.", "აწმყო დრო — ყველაზე ხშირი ზმნები": "Present tense — the most common verbs", "ისწავლე ერთი ნიმუში და ასობით ზმნით ილაპარაკებ აწმყოში.": "Learn one pattern and speak in the present with hundreds of verbs.", "უარყოფა და კითხვები": "Negation and questions", "თქვი „არა“ სწორად და დასვი ნებისმიერი კითხვა.": "Say 'no' correctly and ask any question.", "მინდა, შემიძლია, უნდა — სამი ძლიერი ზმნა": "Want, can, must — three powerful verbs", "ამ სამი ზმნით + მეორე ზმნით ასობით წინადადებას ააწყობ.": "With these three verbs + a second verb you'll build hundreds of sentences.", "ჩემი დღე — ყოველდღიური რუტინა": "My day — daily routine", "მოყევი შენი დღე: ვდგები, ვიბან, ვსაუზმობ, მივდივარ...": "Talk about your day: I get up, I wash, I have breakfast, I go...", "წარსული დრო — რა მოხდა გუშინ": "Past tense — what happened yesterday", "მოყევი გუშინდელი დღე მარტივი და სწორი ფორმით.": "Talk about yesterday in a simple, correct form.", "მომავალი — გეგმები და ოცნებები": "The future — plans and dreams", "თქვი რას გააკეთებ ხვალ, შემდეგ კვირას და მომავალ წელს.": "Say what you'll do tomorrow, next week and next year.", "აღწერა და შედარება": "Describing and comparing", "აღწერე ადამიანები და ნივთები, შეადარე ერთმანეთს.": "Describe people and things, and compare them.", "სად არის? — ადგილები და მიმართულებები": "Where is it? — places and directions", "იკითხე გზა, გაიგე პასუხი და არ დაიკარგო.": "Ask the way, understand the answer and don't get lost.", "A1 · ფრანგული ხმები და კითხვა": "A1 · French sounds and reading", "ისწავლე, როგორ იკითხება ფრანგული სიტყვები, რომ თავიდანვე სწორად თქვა.": "Learn how French words are read, so you say them right from the start.", "A1 · მისალმება და გაცნობა": "A1 · Greetings and introductions", "თქვი შენი სახელი, საიდან ხარ და სად ცხოვრობ.": "Say your name, where you're from and where you live.", "A1 · რიცხვები, ასაკი და ტელეფონი": "A1 · Numbers, age and phone", "დაითვალე 100-მდე, თქვი შენი ასაკი და ტელეფონის ნომერი.": "Count to 100, say your age and phone number.", "A1 · ოჯახი და ადამიანები": "A1 · Family and people", "ისაუბრე შენს ოჯახზე: დედა, მამა, და, ძმა და მეგობრები.": "Talk about your family: mother, father, sister, brother and friends.", "A1 · სახლი და ოთახი": "A1 · House and room", "თქვი სად არის ნივთები და ისაუბრე შენს ოთახზე.": "Say where things are and talk about your room.", "A1 · საჭმელი და კაფე": "A1 · Food and café", "შეუკვეთე კაფეში და თქვი რა გიყვარს და რა — არა.": "Order in a café and say what you like and don't like.", "A1 · დღეები, საათი და ჩემი დღე": "A1 · Days, time and my day", "თქვი რომელი დღეა, რომელი საათია და რას აკეთებ ყოველ დღე.": "Say what day it is, what time it is and what you do every day.", "A1 · ქალაქი და გზა": "A1 · City and directions", "იკითხე გზა და გაიგე პასუხი: მარცხნივ, მარჯვნივ, პირდაპირ.": "Ask the way and understand: left, right, straight on.", "A1 · მაღაზია და ფასი": "A1 · Shop and prices", "იყიდე ტანსაცმელი: ზომა, ფერი, ფასი და გადახდა.": "Buy clothes: size, colour, price and payment.", "A1 · ჯანმრთელობა და დახმარება": "A1 · Health and help", "თქვი სად გტკივა და სთხოვე დახმარება, როცა ვერ იგებ.": "Say where it hurts and ask for help when you don't understand.", "A1 · გრამატიკა: être და avoir": "A1 · Grammar: être and avoir", "ორი ყველაზე მნიშვნელოვანი ზმნა: „ვარ“ და „მაქვს“. ამ ორით ასობით წინადადებას იტყვი.": "The two most important verbs: 'I am' and 'I have'. With them you'll say hundreds of sentences.", "A1 · გრამატიკა: არტიკლები და კითხვები": "A1 · Grammar: articles and questions", "le, la, les, un, une — და როგორ დასვა მარტივი კითხვა ფრანგულად.": "le, la, les, un, une — and how to ask a simple question in French.", "მისალმება და თავაზიანობა": "Greetings and politeness", "ადამიანები და ოჯახი": "People and family", "ცენტრი და საცხოვრებელი": "Centre and housing", "საკლასო ოთახი და სწავლა": "Classroom and learning", "საჭმელი და კვება": "Food and meals", "ხილი, ბოსტნეული, სასმელი": "Fruit, vegetables, drinks", "დრო, დღეები, თვეები": "Time, days, months", "რიცხვები და რაოდენობა": "Numbers and quantities", "სხეული და ჯანმრთელობა": "Body and health", "ტანსაცმელი და ფერები": "Clothes and colours", "ოთახი და ნივთები": "Room and objects", "ქალაქი და ტრანსპორტი": "City and transport", "სამსახური და პროფესიები": "Work and professions", "სპორტი და თავისუფალი დრო": "Sport and free time", "ამინდი და ბუნება": "Weather and nature", "გრძნობები და ხასიათი": "Feelings and character", "50 მთავარი ზმნა": "50 main verbs", "ზედსართავი სახელები": "Adjectives", "კითხვითი სიტყვები და კავშირები": "Question words and connectors", "მაღაზია, ფული, ტელეფონი": "Shop, money, phone", "მისალმება და გაცნობა": "Greetings and introductions", "დღე სასწავლო ცენტრში": "A day at the training centre", "დახმარების თხოვნა": "Asking for help", "გზა და მიმართულებები": "Directions", "ჯანმრთელობა და ექთანი": "Health and the nurse", "დრო და გეგმები": "Time and plans", "ამინდი": "Weather", "გრძნობები და აზრი": "Feelings and opinions", "ოჯახი და მეგობრები": "Family and friends", "სპორტი და დასვენება": "Sport and rest", "სამსახური": "Work", "ტელეფონი და შეტყობინებები": "Phone and messages", "ადმინისტრაცია და დოკუმენტები": "Administration and documents", "ოთახი და თანაცხოვრება": "Room and living together", "საჭმელი: მიყვარს / არ მიყვარს": "Food: I like / I don't like", "მომავალი გეგმები და ოცნებები": "Future plans and dreams", "A1 · მისალმება და თავაზიანობა": "A1 · Greetings and politeness", "A1 · ადამიანები და ოჯახი": "A1 · People and family", "A1 · რიცხვები და დღეები": "A1 · Numbers and days", "A1 · საჭმელი და სასმელი": "A1 · Food and drinks", "A1 · სახლი და ქალაქი": "A1 · House and city", "A1 · სხეული, ტანსაცმელი, ფერები": "A1 · Body, clothes, colours", "A1 · მთავარი ზმნები": "A1 · Main verbs", "A1 · კითხვები და პატარა სიტყვები": "A1 · Questions and little words", "A1 · დრო, თვეები და ამინდი": "A1 · Time, months and weather", "A1 · სკოლა, სწავლა და სამსახური": "A1 · School, learning and work", "A1 · ოჯახი და მეგობრები": "A1 · Family and friends", "A1 · გაკვეთილი და დახმარება": "A1 · Lessons and help", "A1 · ქალაქი და ტრანსპორტი": "A1 · City and transport", "A1 · ჯანმრთელობა": "A1 · Health", "A1 · დრო და ჩემი დღე": "A1 · Time and my day", "A1 · გრამატიკა წინადადებებში": "A1 · Grammar in sentences", "წარსული დრო — passé composé": "Past tense — passé composé", "ხშირი participe passé ფორმები": "Common participe passé forms", "წარსულის ფონი — imparfait": "Past background — imparfait", "parler imparfait-ში": "parler in the imparfait", "ახლო მომავალი — futur proche": "Near future — futur proche", "ბრძანება და თხოვნა — impératif": "Commands and requests — impératif", "მაგალითები": "Examples", "უარყოფა — ne … pas": "Negation — ne … pas", "უარყოფის სიტყვები": "Negation words", "კითხვები": "Questions", "კითხვის სიტყვები": "Question words", "არტიკლები — le, la, un, une, du": "Articles — le, la, un, une, du", "არტიკლები": "Articles", "ნაცვალსახელები": "Pronouns", "მოკლე ნაცვალსახელები": "Short pronouns", "კუთვნილება — mon, ma, mes": "Possession — mon, ma, mes", "კუთვნილების ცხრილი": "Possessive table", "წინდებულები — à, de, en, chez": "Prepositions — à, de, en, chez", "ხშირი წინდებულები": "Common prepositions", "შედარება — plus … que": "Comparison — plus … que", "შედარების ფორმები": "Comparison forms", "ყოფნა (ვარ, ხარ, არის)": "to be (I am, you are, he/she is)", "ქონა (მაქვს, გაქვს, აქვს)": "to have (I have, you have, he/she has)", "წასვლა, მისვლა": "to go", "კეთება": "to do / make", "შეძლება (შემიძლია)": "can (I can)", "ნდომა (მინდა)": "to want (I want)", "ვალდებულება (უნდა, მიწევს)": "must / have to", "მოსვლა": "to come", "აღება; ტრანსპორტზე ჯდომა": "to take; to catch transport", "ლაპარაკი — ჩვეულებრივი -er ზმნა": "to speak — regular -er verb", "დამთავრება — ჩვეულებრივი -ir ზმნა": "to finish — regular -ir verb", "ლოდინი — ჩვეულებრივი -re ზმნა": "to wait — regular -re verb", "ადგომა — უკუქცევითი ზმნა": "to get up — reflexive verb", "დამწყები": "Beginner", "გამბედავი მოსწავლე": "Brave student", "მოლაპარაკე": "Speaker", "თავდაჯერებული მოლაპარაკე": "Confident speaker", "ფრანგულის მეგობარი": "Friend of French", "ფრანგულის ოსტატი": "French master", "ყოველი დღე 10 წუთი — და ერთ თვეში შენ თვითონ გაოცდები.": "10 minutes every day — and in a month you'll surprise yourself.", "შეცდომა სწავლის ნაწილია. ვინც არ ცდება, ის არ ლაპარაკობს.": "Mistakes are part of learning. Whoever never makes mistakes never speaks.", "ნელა, მაგრამ ყოველ დღე. ასე იგება ენა.": "Slowly, but every day. That's how a language is built.", "შენ უკვე იცი მეტი, ვიდრე გუშინ. ეს არის პროგრესი.": "You already know more than yesterday. That is progress.", "ხმამაღლა თქვი. შენი ხმა შენი საუკეთესო მასწავლებელია.": "Say it out loud. Your voice is your best teacher.", "ერთი წინადადება დღეში = 365 წინადადება წელიწადში.": "One sentence a day = 365 sentences a year.", "ფრანგები აფასებენ მცდელობას. გაბედე ლაპარაკი!": "French people appreciate the effort. Dare to speak!", "0-დან 10-მდე": "From 0 to 10", "11-დან 100-მდე": "From 11 to 100", "aller — წასვლა (განსაკუთრებული, მაგრამ ძალიან ხშირი)": "aller — to go (irregular, but very common)", "avoir = ქონა (მაქვს, გაქვს, აქვს)": "avoir = to have (I have, you have, he/she has)", "avoir — მაქვს, გაქვს, აქვს": "avoir — I have, you have, he/she has", "dans, sur, sous — ში, ზე, ქვეშ": "dans, sur, sous — in, on, under", "de, du, de la — „-დან / -ის“": "de, du, de la — 'from / of'", "devoir = ვალდებულება (უნდა)": "devoir = must / have to", "l' — როცა სიტყვა ხმოვნით იწყება": "l' — when a word starts with a vowel", "le, la, les — „ის“ კონკრეტული ნივთი": "le, la, les — 'the' specific thing", "le/la თუ un/une?": "le/la or un/une?", "mon, ma, mes — ჩემი": "mon, ma, mes — my", "ne ... pas — ზმნა ორ სიტყვას შორისაა": "ne ... pas — the verb sits between two words", "on — პატარა სიტყვა დიდი საქმისთვის": "on — a little word for big jobs", "ou = უ, მაგრამ u = იუ": "ou = 'oo', but u = 'ew'", "pas-ს ნათესავები: jamais, plus, rien": "Relatives of pas: jamais, plus, rien", "pouvoir = შესაძლებლობა (შემიძლია)": "pouvoir = can (I can)", "se lever, se laver — „თავს“ ზმნები": "se lever, se laver — 'oneself' verbs", "tu თუ vous?": "tu or vous?", "un, une, des — „ერთი / რაღაც“": "un, une, des — 'a / some'", "vouloir = სურვილი (მინდა)": "vouloir = to want (I want)", "à, au, à la, aux — „-ში / -ზე“": "à, au, à la, aux — 'in / at / to'", "être = ყოფნა (ვარ, ხარ, არის)": "être = to be (I am, you are, he/she is)", "être — ვარ, ხარ, არის": "être — I am, you are, he/she is", "ადამიანის აღწერა": "Describing a person", "ადგილის სიტყვები": "Place words", "ასაკი — ფრანგები „მაქვს“-ს ამბობენ": "Age — the French say 'I have'", "აწმყო დრო — je parle": "Present tense — je parle", "გზის კითხვა თავაზიანად": "Asking the way politely", "დახმარება და გაუგებრობა": "Help and not understanding", "დროის თქმა": "Telling the time", "დროის სიტყვები მომავლისთვის": "Time words for the future", "ერთი დღე სასწავლო ცენტრში": "One day at the training centre", "ერთი ნიმუში — ასობით ზმნა": "One pattern — hundreds of verbs", "ექიმთან და აფთიაქში": "At the doctor and pharmacy", "ზედსართავი სახელი არსებითის შემდეგ დგას": "The adjective goes after the noun", "ზოგი ზმნა être-ით მიდის": "Some verbs go with être", "ზომა და ფერი": "Size and colour", "კაფეში შეკვეთა": "Ordering in a café", "კვირის დღეები": "Days of the week", "კითხვა — სამი გზა, პირველი ყველაზე ადვილია": "Questions — three ways, the first is easiest", "კითხვები: est-ce que, où, quand, comment, pourquoi": "Questions: est-ce que, où, quand, comment, pourquoi", "კითხვითი სიტყვები": "Question words", "მდედრობითი ფორმა: +e": "Feminine form: +e", "მიმართულებები": "Directions", "მიყვარს / არ მიყვარს": "I like / I don't like", "მშია და მწყურია": "I'm hungry and thirsty", "ნიმუში: ძლიერი ზმნა + მეორე ზმნა უცვლელად": "Pattern: strong verb + second verb unchanged", "ოცნებები და მიზნები": "Dreams and goals", "პატარა ხრიკი დამახსოვრებისთვის": "A little memory trick", "პირველი წინადადებები": "First sentences", "რატომ არის რთული ფრანგული კითხვა?": "Why are French questions hard?", "რეცეპტი: avoir + ზმნის წარსული ფორმა": "Recipe: avoir + past form of the verb", "როგორ ივარჯიშო ყოველ დღე": "How to practise every day", "როგორ ხარ?": "How are you?", "რომელი როდის? მარტივი წესი": "Which one when? A simple rule", "რომელი საათია?": "What time is it?", "სად არის…?": "Where is…?", "სახლში": "At home", "სიტყვები თანმიმდევრობისთვის": "Words for sequence", "უარყოფა წარსულში": "Negation in the past", "უარყოფა: ne … pas = არ / არა": "Negation: ne … pas = not / no", "ფრანგულში ყველა ასო არ ისმის": "In French, not every letter is heard", "ფრანგულში ყოველი ნივთი „ბიჭია“ ან „გოგო“": "In French every thing is 'a boy' or 'a girl'", "ყველაზე ადვილი მომავალი: aller + ზმნა": "The easiest future: aller + verb", "ყოველდღე სახლში": "Every day at home", "ყოველდღიური ზმნები იმავე ნიმუშით": "Everyday verbs with the same pattern", "შედარება: plus... que": "Comparison: plus... que", "ჩემი დღე": "My day", "ჩემი ოჯახი": "My family", "ჩემი, შენი: mon, ma, mes — ton, ta, tes": "My, your: mon, ma, mes — ton, ta, tes", "ცუდად ვარ": "I feel ill", "ცხვირის ხმები — (ნ)": "Nasal sounds — (n)", "ძალიან, საკმაოდ, ცოტა": "Very, quite, a little", "წესი 1 — ბოლო ასოები ხშირად ჩუმია": "Rule 1 — final letters are often silent", "წესი 2 — ცხვირის ხმები (ნ)": "Rule 2 — nasal sounds (n)", "წესი 3 — ou = უ, მაგრამ u = იუ": "Rule 3 — ou = 'oo', but u = 'ew'", "წესი 4 — ასოების წყვილები": "Rule 4 — letter pairs", "წესი 5 — მახვილი ყოველთვის ბოლოს": "Rule 5 — stress always at the end", "ხშირი ზმნების წარსული ფორმები": "Past forms of common verbs"};
+var TITLE_EN = {"A1 · პირველი გაცნობა": "A1 · First introductions", "A1 · კაფე და რესტორანი": "A1 · Café and restaurant", "A1 · პურის მაღაზიაში": "A1 · At the bakery", "A1 · გზა და ტრანსპორტი": "A1 · Directions and transport", "A1 · მაღაზია და სუპერმარკეტი": "A1 · Shop and supermarket", "A1 · ექიმი და აფთიაქი": "A1 · Doctor and pharmacy", "A1 · ტელეფონი და შეხვედრა": "A1 · Phone and appointments", "A1 · პირველი გაკვეთილი": "A1 · First lesson", "A1 · ამინდი და პარკი": "A1 · Weather and the park", "A1 · სამსახური და გასაუბრება": "A1 · Work and job interviews", "A1 · საცხოვრებელი და მეპატრონე": "A1 · Housing and the landlord", "A1 · პრეფექტურა და საბუთები": "A1 · Prefecture and documents", "A2 · პირველი დღე ცენტრში": "A2 · First day at the centre", "A2 · სასადილო და კაფე": "A2 · Canteen and café", "A2 · საკლასო ოთახში": "A2 · In the classroom", "A2 · ჯანმრთელობა: ექთანი, ექიმი, აფთიაქი": "A2 · Health: nurse, doctor, pharmacy", "A2 · გზა, ავტობუსი და მატარებელი": "A2 · Directions, bus and train", "A2 · მაღაზია და სუპერმარკეტი": "A2 · Shop and supermarket", "A2 · მეგობრები და გეგმები": "A2 · Friends and plans", "A2 · სპორტდარბაზში": "A2 · At the gym", "A2 · ადმინისტრაცია და პრეფექტურა": "A2 · Administration and prefecture", "A2 · ტელეფონი და შეხვედრა": "A2 · Phone and appointments", "A2 · სამსახური და გასაუბრება": "A2 · Work and job interviews", "A2 · საცხოვრებელი და მეპატრონე": "A2 · Housing and the landlord", "ბინა / მეპატრონე": "Flat / landlord", "ბულანჟერი, დილით": "Bakery, in the morning", "ექიმის კაბინეტი და აფთიაქი": "Doctor's office and pharmacy", "კაფე, დილით": "Café, in the morning", "მაღაზია — ტანსაცმელი": "Shop — clothes", "მაღაზია, შაბათს": "Shop, on Saturday", "მეგობართან — შაბათ-კვირა": "With a friend — the weekend", "ოფისი — საბუთები": "Office — documents", "პრეფექტურა / ადმინისტრაცია": "Prefecture / administration", "საკლასო ოთახი": "Classroom", "სამედიცინო ოთახი და აფთიაქი": "Medical room and pharmacy", "სამსახური / გასაუბრება": "Work / interview", "სასტუმრო — გასაუბრება": "Hotel — interview", "სასწავლო ცენტრი — გაკვეთილი": "Training centre — lesson", "სასწავლო ცენტრი — მიღება": "Training centre — reception", "სასწავლო ცენტრი — სასადილო": "Training centre — canteen", "სასწავლო ცენტრი — სპორტი": "Training centre — sport", "ტელეფონი": "Phone", "ტელეფონი, საღამოს": "Phone, in the evening", "ქალაქი — ქუჩა და სადგური": "City — street and station", "ქალაქში, ქუჩაში და სადგურზე": "In the city, street and station", "ქუჩაში, ახალი მეგობარი": "On the street, a new friend", "ქუჩაში, მეგობართან": "On the street, with a friend", "ადმინისტრატორი": "Receptionist", "ანა": "Anna", "გამვლელი": "Passer-by", "გამყიდველი": "Shop assistant", "დამსაქმებელი": "Employer", "ექთანი": "Nurse", "ექიმი": "Doctor", "თანამშრომელი": "Staff member", "კანდიდატი": "Candidate", "ლეო": "Léo", "მასწავლებელი": "Teacher", "მეგობარი": "Friend", "მეპატრონე": "Landlord", "მზარეული": "Cook", "მოლარე": "Ticket clerk", "მოსწავლე": "Student", "მოქირავნე": "Tenant", "მწვრთნელი": "Coach", "ოფიციანტი": "Waiter", "პერსონალი": "Staff", "ადგილი და ჯავშანი": "A table and a reservation", "ადგილი მატარებელში": "Your seat on the train", "ადმინისტრაციაში — დოკუმენტები": "At the office — documents", "ავად ვარ, ვერ მოვალ": "I'm ill, I can't come", "ავეჯი": "Furniture", "ავტობუსი და მატარებელი": "Bus and train", "ავტობუსის გაჩერება": "The bus stop", "ავტობუსში ასვლა": "Getting on the bus", "ალერგია": "Allergy", "ალერგია წამალზე": "Allergy to medicine", "ამინდი და პარკი": "Weather and the park", "ამინდი და პატარა საუბარი": "Weather and small talk", "ამინდი დღეს": "Today's weather", "ანალიზები": "Medical tests", "არ მესმის ადმინისტრაციული ენა": "I don't understand admin language", "არასწორი ზომა": "Wrong size", "არასწორი ნომერი": "Wrong number", "არასწორი შეკვეთა": "Wrong order", "აფთიაქი ღამით": "Pharmacy at night", "აფთიაქში წამალი": "Medicine at the pharmacy", "აღჭურვილობა": "Equipment", "ბანკის ანგარიში": "Bank account", "ბარათი არ მუშაობს": "The card doesn't work", "ბარგი და ჩანთა": "Luggage and bags", "ბილეთის ყიდვა": "Buying a ticket", "ბილეთის შეცვლა": "Changing a ticket", "ბინის დატოვება": "Leaving the flat", "გადადება": "Postponing", "გადახდა": "Paying", "გადახდა და დაზღვევა": "Payment and insurance", "გადახდა და მარკა": "Payment and the tax stamp", "გადაჯდომა": "Changing trains", "გათბობა არ მუშაობს": "The heating doesn't work", "გაიმეორეთ ნელა": "Repeat slowly", "გაკვეთილის გადადება": "Lesson postponed", "გამგზავრების დრო": "Departure time", "გამოცდა": "The exam", "გამოცდილება": "Experience", "განრიგი": "Schedule", "გასატანად": "To take away", "გასაუბრება": "The interview", "გასაღები დაიკარგა": "Lost key", "გაუქმება": "Cancelling", "გაუქმებული მატარებელი": "Cancelled train", "გაცვლა": "Exchanging", "გზის კითხვა": "Asking for directions", "გზის კითხვა ქალაქში": "Asking for directions in the city", "გირაო": "The deposit", "დაბადების დღე": "Birthday", "დაბრუნება": "Returning an item", "დაგვიანება": "Delay", "დაგვიანება გაკვეთილზე": "Late for the lesson", "დაგვიანება მეგობართან": "Late meeting a friend", "დაგვიანება სამსახურში": "Late for work", "დაგვიანების გაფრთხილება": "Warning you'll be late", "დაკარგული გზა": "Lost on the way", "დაკარგული ნივთი": "Lost property", "დაკარგული საბუთი": "Lost document", "დამატება": "Asking for more", "დასვენება და სამსახური": "Rest and work", "დაღლილი ვარ": "I'm tired", "დახმარების თხოვნა კოლეგას": "Asking a colleague for help", "დეფექტი": "A defect", "დროის შეთანხმება": "Agreeing a time", "ექთანთან — ცუდად ვარ": "At the nurse — I feel ill", "ექიმთან": "At the doctor", "ვადის გაგრძელება": "Renewing a document", "ვაქცინა": "Vaccination", "ველოსიპედი და გაქირავება": "Renting a bicycle", "ვერ გავიგე": "I didn't understand", "ვერ გავიგე, გაიმეორეთ": "I didn't understand, repeat please", "ზამთარი და სიცივე": "Winter and cold", "ზეგანაკვეთური სამუშაო": "Overtime work", "ზომა": "Size", "თანხის დაბრუნება": "Getting a refund", "თარგმანი საბუთის": "Translating a document", "თვალის პრობლემა": "Eye problems", "ინტერნეტი და კომუნალურები": "Internet and utilities", "ინტერნეტი სახლში": "Internet at home", "კარგი ამბავი": "Good news", "კაფეში": "At the café", "კბილის ტკივილი": "Toothache", "კითხვის დასმა": "Asking a question", "კონტრაქტი": "The contract", "კონტროლიორი": "Ticket inspector", "ლოდინი და რიგი": "Waiting and queues", "ლოდინის დრო": "Waiting time", "მადლობა და დამშვიდობება": "Thanks and goodbye", "მადლობა ოფიციალური": "Formal thanks", "მარაგში აღარ არის": "Out of stock", "მაღაზიაში": "In the shop", "მეგობართან შეხვედრა": "Meeting a friend", "მეგობართან — გეგმები შაბათ-კვირას": "With a friend — weekend plans", "მეზობელთან გაცნობა": "Meeting the neighbour", "მეზობლები და ხმაური": "Neighbours and noise", "მეტრო და რუკა": "Metro and map", "მზად არის თუ არა საბუთი": "Is the document ready?", "მიზანი და გეგმა": "Goals and plans", "მისამართის დაზუსტება": "Checking the address", "მისამართის შეცვლა": "Changing your address", "მიტანა სახლში": "Home delivery", "მოსინჯვა": "Trying it on", "მოწვევა": "An invitation", "მუცლის ტკივილი": "Stomach ache", "ნელი ლაპარაკი": "Speaking slowly", "ნომრის კითხვა": "Asking for a number", "ოთახები და ზომა": "Rooms and size", "ორ ადამიანზე": "For two people", "ორი ნივთის შედარება": "Comparing two items", "ოჯახზე საუბარი": "Talking about family", "პარკინგი": "Parking", "პირველი გაკვეთილი": "First lesson", "პირველი გაცნობა": "First introductions", "პირველი დღე სამსახურში": "First day at work", "პირველი დღე ცენტრში": "First day at the centre", "პრეფექტურა და საბუთები": "Prefecture and documents", "პრობლემა უფროსთან": "A problem with the boss", "პურის მაღაზიაში": "At the bakery", "რანდევუს გადადება": "Rescheduling an appointment", "რანდევუს დანიშვნა": "Making an appointment", "რაღაცის გარეშე": "Without something", "რეკომენდაცია": "Recommendation", "რემონტი და შეღებვა": "Repairs and painting", "რიგი და ნომერი": "Queue and ticket number", "როგორ მივიღო წამალი": "How to take the medicine", "როდის ვიწყებ": "When do I start?", "საბუთები რა მოვიტანო": "Which documents to bring", "საბუთების სია": "List of documents", "საბუთი მიღებულია": "Document received", "სად არის განყოფილება": "Where is the department?", "სად არის ოთახი": "Where is the room?", "საიდან ხარ": "Where are you from?", "საკლასო ოთახში": "In the classroom", "სალაროს რიგი": "Queue at the till", "სამსახური და გასაუბრება": "Work and job interviews", "სამსახურის გასაუბრება": "Job interview", "სამსახურის დატოვება": "Leaving a job", "სამუშაო საათები": "Opening hours", "სამუშაო საათები ტელეფონით": "Opening hours by phone", "სასადილოში": "In the canteen", "სასწრაფო დახმარება": "Emergency help", "საშინაო დავალება": "Homework", "საჩუქარი": "A gift", "საცხოვრებელი და მეპატრონე": "Housing and the landlord", "საჭმელი და გემოვნება": "Food and tastes", "სიმპტომები": "Symptoms", "სოციალური ნომერი": "Social security number", "სპორტდარბაზში": "At the gym", "ტანსაცმლის მაღაზიაში": "At the clothes shop", "ტაქსი": "Taxi", "ტელეფონით საუბარი": "Talking on the phone", "ტელეფონით შეხვედრა": "Appointment by phone", "ტელეფონის პრობლემა": "Phone problems", "ტკივილი": "Pain", "ტკივილი ვარჯიშისას": "Pain during exercise", "ტუალეტი და ვაიფაი": "Toilets and wifi", "უარი თავაზიანად": "Saying no politely", "უკეთ ვარ": "I'm feeling better", "უნიფორმა და ტანსაცმელი": "Uniform and clothes", "ფასდაკლება": "Discount", "ფასის კითხვა": "Asking the price", "ფასის კითხვა ტელეფონით": "Asking the price by phone", "ფერი": "Colour", "ფეხით რამდენი წუთია": "How many minutes on foot?", "ფილმი და კინო": "Films and cinema", "ფორმულარის შევსება": "Filling in a form", "ფოსტა და წერილი": "Post and letters", "ფოტოები": "ID photos", "ფრანგულის სწავლა": "Learning French", "ქვითარი": "Receipt", "ქვითარი და გარანტია": "Receipt and guarantee", "ქირის გადახდა": "Paying the rent", "ქირის დაგვიანება": "Late rent", "ქირის ფასი": "Rent price", "შაბათ-კვირის გეგმები": "Weekend plans", "შეკვეთის შეცვლა": "Changing your order", "შესვენება": "Break time", "შესვლის თარიღი": "Move-in date", "შეტყობინების დატოვება": "Leaving a message", "შეცდომა სახელში": "A mistake in your name", "შეხვედრის ადგილი": "Meeting place", "შეხვედრის დანიშვნა": "Making an appointment", "შვებულება": "Holidays / leave", "ჩანთა": "A bag", "ჩემი პროგრესი": "My progress", "ცნობა სკოლისთვის": "Certificate for school", "ცუდი ამბავი და მხარდაჭერა": "Bad news and support", "ცუდი კავშირი": "Bad connection", "ცხელი თუ ცივი": "Hot or cold", "ცხოველი სახლში": "Pets at home", "ძვირია": "It's expensive", "წვიმა და ქოლგა": "Rain and umbrellas", "წიგნი დამავიწყდა": "I forgot my book", "წყვილებში მუშაობა": "Working in pairs", "წყლის გაჟონვა": "Water leak", "ხარისხის პრობლემა": "Quality problem", "ხელახლა დარეკვა": "Calling back", "ხელფასი": "Salary", "ხელფასი არ მიუღია": "Salary not received", "ხელშეკრულება": "The contract", "ჰობი და თავისუფალი დრო": "Hobbies and free time", "როგორ წავიკითხოთ ფრანგული": "How to read French", "ისწავლე 7 მთავარი წესი — და ფრანგულ სიტყვებს თავად წაიკითხავ.": "Learn 7 main rules — and you'll read French words yourself.", "გაცნობა და მისალმება": "Introductions and greetings", "თქვი ვინ ხარ, საიდან ხარ და რამდენი წლის ხარ.": "Say who you are, where you're from and how old you are.", "être და avoir — ორი მთავარი ზმნა": "être and avoir — the two main verbs", "ისწავლე „ყოფნა“ და „ქონა“ — ამ ორი ზმნით 100 წინადადებას ააწყობ.": "Learn 'to be' and 'to have' — with these two verbs you'll build 100 sentences.", "le, la, un, une — პატარა სიტყვები არსებით სახელთან": "le, la, un, une — little words with nouns", "გაიგე, რატომ არის le pain და la table — და როგორ დაიმახსოვრო.": "Understand why it's le pain and la table — and how to remember.", "აწმყო დრო — ყველაზე ხშირი ზმნები": "Present tense — the most common verbs", "ისწავლე ერთი ნიმუში და ასობით ზმნით ილაპარაკებ აწმყოში.": "Learn one pattern and speak in the present with hundreds of verbs.", "უარყოფა და კითხვები": "Negation and questions", "თქვი „არა“ სწორად და დასვი ნებისმიერი კითხვა.": "Say 'no' correctly and ask any question.", "მინდა, შემიძლია, უნდა — სამი ძლიერი ზმნა": "Want, can, must — three powerful verbs", "ამ სამი ზმნით + მეორე ზმნით ასობით წინადადებას ააწყობ.": "With these three verbs + a second verb you'll build hundreds of sentences.", "ჩემი დღე — ყოველდღიური რუტინა": "My day — daily routine", "მოყევი შენი დღე: ვდგები, ვიბან, ვსაუზმობ, მივდივარ...": "Talk about your day: I get up, I wash, I have breakfast, I go...", "წარსული დრო — რა მოხდა გუშინ": "Past tense — what happened yesterday", "მოყევი გუშინდელი დღე მარტივი და სწორი ფორმით.": "Talk about yesterday in a simple, correct form.", "მომავალი — გეგმები და ოცნებები": "The future — plans and dreams", "თქვი რას გააკეთებ ხვალ, შემდეგ კვირას და მომავალ წელს.": "Say what you'll do tomorrow, next week and next year.", "აღწერა და შედარება": "Describing and comparing", "აღწერე ადამიანები და ნივთები, შეადარე ერთმანეთს.": "Describe people and things, and compare them.", "სად არის? — ადგილები და მიმართულებები": "Where is it? — places and directions", "იკითხე გზა, გაიგე პასუხი და არ დაიკარგო.": "Ask the way, understand the answer and don't get lost.", "A1 · ფრანგული ხმები და კითხვა": "A1 · French sounds and reading", "ისწავლე, როგორ იკითხება ფრანგული სიტყვები, რომ თავიდანვე სწორად თქვა.": "Learn how French words are read, so you say them right from the start.", "A1 · მისალმება და გაცნობა": "A1 · Greetings and introductions", "თქვი შენი სახელი, საიდან ხარ და სად ცხოვრობ.": "Say your name, where you're from and where you live.", "A1 · რიცხვები, ასაკი და ტელეფონი": "A1 · Numbers, age and phone", "დაითვალე 100-მდე, თქვი შენი ასაკი და ტელეფონის ნომერი.": "Count to 100, say your age and phone number.", "A1 · ოჯახი და ადამიანები": "A1 · Family and people", "ისაუბრე შენს ოჯახზე: დედა, მამა, და, ძმა და მეგობრები.": "Talk about your family: mother, father, sister, brother and friends.", "A1 · სახლი და ოთახი": "A1 · House and room", "თქვი სად არის ნივთები და ისაუბრე შენს ოთახზე.": "Say where things are and talk about your room.", "A1 · საჭმელი და კაფე": "A1 · Food and café", "შეუკვეთე კაფეში და თქვი რა გიყვარს და რა — არა.": "Order in a café and say what you like and don't like.", "A1 · დღეები, საათი და ჩემი დღე": "A1 · Days, time and my day", "თქვი რომელი დღეა, რომელი საათია და რას აკეთებ ყოველ დღე.": "Say what day it is, what time it is and what you do every day.", "A1 · ქალაქი და გზა": "A1 · City and directions", "იკითხე გზა და გაიგე პასუხი: მარცხნივ, მარჯვნივ, პირდაპირ.": "Ask the way and understand: left, right, straight on.", "A1 · მაღაზია და ფასი": "A1 · Shop and prices", "იყიდე ტანსაცმელი: ზომა, ფერი, ფასი და გადახდა.": "Buy clothes: size, colour, price and payment.", "A1 · ჯანმრთელობა და დახმარება": "A1 · Health and help", "თქვი სად გტკივა და სთხოვე დახმარება, როცა ვერ იგებ.": "Say where it hurts and ask for help when you don't understand.", "A1 · გრამატიკა: être და avoir": "A1 · Grammar: être and avoir", "ორი ყველაზე მნიშვნელოვანი ზმნა: „ვარ“ და „მაქვს“. ამ ორით ასობით წინადადებას იტყვი.": "The two most important verbs: 'I am' and 'I have'. With them you'll say hundreds of sentences.", "A1 · გრამატიკა: არტიკლები და კითხვები": "A1 · Grammar: articles and questions", "le, la, les, un, une — და როგორ დასვა მარტივი კითხვა ფრანგულად.": "le, la, les, un, une — and how to ask a simple question in French.", "მისალმება და თავაზიანობა": "Greetings and politeness", "ადამიანები და ოჯახი": "People and family", "ცენტრი და საცხოვრებელი": "Centre and housing", "საკლასო ოთახი და სწავლა": "Classroom and learning", "საჭმელი და კვება": "Food and meals", "ხილი, ბოსტნეული, სასმელი": "Fruit, vegetables, drinks", "დრო, დღეები, თვეები": "Time, days, months", "რიცხვები და რაოდენობა": "Numbers and quantities", "სხეული და ჯანმრთელობა": "Body and health", "ტანსაცმელი და ფერები": "Clothes and colours", "ოთახი და ნივთები": "Room and objects", "ქალაქი და ტრანსპორტი": "City and transport", "სამსახური და პროფესიები": "Work and professions", "სპორტი და თავისუფალი დრო": "Sport and free time", "ამინდი და ბუნება": "Weather and nature", "გრძნობები და ხასიათი": "Feelings and character", "50 მთავარი ზმნა": "50 main verbs", "ზედსართავი სახელები": "Adjectives", "კითხვითი სიტყვები და კავშირები": "Question words and connectors", "მაღაზია, ფული, ტელეფონი": "Shop, money, phone", "მისალმება და გაცნობა": "Greetings and introductions", "დღე სასწავლო ცენტრში": "A day at the training centre", "დახმარების თხოვნა": "Asking for help", "გზა და მიმართულებები": "Directions", "ჯანმრთელობა და ექთანი": "Health and the nurse", "დრო და გეგმები": "Time and plans", "ამინდი": "Weather", "გრძნობები და აზრი": "Feelings and opinions", "ოჯახი და მეგობრები": "Family and friends", "სპორტი და დასვენება": "Sport and rest", "სამსახური": "Work", "ტელეფონი და შეტყობინებები": "Phone and messages", "ადმინისტრაცია და დოკუმენტები": "Administration and documents", "ოთახი და თანაცხოვრება": "Room and living together", "საჭმელი: მიყვარს / არ მიყვარს": "Food: I like / I don't like", "მომავალი გეგმები და ოცნებები": "Future plans and dreams", "A1 · მისალმება და თავაზიანობა": "A1 · Greetings and politeness", "A1 · ადამიანები და ოჯახი": "A1 · People and family", "A1 · რიცხვები და დღეები": "A1 · Numbers and days", "A1 · საჭმელი და სასმელი": "A1 · Food and drinks", "A1 · სახლი და ქალაქი": "A1 · House and city", "A1 · სხეული, ტანსაცმელი, ფერები": "A1 · Body, clothes, colours", "A1 · მთავარი ზმნები": "A1 · Main verbs", "A1 · კითხვები და პატარა სიტყვები": "A1 · Questions and little words", "A1 · დრო, თვეები და ამინდი": "A1 · Time, months and weather", "A1 · სკოლა, სწავლა და სამსახური": "A1 · School, learning and work", "A1 · ოჯახი და მეგობრები": "A1 · Family and friends", "A1 · გაკვეთილი და დახმარება": "A1 · Lessons and help", "A1 · ქალაქი და ტრანსპორტი": "A1 · City and transport", "A1 · ჯანმრთელობა": "A1 · Health", "A1 · დრო და ჩემი დღე": "A1 · Time and my day", "A1 · გრამატიკა წინადადებებში": "A1 · Grammar in sentences", "წარსული დრო — passé composé": "Past tense — passé composé", "ხშირი participe passé ფორმები": "Common participe passé forms", "წარსულის ფონი — imparfait": "Past background — imparfait", "parler imparfait-ში": "parler in the imparfait", "ახლო მომავალი — futur proche": "Near future — futur proche", "ბრძანება და თხოვნა — impératif": "Commands and requests — impératif", "მაგალითები": "Examples", "უარყოფა — ne … pas": "Negation — ne … pas", "უარყოფის სიტყვები": "Negation words", "კითხვები": "Questions", "კითხვის სიტყვები": "Question words", "არტიკლები — le, la, un, une, du": "Articles — le, la, un, une, du", "არტიკლები": "Articles", "ნაცვალსახელები": "Pronouns", "მოკლე ნაცვალსახელები": "Short pronouns", "კუთვნილება — mon, ma, mes": "Possession — mon, ma, mes", "კუთვნილების ცხრილი": "Possessive table", "წინდებულები — à, de, en, chez": "Prepositions — à, de, en, chez", "ხშირი წინდებულები": "Common prepositions", "შედარება — plus … que": "Comparison — plus … que", "შედარების ფორმები": "Comparison forms", "ყოფნა (ვარ, ხარ, არის)": "to be (I am, you are, he/she is)", "ქონა (მაქვს, გაქვს, აქვს)": "to have (I have, you have, he/she has)", "წასვლა, მისვლა": "to go", "კეთება": "to do / make", "შეძლება (შემიძლია)": "can (I can)", "ნდომა (მინდა)": "to want (I want)", "ვალდებულება (უნდა, მიწევს)": "must / have to", "მოსვლა": "to come", "აღება; ტრანსპორტზე ჯდომა": "to take; to catch transport", "ლაპარაკი — ჩვეულებრივი -er ზმნა": "to speak — regular -er verb", "დამთავრება — ჩვეულებრივი -ir ზმნა": "to finish — regular -ir verb", "ლოდინი — ჩვეულებრივი -re ზმნა": "to wait — regular -re verb", "ადგომა — უკუქცევითი ზმნა": "to get up — reflexive verb", "დამწყები": "Beginner", "გამბედავი მოსწავლე": "Brave student", "მოლაპარაკე": "Speaker", "თავდაჯერებული მოლაპარაკე": "Confident speaker", "ფრანგულის მეგობარი": "Friend of French", "ფრანგულის ოსტატი": "French master", "ყოველი დღე 10 წუთი — და ერთ თვეში შენ თვითონ გაოცდები.": "10 minutes every day — and in a month you'll surprise yourself.", "შეცდომა სწავლის ნაწილია. ვინც არ ცდება, ის არ ლაპარაკობს.": "Mistakes are part of learning. Whoever never makes mistakes never speaks.", "ნელა, მაგრამ ყოველ დღე. ასე იგება ენა.": "Slowly, but every day. That's how a language is built.", "შენ უკვე იცი მეტი, ვიდრე გუშინ. ეს არის პროგრესი.": "You already know more than yesterday. That is progress.", "ხმამაღლა თქვი. შენი ხმა შენი საუკეთესო მასწავლებელია.": "Say it out loud. Your voice is your best teacher.", "ერთი წინადადება დღეში = 365 წინადადება წელიწადში.": "One sentence a day = 365 sentences a year.", "ფრანგები აფასებენ მცდელობას. გაბედე ლაპარაკი!": "French people appreciate the effort. Dare to speak!", "0-დან 10-მდე": "From 0 to 10", "11-დან 100-მდე": "From 11 to 100", "aller — წასვლა (განსაკუთრებული, მაგრამ ძალიან ხშირი)": "aller — to go (irregular, but very common)", "avoir = ქონა (მაქვს, გაქვს, აქვს)": "avoir = to have (I have, you have, he/she has)", "avoir — მაქვს, გაქვს, აქვს": "avoir — I have, you have, he/she has", "dans, sur, sous — ში, ზე, ქვეშ": "dans, sur, sous — in, on, under", "de, du, de la — „-დან / -ის“": "de, du, de la — 'from / of'", "devoir = ვალდებულება (უნდა)": "devoir = must / have to", "l' — როცა სიტყვა ხმოვნით იწყება": "l' — when a word starts with a vowel", "le, la, les — „ის“ კონკრეტული ნივთი": "le, la, les — 'the' specific thing", "le/la თუ un/une?": "le/la or un/une?", "mon, ma, mes — ჩემი": "mon, ma, mes — my", "ne ... pas — ზმნა ორ სიტყვას შორისაა": "ne ... pas — the verb sits between two words", "on — პატარა სიტყვა დიდი საქმისთვის": "on — a little word for big jobs", "ou = უ, მაგრამ u = იუ": "ou = 'oo', but u = 'ew'", "pas-ს ნათესავები: jamais, plus, rien": "Relatives of pas: jamais, plus, rien", "pouvoir = შესაძლებლობა (შემიძლია)": "pouvoir = can (I can)", "se lever, se laver — „თავს“ ზმნები": "se lever, se laver — 'oneself' verbs", "tu თუ vous?": "tu or vous?", "un, une, des — „ერთი / რაღაც“": "un, une, des — 'a / some'", "vouloir = სურვილი (მინდა)": "vouloir = to want (I want)", "à, au, à la, aux — „-ში / -ზე“": "à, au, à la, aux — 'in / at / to'", "être = ყოფნა (ვარ, ხარ, არის)": "être = to be (I am, you are, he/she is)", "être — ვარ, ხარ, არის": "être — I am, you are, he/she is", "ადამიანის აღწერა": "Describing a person", "ადგილის სიტყვები": "Place words", "ასაკი — ფრანგები „მაქვს“-ს ამბობენ": "Age — the French say 'I have'", "აწმყო დრო — je parle": "Present tense — je parle", "გზის კითხვა თავაზიანად": "Asking the way politely", "დახმარება და გაუგებრობა": "Help and not understanding", "დროის თქმა": "Telling the time", "დროის სიტყვები მომავლისთვის": "Time words for the future", "ერთი დღე სასწავლო ცენტრში": "One day at the training centre", "ერთი ნიმუში — ასობით ზმნა": "One pattern — hundreds of verbs", "ექიმთან და აფთიაქში": "At the doctor and pharmacy", "ზედსართავი სახელი არსებითის შემდეგ დგას": "The adjective goes after the noun", "ზოგი ზმნა être-ით მიდის": "Some verbs go with être", "ზომა და ფერი": "Size and colour", "კაფეში შეკვეთა": "Ordering in a café", "კვირის დღეები": "Days of the week", "კითხვა — სამი გზა, პირველი ყველაზე ადვილია": "Questions — three ways, the first is easiest", "კითხვები: est-ce que, où, quand, comment, pourquoi": "Questions: est-ce que, où, quand, comment, pourquoi", "კითხვითი სიტყვები": "Question words", "მდედრობითი ფორმა: +e": "Feminine form: +e", "მიმართულებები": "Directions", "მიყვარს / არ მიყვარს": "I like / I don't like", "მშია და მწყურია": "I'm hungry and thirsty", "ნიმუში: ძლიერი ზმნა + მეორე ზმნა უცვლელად": "Pattern: strong verb + second verb unchanged", "ოცნებები და მიზნები": "Dreams and goals", "პატარა ხრიკი დამახსოვრებისთვის": "A little memory trick", "პირველი წინადადებები": "First sentences", "რატომ არის რთული ფრანგული კითხვა?": "Why are French questions hard?", "რეცეპტი: avoir + ზმნის წარსული ფორმა": "Recipe: avoir + past form of the verb", "როგორ ივარჯიშო ყოველ დღე": "How to practise every day", "როგორ ხარ?": "How are you?", "რომელი როდის? მარტივი წესი": "Which one when? A simple rule", "რომელი საათია?": "What time is it?", "სად არის…?": "Where is…?", "სახლში": "At home", "სიტყვები თანმიმდევრობისთვის": "Words for sequence", "უარყოფა წარსულში": "Negation in the past", "უარყოფა: ne … pas = არ / არა": "Negation: ne … pas = not / no", "ფრანგულში ყველა ასო არ ისმის": "In French, not every letter is heard", "ფრანგულში ყოველი ნივთი „ბიჭია“ ან „გოგო“": "In French every thing is 'a boy' or 'a girl'", "ყველაზე ადვილი მომავალი: aller + ზმნა": "The easiest future: aller + verb", "ყოველდღე სახლში": "Every day at home", "ყოველდღიური ზმნები იმავე ნიმუშით": "Everyday verbs with the same pattern", "შედარება: plus... que": "Comparison: plus... que", "ჩემი დღე": "My day", "ჩემი ოჯახი": "My family", "ჩემი, შენი: mon, ma, mes — ton, ta, tes": "My, your: mon, ma, mes — ton, ta, tes", "ცუდად ვარ": "I feel ill", "ცხვირის ხმები — (ნ)": "Nasal sounds — (n)", "ძალიან, საკმაოდ, ცოტა": "Very, quite, a little", "წესი 1 — ბოლო ასოები ხშირად ჩუმია": "Rule 1 — final letters are often silent", "წესი 2 — ცხვირის ხმები (ნ)": "Rule 2 — nasal sounds (n)", "წესი 3 — ou = უ, მაგრამ u = იუ": "Rule 3 — ou = 'oo', but u = 'ew'", "წესი 4 — ასოების წყვილები": "Rule 4 — letter pairs", "წესი 5 — მახვილი ყოველთვის ბოლოს": "Rule 5 — stress always at the end", "ხშირი ზმნების წარსული ფორმები": "Past forms of common verbs", "იწერება": "Written", "იკითხება": "Read as", "მაგალითი": "Example", "tu (შენ)": "tu (you, informal)", "vous (თქვენ)": "vous (you, formal)", "რიცხვი": "Number", "ფრანგულად": "In French", "ქართულად": "In Georgian", "ვინ": "Who", "მამრობითი": "Masculine", "მდედრობითი": "Feminine", "მრავლობითი": "Plural", "parler (ლაპარაკი)": "parler (to speak)", "ზმნა": "Verb", "se lever (ადგომა)": "se lever (to get up)", "წარსული ფორმა": "Past form", "ფორმა": "Form", "როგორ იკითხება „vous“?": "How is “vous” read?", "როგორ იკითხება „tu“ (შენ)?": "How is “tu” (you) read?", "როგორ იკითხება „bon“?": "How is “bon” read?", "როგორ იკითხება „beaucoup“?": "How is “beaucoup” read?", "მასწავლებელს როგორ მიმართავ?": "How do you address the teacher?", "„მე საქართველოდან ვარ“ ფრანგულად:": "“I am from Georgia” in French:", "„რა გქვია?“ მეგობრულად:": "“What's your name?” (friendly):", "„სასიამოვნოა თქვენი გაცნობა“:": "“Nice to meet you”:", "„მე 20 წლის ვარ“:": "“I am 20 years old”:", "რას ნიშნავს „cinquante“?": "What does “cinquante” mean?", "როგორ იკითხება „deux“ (ორი)?": "How is “deux” (two) read?", "„რამდენი წლის ხართ?“:": "“How old are you?”:", "„ჩემი და“ ფრანგულად:": "“My sister” in French:", "„ჩემი მშობლები“:": "“My parents”:", "„მე ერთი ძმა მყავს“:": "“I have one brother”:", "რას ნიშნავს „elle“?": "What does “elle” mean?", "რას ნიშნავს „il y a“?": "What does “il y a” mean?", "„წიგნი მაგიდაზეა“:": "“The book is on the table”:", "„სად არის ტუალეტი?“:": "“Where are the toilets?”:", "რას ნიშნავს „sous“?": "What does “sous” mean?", "„მშია“ ფრანგულად:": "“I'm hungry” in French:", "თავაზიანი შეკვეთა იწყება:": "A polite order begins with:", "„ანგარიში, გეთაყვა“:": "“The bill, please”:", "„არ მიყვარს“:": "“I don't like it”:", "„რომელი საათია?“:": "“What time is it?”:", "„ჩვენ ვლაპარაკობთ“:": "“We speak / we are speaking”:", "რომელია შაბათი?": "Which one is Saturday?", "„ხვალ“ ფრანგულად:": "“Tomorrow” in French:", "„მარცხნივ“ ფრანგულად:": "“On the left” in French:", "„სად არის სადგური?“:": "“Where is the station?”:", "რას ნიშნავს „tout droit“?": "What does “tout droit” mean?", "„შორს არ არის“:": "“It's not far”:", "„რა ღირს?“ ფრანგულად:": "“How much does it cost?” in French:", "„ძალიან ძვირია“:": "“It's very expensive”:", "რომელია წითელი?": "Which one is red?", "„ბარათით გადავიხდი“:": "“I'll pay by card”:", "„თავი მტკივა“:": "“My head hurts”:", "„ვერ ვიგებ“:": "“I don't understand”:", "„შეგიძლიათ ნელა გაიმეოროთ?“:": "“Can you repeat slowly?”:", "რას ნიშნავს „la pharmacie“?": "What does “la pharmacie” mean?", "„მე სტუდენტი ვარ“:": "“I am a student”:", "„წიგნი მაქვს“:": "“I have a book”:", "„ისინი აქ არიან“:": "“They are here”:", "„დაღლილი არ ვარ“:": "“I am not tired”:", "„კარი ღიაა“:": "“The door is open”:", "„ძაღლს ვხედავ“:": "“I see a dog”:", "„ჩემი და სტუდენტია“:": "“My sister is a student”:", "სად არის მახვილი სიტყვაში „restaurant“?": "Where is the stress in “restaurant”?", "„მე 25 წლის ვარ“:": "“I am 25 years old”:", "„მე დაღლილი ვარ“:": "“I am tired”:", "„მშია“:": "“I'm hungry”:", "„ჩვენ მზად ვართ“:": "“We are ready”:", "„თქვენ გაქვთ კითხვა?“:": "“Do you have a question?”:", "„ყავა მინდა“ — რომელია სწორი?": "“I want a coffee” — which is correct?", "„სად არის სასადილო?“:": "“Where is the canteen?”:", "„წყალი“ არტიკლით:": "“Water” with its article:", "„la question“ — რატომ la?": "“la question” — why la?", "„მე ვმუშაობ“:": "“I work / I am working”:", "„სად მიდიხარ?“:": "“Where are you going?”:", "„წავედით!“ მეგობრულად:": "“Let's go!” (friendly):", "„მე არ ვიცი“:": "“I don't know”:", "„არასოდეს ვეწევი“:": "“I never smoke”:", "ყველაზე ადვილი კითხვა „მოდიხარ?“:": "The easiest way to ask “Are you coming?”:", "„რამდენი ღირს?“:": "“How much does it cost?”:", "მაღაზიაში თავაზიანად „ყავა მინდა“:": "Politely in a shop, “I want a coffee”:", "„შეგიძლიათ დამეხმაროთ?“:": "“Can you help me?”:", "„უნდა წავიდე“:": "“I have to go”:", "სწორი წინადადება:": "The correct sentence:", "„6 საათზე ვდგები“:": "“I get up at 6 o'clock”:", "„მერე“ ფრანგულად:": "“Then / next” in French:", "„8:30-ია“:": "“It's 8:30”:", "„საღამოს ვისვენებ“:": "“In the evening I rest”:", "„გუშინ ვიმუშავე“:": "“Yesterday I worked”:", "„ბაზარში წავედი“:": "“I went to the market”:", "„ვერ გავიგე“:": "“I didn't understand”:", "faire-ს წარსული ფორმა:": "The past form of faire:", "„ხვალ ვიმუშავებ“:": "“Tomorrow I will work”:", "„შემდეგ კვირას“:": "“Next week”:", "„ჩემი მიზანია...“:": "“My goal is...”:", "„დღეს იწვიმებს“:": "“It will rain today”:", "„წითელი მანქანა“:": "“A red car”:", "„ის კმაყოფილია“ (გოგოზე):": "“She is happy” (about a girl):", "„ფრანგული ინგლისურზე რთულია“:": "“French is harder than English”:", "„ძალიან დაღლილი ვარ“:": "“I am very tired”:", "„სასადილოში მივდივარ“:": "“I'm going to the canteen”:", "„ბაზარში“:": "“To the market”:", "„მარცხნივ“:": "“On the left”:", "„საქართველოდან ვარ“:": "“I am from Georgia”:", "ორივე ერთნაირია": "Both are the same", "ის (მამაკაცი)": "he (a man)", "ის (ქალი)": "she (a woman)", "ჩვენ": "we", "მე მაქვს": "I have", "არის / არსებობს": "there is / exists", "მე ვარ": "I am", "-ზე": "on", "-ში": "in", "ქვეშ": "under", "მარჯვნივ": "on the right", "პირდაპირ": "straight on", "უკან": "back / behind", "საავადმყოფო": "hospital", "აფთიაქი": "pharmacy", "პირველ მარცვალზე": "on the first syllable", "შუაში": "in the middle", "ბოლო მარცვალზე": "on the last syllable", "-tion-ით მთავრდება": "it ends in -tion", "ყველა კითხვა la-ა": "every question is la", "შემთხვევითია": "it's random", "ბო(ნ) — ცხვირით": "ბო(ნ) — nasal"};
 /* Admin preview: only inside the Muse preview. Never on the public
    customer version (GitHub Pages or a public /s/ share link), where
    the toggle is not rendered and cannot unlock anything. */
@@ -21337,6 +21390,7 @@ function lockView(tab){
   h+='<p style="font-size:17px;line-height:1.6;margin-top:8px">'+t('lockedText')+'</p>';
   h+='<div style="margin-top:20px">'+lockedPreviewHtml(tab)+'</div>';
   h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+=homeScreenHtml();
   h+=unlockFormHtml();
   h+='</section>';
   return h+'</div>';
@@ -21350,37 +21404,97 @@ function previewHtml(){
   samples.forEach(function(p){ h+=phraseRow(p); });
   return h+'</div></section>';
 }
+function homeScreenHtml(){
+  var en=state.lang==='en';
+  var iphone=en?[
+    'Open this site in <b>Safari</b>.',
+    'Tap the <b>Share</b> button (the square with an arrow pointing up).',
+    'Scroll down and tap <b>“Add to Home Screen”</b>.',
+    'Tap <b>“Add”</b> — done!'
+  ]:[
+    'გახსენი ეს საიტი <b>Safari</b>-ში.',
+    'დააჭირე <b>გაზიარების</b> ღილაკს (კვადრატი ისრით ზემოთ).',
+    'ჩამოსქროლე ქვემოთ და აირჩიე <b>„Add to Home Screen“</b> (მთავარ ეკრანზე დამატება).',
+    'დააჭირე <b>„Add“</b> — მზადაა!'
+  ];
+  var android=en?[
+    'Open this site in <b>Chrome</b>.',
+    'Tap the <b>three dots (⋮)</b> in the top-right corner.',
+    'Tap <b>“Add to Home screen”</b> or <b>“Install app”</b>.',
+    'Confirm with <b>“Add”</b> / <b>“Install”</b> — done!'
+  ]:[
+    'გახსენი ეს საიტი <b>Chrome</b>-ში.',
+    'დააჭირე <b>სამ წერტილს (⋮)</b> ზედა მარჯვენა კუთხეში.',
+    'აირჩიე <b>„Add to Home screen“</b> ან <b>„Install app“</b>.',
+    'დაადასტურე — <b>„Add“</b> / <b>„Install“</b> — მზადაა!'
+  ];
+  function steps(list){ return '<ol>'+list.map(function(x){return '<li><span>'+x+'</span></li>';}).join('')+'</ol>'; }
+  var h='<div class="homescreen">';
+  h+='<h3 class="hs-title">'+icon('home',20)+(en?'Add it to your Home Screen — like an app':'დაამატე მთავარ ეკრანზე — როგორც აპლიკაცია')+'</h3>';
+  h+='<p class="hs-intro">'+(en
+    ?'<b>No download needed.</b> Add this site to your phone’s Home Screen and the course opens with one tap, just like a normal app.'
+    :'<b>ჩამოტვირთვა არ არის საჭირო.</b> დაამატე ეს საიტი ტელეფონის მთავარ ეკრანზე და კურსი ერთი შეხებით გაიხსნება, როგორც ჩვეულებრივი აპლიკაცია.')+'</p>';
+  h+='<div class="hs-grid">';
+  h+='<div class="hs-os"><h4>'+icon('share',18)+'iPhone · Safari</h4>'+steps(iphone)+'</div>';
+  h+='<div class="hs-os"><h4>'+icon('dots',18)+'Android · Chrome</h4>'+steps(android)+'</div>';
+  h+='</div>';
+  h+='<p class="hs-note">'+(en
+    ?'The course icon will appear on your Home Screen. Your progress is saved on this phone, so always open it from the same icon.'
+    :'კურსის ხატულა მთავარ ეკრანზე გამოჩნდება. პროგრესი ამ ტელეფონზე ინახება, ამიტომ ყოველთვის ერთი და იმავე ხატულიდან გახსენი.')+'</p>';
+  return h+'</div>';
+}
 function pricingHtml(){
   var en=state.lang==='en';
-  var benefits=en?[
-    '<b>A1 full level</b> — 12 lessons, 12 dialogue topics × 20 situations, 300 words, 220 sentences',
-    '<b>A2 full level</b> — 12 lessons, 12 dialogue topics × 20 situations, 1000 words, 1000 sentences',
-    'Every phrase in a <b>slow recorded voice</b>, with pronunciation in Georgian letters',
-    'Georgian explanations, quizzes and motivation in every lesson',
-    '<b>Grammar reference</b> — 13 verb tables, passé composé, imparfait, futur proche, questions and negation, with voice on every form',
-    'Speaking practice — record your voice and compare',
-    'Progress, XP, daily goal and day streak'
+  var moments=en?[
+    ['coffee','Ordering confidently in a café'],
+    ['medical','Explaining how you feel to a doctor'],
+    ['briefcase','Talking with colleagues at work'],
+    ['landmark','Handling documents and appointments']
   ]:[
-    '<b>A1 სრული დონე</b> — 12 გაკვეთილი, 12 დიალოგის თემა × 20 სიტუაცია, 300 სიტყვა, 220 წინადადება',
-    '<b>A2 სრული დონე</b> — 12 გაკვეთილი, 12 დიალოგის თემა × 20 სიტუაცია, 1000 სიტყვა, 1000 წინადადება',
-    'ყველა ფრაზა <b>ნელი ჩაწერილი ხმით</b>, ქართული ასოებით გამოთქმით',
-    'ქართული ახსნები, ტესტები და მოტივაცია ყოველ გაკვეთილში',
-    '<b>გრამატიკის ცნობარი</b> — 13 ზმნის ცხრილი, passé composé, imparfait, futur proche, კითხვები და უარყოფა, ხმით ყოველ ფორმაზე',
-    'ლაპარაკის ვარჯიში — ჩაწერე შენი ხმა და შეადარე',
-    'პროგრესი, XP, დღიური მიზანი და დღეების სერია'
+    ['coffee','კაფეში თავდაჯერებულად შეკვეთა'],
+    ['medical','ექიმთან შენი მდგომარეობის ახსნა'],
+    ['briefcase','სამსახურში კოლეგებთან საუბარი'],
+    ['landmark','საბუთებისა და შეხვედრების გარკვევა']
   ];
-  var h='<section class="card price"><div class="price-head"><div>';
-  h+='<p class="price-eyebrow">'+icon('sparkles',16)+(en?'The full course':'სრული კურსი')+'</p>';
-  h+='<h2 class="price-title">'+(en?'Full package A1 + A2':'სრული პაკეტი A1 + A2')+'</h2>';
-  h+='<p class="price-sub">'+(en?'Everything in one package — from your first A1 steps to A2.':'ყველაფერი ერთ პაკეტში — A1-ის პირველი ნაბიჯებიდან A2-მდე.')+'</p></div>';
+  var benefits=en?[
+    '<b>Complete A1 + A2</b> — 24 lessons, from your first words to everyday conversations',
+    '<b>480 real-life situations</b> — café, doctor, pharmacy, work, housing, documents and more',
+    '<b>1,300 words &amp; 1,220 sentences</b> — the French you will actually hear and use',
+    '<b>Slow recorded voice</b> on every phrase, with pronunciation in Georgian letters',
+    '<b>Grammar made simple</b> — 13 verb tables, passé composé, imparfait, futur proche, questions and negation',
+    '<b>Speaking practice, quizzes and progress</b> — record your voice, earn XP and keep your streak'
+  ]:[
+    '<b>სრული A1 + A2</b> — 24 გაკვეთილი, პირველი სიტყვებიდან ყოველდღიურ საუბრებამდე',
+    '<b>480 რეალური სიტუაცია</b> — კაფე, ექიმი, აფთიაქი, სამსახური, საცხოვრებელი, საბუთები და სხვა',
+    '<b>1 300 სიტყვა და 1 220 წინადადება</b> — ფრანგული, რომელსაც მართლა გაიგონებ და გამოიყენებ',
+    '<b>ნელი ჩაწერილი ხმა</b> ყველა ფრაზაზე, ქართული ასოებით გამოთქმით',
+    '<b>გრამატიკა მარტივად</b> — 13 ზმნის ცხრილი, passé composé, imparfait, futur proche, კითხვები და უარყოფა',
+    '<b>ლაპარაკის ვარჯიში, ტესტები და პროგრესი</b> — ჩაწერე შენი ხმა, დააგროვე XP და შეინარჩუნე სერია'
+  ];
+  var h='<section class="card price"><div class="price-head"><div class="price-copy">';
+  h+='<p class="price-eyebrow">'+icon('sparkles',16)+(en?'The full course · A1 + A2':'სრული კურსი · A1 + A2')+'</p>';
+  h+='<h2 class="price-title">'+(en?'Speak French with more confidence':'ილაპარაკე ფრანგულად უფრო თავდაჯერებულად')+'</h2>';
+  h+='<p class="price-sub">'+(en
+    ?'If you live in France — or plan to — this course was made for you: everything is explained in Georgian, step by step, from zero to A2, with no English needed.'
+    :'თუ საფრანგეთში ცხოვრობ ან ცხოვრებას გეგმავ, ეს კურსი შენთვისაა: ყველაფერი ქართულად არის ახსნილი, ნაბიჯ-ნაბიჯ, ნულიდან A2-მდე — ინგლისურის ცოდნის გარეშე.')+'</p></div>';
   h+='<div class="price-amount"><p class="amount">'+(en?'€4.99':'4,99&nbsp;€')+'</p>';
   h+='<span class="once">'+(en?'One-time payment':'ერთჯერადი გადახდა')+'</span>';
   h+='<span class="nosub">'+(en?'No monthly subscription':'გამოწერის გარეშე')+'</span></div></div>';
+  h+='<ul class="price-moments">';
+  moments.forEach(function(m){ h+='<li><span class="m-ic">'+icon(m[0],18)+'</span><span>'+m[1]+'</span></li>'; });
+  h+='</ul>';
+  h+='<div class="price-why"><h3>'+(en?'Why it’s worth it':'რატომ ღირს?')+'</h3><p>'+(en
+    ?'French feels hard when it is explained in a language you don’t fully know. Here, <b>every word comes with pronunciation in Georgian letters</b>, every phrase plays in a <b>slow recorded voice</b>, and you can repeat it as many times as you like. Learning stays calm and clear — even <b>10 minutes a day</b> is enough to feel real progress.'
+    :'ფრანგული რთული ჩანს, როცა მას უცხო ენაზე გიხსნიან. აქ <b>ყოველი სიტყვის გვერდით ქართული გამოთქმა წერია</b>, ყოველი ფრაზა <b>ნელი ჩაწერილი ხმით</b> ისმის და შეგიძლია იმდენჯერ გაიმეორო, რამდენჯერაც გინდა. ასე სწავლა მშვიდი და გასაგები ხდება — დღეში თუნდაც <b>10 წუთი</b> საკმარისია, რომ პროგრესი იგრძნო.')+'</p></div>';
   h+='<ul class="price-list">';
   benefits.forEach(function(b){ h+='<li><span class="price-check">'+icon('check',15)+'</span><span>'+b+'</span></li>'; });
   h+='</ul>';
+  h+='<p class="price-close">'+(en
+    ?'Life in France gets easier when you understand the language.<span class="dim">Start today, one small step at a time — pay once and the full course is yours.</span>'
+    :'ცხოვრება საფრანგეთში უფრო მარტივი ხდება, როცა ენა გესმის.<span class="dim">დაიწყე დღეს, პატარა ნაბიჯით — გადაიხადე ერთხელ და სრული კურსი შენია.</span>')+'</p>';
   h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
-  h+='<p class="price-note"><span class="note-ic">'+icon('key',16)+'</span><span>'+(en?'Payment happens on Gumroad’s secure page. After paying, your licence key arrives by email — enter it here and the course unlocks.':'გადახდა ხდება Gumroad-ის უსაფრთხო გვერდზე. გადახდის შემდეგ ლიცენზიის კოდს ელფოსტაზე მიიღებ — შეიყვანე აქ და კურსი გაიხსნება.')+'</span></p>';
+  h+='<p class="price-note"><span class="note-ic">'+icon('key',16)+'</span><span>'+(en?'Payment happens on Gumroad’s secure page. After paying, your licence key arrives by email — enter it here and the course unlocks right away.':'გადახდა ხდება Gumroad-ის უსაფრთხო გვერდზე. გადახდის შემდეგ ლიცენზიის კოდს ელფოსტაზე მიიღებ — შეიყვანე აქ და კურსი მაშინვე გაიხსნება.')+'</span></p>';
+  h+=homeScreenHtml();
   h+=unlockFormHtml();
   return h+'</section>';
 }
@@ -21435,7 +21549,7 @@ function lessonDetail(lesson){
     });
     if(section.table){
       h+='<div class="tablewrap"><table><thead><tr>';
-      section.table.head.forEach(function(th){h+='<th>'+esc(th)+'</th>';});
+      section.table.head.forEach(function(th){h+='<th>'+esc(tt(th))+'</th>';});
       h+='</tr></thead><tbody>';
       section.table.rows.forEach(function(row,ri){
         h+='<tr'+(ri%2?' class="alt"':'')+'>';
@@ -21476,12 +21590,12 @@ function quizHtml(lesson){
     : correct+' / '+lesson.quiz.length+tx(' სწორია. ახსნები წაიკითხე და კიდევ სცადე ხვალ.',' correct. Read the explanations and try again tomorrow.'))+'</p>';
   lesson.quiz.forEach(function(q,qi){
     var chosen=qs.answers[qi];
-    h+='<div class="quiz-q"><p class="q">'+(qi+1)+'. '+esc(q.q)+'</p>';
+    h+='<div class="quiz-q"><p class="q">'+(qi+1)+'. '+esc(tt(q.q))+'</p>';
     q.options.forEach(function(opt,oi){
       var cls='opt';
       if(chosen!==null&&oi===q.answer)cls+=' right';
       else if(chosen!==null&&oi===chosen)cls+=' wrong';
-      h+='<button type="button" class="'+cls+'" '+(chosen!==null?'disabled ':'')+'data-action="quiz" data-lesson="'+lesson.id+'" data-q="'+qi+'" data-o="'+oi+'" aria-label="'+tx('პასუხი: ','Answer: ')+esc(opt)+'">'+esc(opt)
+      h+='<button type="button" class="'+cls+'" '+(chosen!==null?'disabled ':'')+'data-action="quiz" data-lesson="'+lesson.id+'" data-q="'+qi+'" data-o="'+oi+'" aria-label="'+tx('პასუხი: ','Answer: ')+esc(tt(opt))+'">'+esc(tt(opt))
         +(chosen!==null&&oi===q.answer?' ✓':'')+(chosen!==null&&oi===chosen&&oi!==q.answer?' ✗':'')+'</button>';
     });
     if(chosen!==null)
@@ -21785,6 +21899,19 @@ function scoreMatch(target,heard){
   if(!t.length)return 0;
   return Math.round(t.filter(function(w){return hset[w];}).length/t.length*100);
 }
+/* Speaking errors are stored as codes and translated at render time,
+   so switching language re-translates a warning already on screen. */
+function speakErrorText(code){
+  switch(code){
+    case 'micUnsupported': return tx('ამ მოწყობილობაზე მიკროფონით ჩაწერა ვერ ხერხდება. შეგიძლია ხმა ტელეფონის ჩამწერით ჩაწერო და ქვემოთ ატვირთო, ან უბრალოდ ხმამაღლა გაიმეორო ჩაწერის გარეშე — ესეც კარგი ვარჯიშია.','Microphone recording does not work on this device. You can record with your phone recorder and upload it below, or simply repeat out loud without recording — that is good practice too.');
+    case 'micPermission': return tx('მიკროფონი ვერ ჩაირთო — ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“. თუ მაინც არ მუშაობს, ჩაწერე ხმა ტელეფონის ჩამწერით და ქვემოთ ატვირთე, ან ხმამაღლა გაიმეორე ჩაწერის გარეშე.','The microphone could not start — permission was not given. If your phone asks, tap “Allow”. If it still does not work, record with your phone recorder and upload below, or repeat out loud without recording.');
+    case 'recogPermission': return tx('მიკროფონის ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“ და კიდევ სცადე.','Microphone permission was not given. If your phone asks, tap “Allow” and try again.');
+    case 'recogNoSpeech': return tx('ხმა ვერ გავიგე. დააჭირე ღილაკს და მაშინვე თქვი წინადადება ხმამაღლა.','I could not hear you. Tap the button and say the sentence out loud right away.');
+    case 'recogUnsupported': return tx('ამ მოწყობილობაზე ხმის ამოცნობა ვერ მუშაობს. ჩაწერე შენი ხმა ზემოთ და შეადარე ორიგინალს — ესეც იგივე ვარჯიშია.','Voice recognition does not work on this device. Record your voice above and compare with the original — it is the same practice.');
+    case 'recogStartFailed': return tx('ხმის ამოცნობა ვერ ჩაირთო. კიდევ ერთხელ დააჭირე ღილაკს.','Voice recognition could not start. Tap the button once more.');
+    default: return code||'';
+  }
+}
 function viewSpeak(){
   var s=initSpeak();
   var current=s.pool[s.index%s.pool.length];
@@ -21816,7 +21943,7 @@ function viewSpeak(){
     +icon(s.recording?'square':'mic',22)+' '+(s.recording?tx('გაჩერება','Stop'):tx('ჩაწერა','Record'))+'</button>';
   h+='<label class="filelbl">'+icon('upload',20)+' '+tx('ატვირთე ჩაწერა','Upload a recording')+'<input type="file" accept="audio/*" id="upload-audio" aria-label="'+tx('ატვირთე შენი ჩაწერილი ხმა','Upload your recorded voice')+'"></label>';
   h+='</div>';
-  if(s.micError)h+='<p class="err">'+esc(s.micError)+'</p>';
+  if(s.micError)h+='<p class="err">'+esc(speakErrorText(s.micError))+'</p>';
   if(s.audioUrl){
     h+='<div class="btnrow" style="align-items:center;margin-top:16px">';
     h+='<audio id="my-audio" controls src="'+s.audioUrl+'" aria-label="'+tx('შენი ჩაწერილი ხმა','Your recorded voice')+'"></audio>';
@@ -21828,7 +21955,7 @@ function viewSpeak(){
     h+='<p class="dim" style="margin:8px 0 12px">'+tx('დააჭირე ღილაკს და თქვი წინადადება ფრანგულად. კომპიუტერი დაწერს, რა გაიგო.','Tap the button and say the sentence in French. The computer writes what it heard.')+'</p>';
     h+='<button type="button" class="pill '+(s.listening?'coral':'mint')+'" style="padding:14px 24px;font-size:18px" data-action="recognize" aria-pressed="'+s.listening+'">'
       +icon('mic',22)+' '+(s.listening?tx('გისმენ… თქვი ახლა','Listening… speak now'):tx('თქვი და შეამოწმე','Speak and check'))+'</button>';
-    if(s.recogError)h+='<p class="err">'+esc(s.recogError)+'</p>';
+    if(s.recogError)h+='<p class="err">'+esc(speakErrorText(s.recogError))+'</p>';
     if(s.heard!==null){
       var score=scoreMatch(current.item.fr,s.heard);
       h+='<div class="heard"><p class="dim" style="font-weight:600">'+tx('კომპიუტერმა გაიგო:','The computer heard:')+'</p>';
@@ -21870,7 +21997,7 @@ function toggleRecord(){
   if(s.recording){ if(recorder)recorder.stop(); return; }
   var canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=='undefined';
   if(!canRecord){
-    s.micError=tx('ამ მოწყობილობაზე მიკროფონით ჩაწერა ვერ ხერხდება. შეგიძლია ხმა ტელეფონის ჩამწერით ჩაწერო და ქვემოთ ატვირთო, ან უბრალოდ ხმამაღლა გაიმეორო ჩაწერის გარეშე — ესეც კარგი ვარჯიშია.','Microphone recording does not work on this device. You can record with your phone recorder and upload it below, or simply repeat out loud without recording — that is good practice too.');
+    s.micError='micUnsupported';
     render(); return;
   }
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -21888,7 +22015,7 @@ function toggleRecord(){
     recorder.start();
     s.recording=true; s.micError=null; render();
   }).catch(function(){
-    s.micError=tx('მიკროფონი ვერ ჩაირთო — ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“. თუ მაინც არ მუშაობს, ჩაწერე ხმა ტელეფონის ჩამწერით და ქვემოთ ატვირთე, ან ხმამაღლა გაიმეორე ჩაწერის გარეშე.','The microphone could not start — permission was not given. If your phone asks, tap “Allow”. If it still does not work, record with your phone recorder and upload below, or repeat out loud without recording.');
+    s.micError='micPermission';
     render();
   });
 }
@@ -21907,17 +22034,14 @@ function toggleRecognition(){
   };
   recognition.onerror=function(e){
     s.listening=false;
-    s.recogError=(e.error==='not-allowed'||e.error==='service-not-allowed')
-      ?tx('მიკროფონის ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“ და კიდევ სცადე.','Microphone permission was not given. If your phone asks, tap “Allow” and try again.')
-      :e.error==='no-speech'
-      ?tx('ხმა ვერ გავიგე. დააჭირე ღილაკს და მაშინვე თქვი წინადადება ხმამაღლა.','I could not hear you. Tap the button and say the sentence out loud right away.')
-      :tx('ამ მოწყობილობაზე ხმის ამოცნობა ვერ მუშაობს. ჩაწერე შენი ხმა ზემოთ და შეადარე ორიგინალს — ესეც იგივე ვარჯიშია.','Voice recognition does not work on this device. Record your voice above and compare with the original — it is the same practice.');
+    s.recogError=(e.error==='not-allowed'||e.error==='service-not-allowed')?'recogPermission'
+      :e.error==='no-speech'?'recogNoSpeech':'recogUnsupported';
     render();
   };
   recognition.onend=function(){ if(s.listening){s.listening=false;render();} };
   s.heard=null;s.recogError=null;s.listening=true;
   try{ recognition.start(); render(); }
-  catch(e){ s.listening=false; s.recogError=tx('ხმის ამოცნობა ვერ ჩაირთო. კიდევ ერთხელ დააჭირე ღილაკს.','Voice recognition could not start. Tap the button once more.'); render(); }
+  catch(e){ s.listening=false; s.recogError='recogStartFailed'; render(); }
 }
 
 /* ===== Shell & navigation ===== */
@@ -21941,6 +22065,7 @@ function renderSettings(){
   });
   h+='</div></section>';
   h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
+  h+='<section class="setsec">'+homeScreenHtml()+'</section>';
   h+='<section class="setsec"><h3>'+t('progressBackup')+'</h3>'+backupHtml()+'</section>';
   document.getElementById('settings-body').innerHTML=h;
   bindProgressImport();
@@ -21968,17 +22093,42 @@ function bindProgressImport(){
     reader.readAsText(file);
   });
 }
+var settingsAnimToken=0,settingsCloseTimer=null;
 function openSettings(){
-  document.getElementById('settings-overlay').classList.add('open');
+  var overlay=document.getElementById('settings-overlay');
+  var token=++settingsAnimToken;
+  if(settingsCloseTimer){clearTimeout(settingsCloseTimer);settingsCloseTimer=null;}
+  overlay.removeAttribute('aria-hidden');
+  document.getElementById('gear-btn').setAttribute('aria-expanded','true');
   document.body.classList.add('locked');
-  document.getElementById('settings-close').focus();
+  /* Add .open on the next frame so the browser has painted the closed
+     state first and the slide/fade always runs from the start. */
+  requestAnimationFrame(function(){
+    if(token!==settingsAnimToken)return;
+    overlay.classList.add('open');
+    document.getElementById('settings-close').focus({preventScroll:true});
+  });
 }
 function closeSettings(){
-  document.getElementById('settings-overlay').classList.remove('open');
-  document.body.classList.remove('locked');
+  var overlay=document.getElementById('settings-overlay');
+  var token=++settingsAnimToken;
+  overlay.classList.remove('open');
+  document.getElementById('gear-btn').setAttribute('aria-expanded','false');
+  document.getElementById('gear-btn').focus({preventScroll:true});
+  var needsRender=state.confirmReset;
   state.confirmReset=false;
-  renderSettings();
-  document.getElementById('gear-btn').focus();
+  /* Let the closing slide finish before unlocking scroll, hiding the
+     overlay from assistive tech, or re-rendering its contents — doing
+     any of those mid-animation is what made the close feel choppy. */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(settingsCloseTimer)clearTimeout(settingsCloseTimer);
+  settingsCloseTimer=setTimeout(function(){
+    settingsCloseTimer=null;
+    if(token!==settingsAnimToken)return;
+    document.body.classList.remove('locked');
+    overlay.setAttribute('aria-hidden','true');
+    if(needsRender)renderSettings();
+  },reduce?0:500);
 }
 function renderNav(){
   var tab=state.route.tab==='grammar'?'lessons':state.route.tab;
@@ -21994,6 +22144,11 @@ function renderNav(){
   document.getElementById('settings-title').textContent=t('settings');
   document.getElementById('settings-close').setAttribute('aria-label',t('closeSettings'));
   document.documentElement.lang=state.lang;
+  document.title=tx('ფრანგული A1–A2 ქართულად','French A1–A2 in Georgian');
+  var logo=document.querySelector('.logo-mark img');
+  if(logo)logo.setAttribute('alt',tx('კურსის ლოგო — ლურჯი მომღიმარი წვეთი','Course logo — a smiling blue droplet'));
+  var navs=document.querySelectorAll('nav.tabs,nav.bottom');
+  for(var i=0;i<navs.length;i++)navs[i].setAttribute('aria-label',tx('მთავარი ნავიგაცია','Main navigation'));
 }
 function render(){
   renderSettings(); renderNav();
@@ -22095,7 +22250,7 @@ document.addEventListener('click',function(e){
   if(action==='unlock-course'){ verifyLicense(); return; }
   else if(action==='set-lang'){
     var newLang=el.getAttribute('data-lang');
-    if(newLang==='ka'||newLang==='en'){ state.lang=newLang; saveProgress(); render(); }
+    if(newLang==='ka'||newLang==='en'){ state.lang=newLang; saveProgress(); var toastEl=document.getElementById('toast'); if(toastEl)toastEl.style.display='none'; render(); }
   }
   else if(action==='open-settings'){ openSettings(); }
   else if(action==='close-settings'){ closeSettings(); }
@@ -22133,7 +22288,12 @@ document.addEventListener('click',function(e){
   else if(action==='repeat'){ state.repeatTwice=!state.repeatTwice; saveProgress(); renderSettings(); }
   else if(action==='tab'){ navigate({tab:el.getAttribute('data-tab')}); }
   else if(action==='open-grammar'){
-    document.getElementById('settings-overlay').classList.remove('open');
+    var settingsOverlay=document.getElementById('settings-overlay');
+    settingsAnimToken++;
+    settingsOverlay.classList.remove('open');
+    document.getElementById('gear-btn').focus({preventScroll:true});
+    document.getElementById('gear-btn').setAttribute('aria-expanded','false');
+    settingsOverlay.setAttribute('aria-hidden','true');
     document.body.classList.remove('locked');
     navigate({tab:'grammar'});
   }
