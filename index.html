@@ -21379,7 +21379,7 @@ function verifyLicense(){
   if(!key){ if(status)status.textContent=t('codeBad'); return; }
   if(status)status.textContent=t('checking');
   var body=new URLSearchParams();
-  body.set('product_permalink','baifeg');
+  body.set('product_id','DIQCCrReA9xwu_JZWxx8yA==');
   body.set('license_key',key);
   body.set('increment_uses_count','false');
   fetch('https://api.gumroad.com/v2/licenses/verify',{method:'POST',body:body})
