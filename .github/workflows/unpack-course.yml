@@ -1,0 +1,22 @@
+name: Unpack course
+on:
+  push:
+    paths:
+      - french-a2-course.zip
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack course files
+        run: |
+          unzip -o french-a2-course.zip
+          rm french-a2-course.zip
+          rm .github/workflows/unpack-course.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish French A2 course in Georgian"
+          git push
