@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ka">
+<html lang="ka" data-theme="light">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -11,7 +11,13 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta property="og:image" content="https://parlez-francais.github.io/french-a2-georgian/assets/hero.webp" />
 <meta name="twitter:image" content="https://parlez-francais.github.io/french-a2-georgian/assets/hero.webp" />
-<meta name="theme-color" content="#171d3d" />
+<meta name="theme-color" content="#eef1fb" />
+<script>/* Theme is decided before first paint: light on first open (even if the
+   phone is in dark mode), then whatever the learner last chose. */
+(function(){var theme='light';try{if(localStorage.getItem('parlez-francais-theme')==='dark')theme='dark';}catch(e){}
+document.documentElement.setAttribute('data-theme',theme);
+var m=document.querySelector('meta[name="theme-color"]');
+if(m)m.setAttribute('content',theme==='dark'?'#171d3d':'#eef1fb');})();</script>
 <meta name="twitter:title" content="Parlez français" />
 <meta name="twitter:description" content="Parlez français — გაკვეთილები, დიალოგები, 1000 სიტყვა, 1020 წინადადება, ლაპარაკის ვარჯიში და ნელი ხმა." />
 <meta name="application-name" content="Parlez français" />
@@ -25,7 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --bg:#eef1fb;--surface:#ffffff;--surface-2:#e3e9fa;--text:#141a33;--dim:#525b7d;
   --border:#d5dcf2;--accent:#1e2a78;--on-accent:#ffffff;
   --coral:#d92d20;--coral-soft:#fde8e9;--mint:#0b7a6a;--mint-soft:#dcf3ee;
@@ -33,13 +39,12 @@
   --flag-blue:rgba(0,85,164,.11);--flag-white:rgba(255,255,255,.42);--flag-red:rgba(239,65,53,.09);
   --flag-blue-strong:rgba(0,85,164,.27);--flag-white-strong:rgba(255,255,255,.55);--flag-red-strong:rgba(239,65,53,.23);
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0d1126;--surface:#171d3d;--surface-2:#1f2750;--text:#f2f4ff;--dim:#aeb6d8;
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#0d1126;--surface:#171d3d;--surface-2:#1f2750;--text:#f2f4ff;--dim:#aeb6d8;
   --border:#2b3468;--accent:#7d8ff5;--on-accent:#0d1126;--coral:#ff7a7e;--coral-soft:#3d1e2e;
   --mint:#2fd3b8;--mint-soft:#123a36;--amber:#ffb63d;--amber-soft:#3d2f12;--tip-bg:linear-gradient(135deg,#232c63,#34265e);--tip-border:#46519b;--tip-icon:#a5b4fc;
   --flag-blue:rgba(0,85,164,.17);--flag-white:rgba(245,247,255,.055);--flag-red:rgba(239,65,53,.14);
   --flag-blue-strong:rgba(0,85,164,.37);--flag-white-strong:rgba(245,247,255,.13);--flag-red-strong:rgba(239,65,53,.31);}
-}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable;scroll-padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 body{margin:0;color:var(--text);background-color:var(--bg);
@@ -57,7 +62,7 @@ h1,h2,h3,p{margin:0}
 @media(min-width:640px){.wrap{padding:0 28px}}
 header.top{padding-top:26px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brandrow{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 auto;width:fit-content;max-width:calc(100% - 64px);background:color-mix(in srgb,var(--surface-2) 68%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 55%,#ffffff);border-radius:999px;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent),0 6px 22px color-mix(in srgb,var(--accent) 18%,transparent);padding:4px 13px 4px 6px}
+.brandrow{display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 auto;width:fit-content;max-width:calc(100% - 122px);background:color-mix(in srgb,var(--surface-2) 68%,transparent);border:1.5px solid color-mix(in srgb,var(--accent) 55%,#ffffff);border-radius:999px;box-shadow:inset 0 1px 0 color-mix(in srgb,#ffffff 45%,transparent),0 6px 22px color-mix(in srgb,var(--accent) 18%,transparent);padding:4px 13px 4px 6px}
 .logo-mark{flex:0 0 auto;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.42) 0%,rgba(233,240,255,.26) 38%,rgba(206,220,250,.10) 62%,rgba(206,220,250,0) 82%);border:0;box-shadow:none;padding:4px;user-select:none;-webkit-user-select:none;pointer-events:none}
 .logo-mark img{width:100%;height:100%;object-fit:contain;filter:saturate(1.6) contrast(1.25) brightness(.88);user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
 .brand{font-size:clamp(20px,6vw,29px);font-weight:900;line-height:1.12;letter-spacing:-.015em;white-space:nowrap;background:none;border:0;padding:0}
@@ -65,7 +70,7 @@ header.top{padding-top:26px}
 .brand .red{color:var(--coral)}
 .brand small{display:block;margin-top:3px;font-size:14px;font-weight:650;line-height:1.4;color:var(--dim);white-space:nowrap}
 @media(min-width:640px){header.top{padding-top:36px}.brandrow{gap:10px;padding:6px 18px 6px 8px}.logo-mark{width:76px;height:76px;padding:5px}.brand{font-size:34px}.brand small{font-size:15px}}
-@media(max-width:430px){.brandrow{gap:6px;padding:4px 11px 4px 5px}.logo-mark{width:46px;height:46px}.brand{font-size:clamp(18px,5.4vw,22px)}.brand small{font-size:13px}}
+@media(max-width:430px){.brandrow{gap:6px;padding:4px 11px 4px 5px}.logo-mark{width:42px;height:42px}.brand{font-size:clamp(17px,5vw,20px)}.brand small{font-size:13px}}
 .speed{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .speed .lbl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--dim)}
 .seg{display:flex;border-radius:999px;border:1px solid var(--border);background:var(--surface);padding:4px}
@@ -468,6 +473,15 @@ audio{max-width:100%}
 .gearbtn{flex-shrink:0;align-self:flex-start;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--dim);display:flex;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.3,.75,.2,1),color .25s ease,border-color .25s ease}
 @media(hover:hover){.gearbtn:hover{transform:rotate(24deg);color:var(--text)}}
 .gearbtn:active{transform:scale(.93) rotate(12deg);transition-duration:.14s}
+.top-actions{display:flex;align-items:flex-start;gap:8px;flex-shrink:0}
+.themebtn{flex-shrink:0;width:50px;height:50px;border-radius:50%;border:1px solid color-mix(in srgb,var(--border) 60%,transparent);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--dim);display:flex;align-items:center;justify-content:center;transition:transform .18s ease,color .25s ease,border-color .25s ease}
+@media(hover:hover){.themebtn:hover{color:var(--text)}}
+.themebtn:active{transform:scale(.92)}
+.themebtn .ic-sun{display:none}
+:root[data-theme="dark"] .themebtn .ic-sun{display:inline-flex}
+:root[data-theme="dark"] .themebtn .ic-moon{display:none}
+@media(max-width:430px){.top-actions{gap:6px}.themebtn,.gearbtn{width:44px;height:44px}}
+html.theme-anim body,html.theme-anim body *{transition:background-color .32s ease,color .32s ease,border-color .32s ease!important}
 /* Settings sheet: transform/opacity only (compositor-driven), with a long
    soft ease in both directions. The dim backdrop is its own layer fading
    by opacity, with no backdrop blur: blur over a scrolling page is one of
@@ -546,7 +560,10 @@ button:disabled{cursor:not-allowed;opacity:.65}
       <p class="brand">Parlez <span class="red">français</span>
         <small id="brand-sub">A1–A2 ქართულად</small></p>
     </div>
+    <div class="top-actions">
+    <button type="button" class="themebtn" id="theme-btn" data-action="toggle-theme" aria-pressed="false" aria-label="მუქ რეჟიმზე გადართვა" title="მუქ რეჟიმზე გადართვა"><span class="ic ic-moon" style="font-size:25px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><span class="ic ic-sun" style="font-size:25px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span></button>
     <button type="button" class="gearbtn" id="gear-btn" data-action="open-settings" aria-expanded="false" aria-label="პარამეტრები" aria-haspopup="dialog" title="პარამეტრები"><span class="ic" style="font-size:26px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span></button>
+    </div>
   </div>
   <nav class="tabs" id="tabs" aria-label="მთავარი ნავიგაცია"></nav>
 </header>
@@ -20352,6 +20369,7 @@ var ICONS = {
   landmark:'<path d="m12 2 9 5H3Z"/><path d="M5 22v-4M9.5 22v-4M14.5 22v-4M19 22v-4M3 22h18"/><path d="M6 11v7M10 11v7M14 11v7M18 11v7"/>',
   phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/>',
   pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
   utensils:'<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2"/><path d="M20 15V2a5 5 0 0 0-3 5v6a2 2 0 0 0 2 2h1Zm0 0v7"/>',
   graduation:'<path d="m12 4 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/>',
@@ -20375,6 +20393,7 @@ var STR = {
   ka:{today:'დღეს',lessons:'გაკვეთილები',lessonShort:'გაკვეთილი',dialogues:'დიალოგები',dialogueShort:'დიალოგი',
     words:'სიტყვები',sentences:'წინადადებები',sentenceShort:'წინადადება',speak:'ლაპარაკი',
     settings:'პარამეტრები',closeSettings:'პარამეტრების დახურვა',language:'ენა / Language',
+    appearance:'გარეგნობა',lightMode:'ღია',darkMode:'მუქი',toDark:'მუქ რეჟიმზე გადართვა',toLight:'ღია რეჟიმზე გადართვა',
     voiceSpeed:'ნელი ჩაწერილი ხმა · სიჩქარე',verySlow:'ძალიან ნელა',slow:'ნელა',normal:'ჩვეულებრივ',
     repeatTwice:'გაიმეორე 2-ჯერ',dailyGoal:'დღიური მიზანი',progressBackup:'პროგრესი და სარეზერვო ფაილი',
     backupNote:'პროგრესი ავტომატურად ინახება. სარეზერვო ფაილი მხოლოდ მაშინ დაგჭირდება, თუ ტელეფონს ან კომპიუტერს შეცვლი ან ბრაუზერის მონაცემებს წაშლი: გადმოწერე ფაილი აქ და ატვირთე ახალ მოწყობილობაზე.',
@@ -20404,6 +20423,7 @@ var STR = {
   en:{today:'Today',lessons:'Lessons',lessonShort:'Lesson',dialogues:'Dialogues',dialogueShort:'Dialogue',
     words:'Words',sentences:'Sentences',sentenceShort:'Sentence',speak:'Speaking',
     settings:'Settings',closeSettings:'Close settings',language:'ენა / Language',
+    appearance:'Appearance',lightMode:'Light',darkMode:'Dark',toDark:'Switch to dark mode',toLight:'Switch to light mode',
     voiceSpeed:'Slow recorded voice · speed',verySlow:'Very slow',slow:'Slow',normal:'Normal',
     repeatTwice:'Repeat twice',dailyGoal:'Daily goal',progressBackup:'Progress & backup file',
     backupNote:'Progress is saved automatically. You only need a backup file if you change phone or computer or clear browser data: download the file here and upload it on the new device.',
@@ -22683,10 +22703,47 @@ function speakTryAgain(){
   toggleRecognition();
 }
 
+/* ===== Theme: light by default, dark is the original navy ===== */
+var THEME_KEY='parlez-francais-theme';
+function currentTheme(){ return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light'; }
+function syncThemeUi(){
+  var dark=currentTheme()==='dark';
+  var btn=document.getElementById('theme-btn');
+  if(btn){
+    btn.setAttribute('aria-label',dark?t('toLight'):t('toDark'));
+    btn.setAttribute('title',dark?t('toLight'):t('toDark'));
+    btn.setAttribute('aria-pressed',String(dark));
+  }
+  var opts=document.querySelectorAll('[data-action="set-theme"]');
+  for(var i=0;i<opts.length;i++){
+    var selected=opts[i].getAttribute('data-theme-val')===currentTheme();
+    opts[i].setAttribute('aria-pressed',String(selected));
+    opts[i].className='pill '+(selected?'solid':'ghost');
+  }
+}
+function applyTheme(theme,animate){
+  theme=theme==='dark'?'dark':'light';
+  if(theme===currentTheme()){ syncThemeUi(); return; }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(animate&&!reduce){
+    document.documentElement.classList.add('theme-anim');
+    setTimeout(function(){document.documentElement.classList.remove('theme-anim');},380);
+  }
+  document.documentElement.setAttribute('data-theme',theme);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute('content',theme==='dark'?'#171d3d':'#eef1fb');
+  try{ localStorage.setItem(THEME_KEY,theme); }catch(e){}
+  syncThemeUi();
+}
+
 /* ===== Shell & navigation ===== */
 function renderSettings(){
   var options=[{value:0.55,label:t('verySlow')},{value:0.75,label:t('slow')},{value:1,label:t('normal')}];
-  var h='<section class="setsec"><h3>'+t('language')+'</h3><div class="btnrow" role="group" aria-label="'+t('language')+'">';
+  var h='<section class="setsec"><h3>'+t('appearance')+'</h3><div class="btnrow" role="group" aria-label="'+t('appearance')+'">';
+  h+='<button type="button" class="pill '+(currentTheme()==='light'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-theme" data-theme-val="light" aria-pressed="'+(currentTheme()==='light')+'">'+icon('sun',18)+' '+t('lightMode')+'</button>';
+  h+='<button type="button" class="pill '+(currentTheme()==='dark'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-theme" data-theme-val="dark" aria-pressed="'+(currentTheme()==='dark')+'">'+icon('moon',18)+' '+t('darkMode')+'</button>';
+  h+='</div></section>';
+  h+='<section class="setsec"><h3>'+t('language')+'</h3><div class="btnrow" role="group" aria-label="'+t('language')+'">';
   h+='<button type="button" class="pill '+(state.lang==='ka'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-lang" data-lang="ka" aria-pressed="'+(state.lang==='ka')+'">ქართული</button>';
   h+='<button type="button" class="pill '+(state.lang==='en'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-lang" data-lang="en" aria-pressed="'+(state.lang==='en')+'">English</button>';
   h+='</div></section>';
@@ -22781,6 +22838,7 @@ function renderNav(){
   document.getElementById('brand-sub').textContent=t('brandSub');
   var gear=document.getElementById('gear-btn');
   gear.setAttribute('aria-label',t('settings')); gear.setAttribute('title',t('settings'));
+  syncThemeUi();
   document.getElementById('settings-title').textContent=t('settings');
   document.getElementById('settings-close').setAttribute('aria-label',t('closeSettings'));
   document.documentElement.lang=state.lang;
@@ -22897,6 +22955,8 @@ document.addEventListener('click',function(e){
     var newLang=el.getAttribute('data-lang');
     if(newLang==='ka'||newLang==='en'){ state.lang=newLang; saveProgress(); var toastEl=document.getElementById('toast'); if(toastEl)toastEl.style.display='none'; render(); }
   }
+  else if(action==='toggle-theme'){ applyTheme(currentTheme()==='dark'?'light':'dark',true); }
+  else if(action==='set-theme'){ applyTheme(el.getAttribute('data-theme-val'),true); }
   else if(action==='open-settings'){ openSettings(); }
   else if(action==='close-settings'){ closeSettings(); }
   else if(action==='set-level'){
