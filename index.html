@@ -55,7 +55,7 @@ header.top{padding-top:26px}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brandrow{display:flex;align-items:center;gap:12px;min-width:0;flex:1;background:none;border:0;box-shadow:none;padding:2px 0}
 .logo-mark{flex:0 0 auto;width:62px;height:62px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.42) 0%,rgba(233,240,255,.26) 38%,rgba(206,220,250,.10) 62%,rgba(206,220,250,0) 82%);border:0;box-shadow:none;padding:4px;user-select:none;-webkit-user-select:none;pointer-events:none}
-.logo-mark img{width:100%;height:100%;object-fit:contain;filter:saturate(1.6) contrast(1.25) brightness(.88) drop-shadow(0 4px 8px rgba(29,78,216,.36));user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.logo-mark img{width:100%;height:100%;object-fit:contain;filter:saturate(1.6) contrast(1.25) brightness(.88);user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
 .brand{font-size:clamp(23px,6.9vw,34px);font-weight:900;line-height:1.12;letter-spacing:-.015em;white-space:nowrap;background:none;border:0;padding:0}
 @media(min-width:480px){.brandrow{gap:16px}.logo-mark{width:74px;height:74px;padding:5px}.brand{font-size:34px}}
 .brand .red{color:var(--coral)}
@@ -73,7 +73,7 @@ nav.tabs button{display:inline-flex;align-items:center;gap:7px;border-radius:999
 nav.tabs button[aria-current="page"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 main.wrap{padding-top:30px;padding-bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #voice-audio{display:none}
-nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--border);background:var(--surface);
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;transform:translate3d(0,0,0);border-top:1px solid var(--border);background:var(--surface);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 nav.bottom .grid{display:grid;grid-template-columns:repeat(6,1fr)}
 nav.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0 11px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;color:var(--dim);white-space:nowrap}
@@ -105,17 +105,17 @@ body.kb-open #toast{display:none!important}
 .ic{display:inline-flex;vertical-align:middle}
 .ic svg{width:1em;height:1em}
 .bar{height:12px;width:100%;overflow:hidden;border-radius:999px;background:var(--surface-2)}
-.bar>div{height:100%;border-radius:999px;transition:width .5s}
+.bar>div{height:100%;width:100%;border-radius:999px;transform-origin:left center;transition:transform .5s}
 .bar .mint{background:var(--mint)}.bar .coral{background:var(--coral)}.bar .amber{background:var(--amber)}.bar .navy{background:var(--accent)}
 .row-between{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 h2.sec{font-size:20px;font-weight:800;line-height:1.35}
 .dim{color:var(--dim)}
 .motiv{display:flex;gap:10px;align-items:flex-start;border-radius:18px;background:var(--surface-2);padding:16px;font-weight:600;line-height:1.55;margin-top:18px}
-.speakbtn{position:relative;flex-shrink:0;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .08s ease,filter .08s ease,background .12s ease}
+.speakbtn{position:relative;flex-shrink:0;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .08s ease,opacity .08s ease}
 .speakbtn:active{transform:scale(.95)}
 .speakbtn.active{background:var(--coral);color:#fff}
 .speakbtn.error{background:var(--coral);color:#fff;box-shadow:0 0 0 3px var(--coral-soft)}
-.speakbtn.pressed{transform:scale(.92);filter:brightness(1.18)}
+.speakbtn.pressed{transform:scale(.92);opacity:.85}
 .speakbtn.loading:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid color-mix(in srgb,var(--coral) 28%,transparent);border-top-color:var(--coral);animation:speak-spin .65s linear infinite;pointer-events:none}
 @keyframes speak-spin{to{transform:rotate(360deg)}}
 .speakbtn.lg{width:64px;height:64px;font-size:30px}
@@ -345,8 +345,8 @@ audio{max-width:100%}
 .buy-btn{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:100%;margin-top:20px;border-radius:999px;padding:16px 24px;
   font-size:18px;font-weight:900;text-align:center;text-decoration:none;color:var(--on-accent);
   background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 86%,var(--coral)),var(--accent));
-  box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:filter .15s ease,transform .08s ease}
-.buy-btn:hover{filter:brightness(1.07)}
+  box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent);transition:opacity .15s ease,transform .08s ease}
+.buy-btn:hover{opacity:.92}
 .buy-btn:active{transform:scale(.99)}
 .buy-btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 @media(max-width:480px){.buy-btn{font-size:17px;padding:15px 20px}}
@@ -358,7 +358,7 @@ audio{max-width:100%}
 .buy-steps li{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:600;line-height:1.6}
 .buy-step-num{flex:0 0 auto;width:30px;height:30px;margin-top:2px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900}
 .gumroad-pink{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;margin:10px 0;padding:13px 18px;border:1.5px solid #000;border-radius:8px;background:#ff90e8;color:#000;box-shadow:4px 4px 0 #000;font-size:17px;font-weight:700;line-height:1.3;text-align:center;text-decoration:none}
-.gumroad-pink:hover{filter:brightness(1.04)}
+.gumroad-pink:hover{opacity:.92}
 .gumroad-pink:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .unlock-box{margin-top:22px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
 .unlock-label{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:11px}
@@ -393,14 +393,14 @@ audio{max-width:100%}
 .gearbtn:active{transform:scale(.93) rotate(12deg);transition-duration:.14s}
 /* Settings sheet: transform/opacity only (compositor-driven), with a long
    soft ease in both directions. The dim backdrop is its own layer fading
-   by opacity; its backdrop blur is a small constant radius that is never
-   animated, so it stays light and does not make the motion lag. */
+   by opacity, with no backdrop blur: blur over a scrolling page is one of
+   the most expensive effects in in-app webviews (Instagram/Facebook). */
 .overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none;transition:visibility 0s linear .5s}
-.overlay::before{content:"";position:absolute;inset:0;background:rgba(5,8,25,.52);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;will-change:opacity;transition:opacity .44s cubic-bezier(.33,0,.2,1)}
+.overlay::before{content:"";position:absolute;inset:0;background:rgba(5,8,25,.56);opacity:0;transition:opacity .44s cubic-bezier(.33,0,.2,1)}
 .overlay.open{visibility:visible;pointer-events:auto;transition:visibility 0s}
-.overlay.open::before{opacity:1;transition:opacity .58s cubic-bezier(.33,0,.2,1)}
-.panel{position:relative;background:var(--bg);color:var(--text);width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-bottom:none;border-radius:24px 24px 0 0;box-shadow:0 24px 64px rgba(3,5,20,.38);padding:20px 20px calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;transform:translate3d(0,72px,0) scale(.98);transform-origin:50% 100%;will-change:transform,opacity;backface-visibility:hidden;transition:transform .48s cubic-bezier(.42,.02,.28,1),opacity .36s ease}
-.overlay.open .panel{opacity:1;transform:translate3d(0,0,0) scale(1);transition:transform .64s cubic-bezier(.3,.75,.2,1),opacity .46s ease-out}
+.overlay.open::before{opacity:1;will-change:opacity;transition:opacity .58s cubic-bezier(.33,0,.2,1)}
+.panel{position:relative;background:var(--bg);color:var(--text);width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-bottom:none;border-radius:24px 24px 0 0;box-shadow:0 24px 64px rgba(3,5,20,.38);padding:20px 20px calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));opacity:0;transform:translate3d(0,72px,0) scale(.98);transform-origin:50% 100%;backface-visibility:hidden;transition:transform .48s cubic-bezier(.42,.02,.28,1),opacity .36s ease}
+.overlay.open .panel{opacity:1;transform:translate3d(0,0,0) scale(1);will-change:transform,opacity;transition:transform .64s cubic-bezier(.3,.75,.2,1),opacity .46s ease-out}
 @media(min-width:640px){.overlay{align-items:center;padding:24px}.panel{border-bottom:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-radius:24px;transform:translate3d(0,30px,0) scale(.955);transform-origin:50% 50%}.overlay.open .panel{transform:translate3d(0,0,0) scale(1)}}
 /* Settings scrollbar: completely hidden in every browser — the panel
    still scrolls (wheel, touch, keyboard), but no grey stick is drawn
@@ -444,6 +444,20 @@ button:disabled{cursor:not-allowed;opacity:.65}
 .locked-lessons .n{width:40px;height:40px;flex-basis:40px;border-radius:13px;font-size:17px}
 .locked-lessons .ttl{font-size:16.5px}
 .grammar-note{margin-top:14px;border-radius:16px;background:var(--surface-2);padding:14px 16px;font-weight:600;line-height:1.6}
+/* Scroll performance (in-app webviews especially): items in long lists
+   and grids skip layout/paint until they near the viewport, and
+   phone-width shadows stay small and cheap to repaint. Large page
+   sections always render normally, so nothing can appear blank or jump
+   in height while scrolling. Visual identity is unchanged. */
+.dialogue-grid>*,.catgrid>*{content-visibility:auto;contain-intrinsic-size:auto 150px}
+.case-list>*:nth-child(n+9),ol.lessons>li:nth-child(n+9),.phraselist>*:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:auto 96px}
+@media(max-width:639px){
+  .price{box-shadow:0 2px 10px rgba(20,26,51,.07)}
+  .cta,.bigbtn{box-shadow:0 2px 8px rgba(0,0,0,.14)}
+  .buy-btn{box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 24%,transparent)}
+  #toast{box-shadow:0 3px 12px rgba(0,0,0,.22)}
+  .panel{box-shadow:0 8px 28px rgba(3,5,20,.32)}
+}
 @media(prefers-reduced-motion:reduce){.pop-in{animation:none}.bar>div{transition:none}.speakbtn{transition:none}.speakbtn.loading:after{animation:none}.overlay,.overlay.open,.overlay::before,.overlay.open::before,.panel,.overlay.open .panel,.gearbtn,.closebtn{transition:none}.panel,.overlay.open .panel{transform:none}.gearbtn:hover,.gearbtn:active,.closebtn:hover,.closebtn:active{transform:none}}
 </style>
 </head>
@@ -451,7 +465,7 @@ button:disabled{cursor:not-allowed;opacity:.65}
 <header class="top wrap">
   <div class="toprow">
     <div class="brandrow">
-      <span class="logo-mark"><img src="assets/logo-blue-droplet.png" alt="კურსის ლოგო — ლურჯი მომღიმარი წვეთი" width="476" height="512" draggable="false" /></span>
+      <span class="logo-mark"><img src="assets/logo-blue-droplet.png" alt="კურსის ლოგო — ლურჯი მომღიმარი წვეთი" width="256" height="275" decoding="async" draggable="false" /></span>
       <p class="brand">Parlez <span class="red">français</span>
         <small id="brand-sub">A1–A2 ქართულად</small></p>
     </div>
@@ -7446,9 +7460,9 @@ var SENTENCE_GROUPS = [
     "ka": "გვშია და გვწყურია."
    },
    {
-    "fr": "Il a faim, elle a soif.",
-    "pron": "ილ ა ფე(ნ) ელ ა სუაფ",
-    "ka": "ის მშიერია, ის კი მწყურვალია."
+    "fr": "Un thé, s'il vous plaît.",
+    "pron": "ე(ნ) ტე სილ ვუ პლე",
+    "ka": "ერთი ჩაი, გეთაყვა."
    },
    {
     "fr": "On va manger à la cantine.",
@@ -7476,9 +7490,9 @@ var SENTENCE_GROUPS = [
     "ka": "ქათამი მინდა, თუ შეიძლება."
    },
    {
-    "fr": "Nous prenons du poisson et du riz.",
-    "pron": "ნუ პრე-ნო(ნ) დიუ პუა-სო(ნ) ე დიუ რი",
-    "ka": "თევზსა და ბრინჯს ვიღებთ."
+    "fr": "L'addition, s'il vous plaît.",
+    "pron": "ლა-დი-სიო(ნ) სილ ვუ პლე",
+    "ka": "ანგარიში, გეთაყვა."
    },
    {
     "fr": "Tu veux de l'eau ou du jus ?",
@@ -8188,9 +8202,9 @@ var SENTENCE_GROUPS = [
     "ka": "შეგიძლიათ მისამართი რუკაზე მაჩვენოთ?"
    },
    {
-    "fr": "Je n'arrive pas à ouvrir ma valise.",
-    "pron": "ჟე ნა-რივ პა ა უ-ვრირ მა ვა-ლიზ",
-    "ka": "ჩემს ჩემოდანს ვერ ვხსნი."
+    "fr": "Excusez-moi, où puis-je mettre ma valise ?",
+    "pron": "ექს-კიუ-ზე მუა უ პიუი ჟე მეტრ მა ვა-ლიზ",
+    "ka": "უკაცრავად, ჩემოდანი სად შემიძლია დავდო?"
    }
   ]
  },
@@ -8555,9 +8569,9 @@ var SENTENCE_GROUPS = [
     "ka": "მგზავრობა ორი საათი გრძელდება."
    },
    {
-    "fr": "On a une heure de train.",
-    "pron": "ო(ნ)-ნა იუ-ნერ დე ტრე(ნ)",
-    "ka": "მატარებლით ერთი საათის გზა გვაქვს."
+    "fr": "De quel quai part le train ?",
+    "pron": "დე კელ კე პარ ლე ტრენ",
+    "ka": "რომელი ბაქნიდან გადის მატარებელი?"
    },
    {
     "fr": "Je dois changer de train à Lyon.",
@@ -9032,9 +9046,9 @@ var SENTENCE_GROUPS = [
     "ka": "ეს ზომა ძალიან პატარაა."
    },
    {
-    "fr": "Je ne trouve pas ma taille.",
-    "pron": "ჟე ნე ტრუვ პა მა ტაი",
-    "ka": "ჩემს ზომას ვერ ვპოულობ."
+    "fr": "Je voudrais un café, s'il vous plaît.",
+    "pron": "ჟე ვუ-დრე ე(ნ) კა-ფე სილ ვუ პლე",
+    "ka": "ერთი ყავა მსურს, გეთაყვა."
    },
    {
     "fr": "Tu peux essayer une autre taille.",
@@ -9212,9 +9226,9 @@ var SENTENCE_GROUPS = [
     "ka": "შემიძლია ნაწილ-ნაწილ გადავიხადო?"
    },
    {
-    "fr": "Gardez le ticket de caisse, s'il vous plaît.",
-    "pron": "გარ-დე ლე ტი-კე დე კეს სილ ვუ პლე",
-    "ka": "შეინახეთ ქვითარი, გთხოვთ."
+    "fr": "Combien ça coûte ?",
+    "pron": "კო(მ)-ბიე(ნ) სა კუტ",
+    "ka": "რამდენი ღირს?"
    }
   ]
  },
@@ -9549,9 +9563,9 @@ var SENTENCE_GROUPS = [
     "ka": "ზამთარში სვიტერს ატარებ."
    },
    {
-    "fr": "Elle porte un chapeau contre le soleil.",
-    "pron": "ელ პორტ ე(ნ) შა-პო კო(ნ)ტრ ლე სო-ლეი",
-    "ka": "ის მზისგან დასაცავად ქუდს ატარებს."
+    "fr": "Oh non, il pleut ! Je n'ai pas de parapluie.",
+    "pron": "ო ნო(ნ) ილ პლე ჟე ნე პა დე პა-რა-პლიუი",
+    "ka": "ოჰ არა, წვიმს! ქოლგა არ მაქვს."
    },
    {
     "fr": "Tu dois boire beaucoup d'eau par temps chaud.",
@@ -9684,9 +9698,9 @@ var SENTENCE_GROUPS = [
     "ka": "დღეს რა უნდა ჩავიცვა?"
    },
    {
-    "fr": "Elle peut mettre un chapeau contre le soleil.",
-    "pron": "ელ პე მეტრ ე(ნ) შა-პო კო(ნ)ტრ ლე სო-ლეი",
-    "ka": "მას შეუძლია მზისგან დასაცავად ქუდი დაიხუროს."
+    "fr": "Il fait très froid aujourd'hui ! Moins deux degrés.",
+    "pron": "ილ ფე ტრე ფრუა ო-ჟურ-დიუი მუე(ნ) დე დე-გრე",
+    "ka": "დღეს ძალიან ცივა! მინუს ორი გრადუსი."
    },
    {
     "fr": "Elle a mis une écharpe et des gants.",
@@ -10994,9 +11008,9 @@ var SENTENCE_GROUPS = [
     "ka": "შეტყობინება უნდა დატოვოთ."
    },
    {
-    "fr": "Allô, qui est à l'appareil ?",
-    "pron": "ა-ლო კი ე-ტა ლა-პა-რეი",
-    "ka": "ალო, ვინ საუბრობს?"
+    "fr": "Envoie-moi un message.",
+    "pron": "ა(ნ)-ვუა მუა ე(ნ) მე-საჟ",
+    "ka": "შეტყობინება გამომიგზავნე."
    },
    {
     "fr": "J'ai oublié mon chargeur à la maison.",
@@ -11311,9 +11325,9 @@ var SENTENCE_GROUPS = [
     "ka": "ხვალ სარეცხს გავრეცხავთ."
    },
    {
-    "fr": "Je vais lancer une machine à laver.",
-    "pron": "ჟე ვე ლა(ნ)-სე იუნ მა-შინ ა ლა-ვე",
-    "ka": "სარეცხ მანქანას ჩავრთავ."
+    "fr": "Excusez-moi, j'ai perdu ma clé. Je ne peux pas entrer.",
+    "pron": "ექს-კიუ-ზე მუა ჟე პერ-დიუ მა კლე ჟე ნე პე პა ზა(ნ)-ტრე",
+    "ka": "უკაცრავად, გასაღები დავკარგე. ვერ შევდივარ."
    },
    {
     "fr": "On doit fermer la porte à clé.",
@@ -11868,9 +11882,9 @@ var SENTENCE_GROUPS = [
     "ka": "ის სამსახურს იპოვის."
    },
    {
-    "fr": "Il va passer un examen.",
-    "pron": "ილ ვა პა-სე ე(ნ)-ნეგ-ზა-მე(ნ)",
-    "ka": "ის გამოცდაზე გავა."
+    "fr": "J'espère réussir mon examen.",
+    "pron": "ჟეს-პერ რე-იუ-სირ მო(ნ) ნეგ-ზა-მე(ნ)",
+    "ka": "ვიმედოვნებ, გამოცდას ჩავაბარებ."
    },
    {
     "fr": "Je dois économiser de l'argent.",
@@ -11888,9 +11902,9 @@ var SENTENCE_GROUPS = [
     "ka": "მალე გადავალთ საცხოვრებლად."
    },
    {
-    "fr": "Je compte louer un appartement.",
-    "pron": "ჟე კო(ნ)ტ ლუ-ე ე(ნ)-ნა-პარ-ტე-მა(ნ)",
-    "ka": "ბინის ქირაობას ვაპირებ."
+    "fr": "Bonjour, je voudrais visiter l'appartement, s'il vous plaît.",
+    "pron": "ბო(ნ)-ჟურ ჟე ვუ-დრე ვი-ზი-ტე ლა-პარ-ტე-მა(ნ) სილ ვუ პლე",
+    "ka": "გამარჯობა, ბინის ნახვა მსურს, გეთაყვა."
    },
    {
     "fr": "Je souhaite changer de vie.",
@@ -14831,9 +14845,9 @@ var A1_SENTENCE_GROUPS = [
     "ka": "ქათამი მინდა, თუ შეიძლება."
    },
    {
-    "fr": "Nous prenons du poisson et du riz.",
-    "pron": "ნუ პრე-ნო(ნ) დიუ პუა-სო(ნ) ე დიუ რი",
-    "ka": "თევზსა და ბრინჯს ვიღებთ."
+    "fr": "L'addition, s'il vous plaît.",
+    "pron": "ლა-დი-სიო(ნ) სილ ვუ პლე",
+    "ka": "ანგარიში, გეთაყვა."
    },
    {
     "fr": "Tu veux de l'eau ou du jus ?",
@@ -15247,9 +15261,9 @@ var A1_SENTENCE_GROUPS = [
     "ka": "ეს ზომა ძალიან პატარაა."
    },
    {
-    "fr": "Je ne trouve pas ma taille.",
-    "pron": "ჟე ნე ტრუვ პა მა ტაი",
-    "ka": "ჩემს ზომას ვერ ვპოულობ."
+    "fr": "Je voudrais un café, s'il vous plaît.",
+    "pron": "ჟე ვუ-დრე ე(ნ) კა-ფე სილ ვუ პლე",
+    "ka": "ერთი ყავა მსურს, გეთაყვა."
    },
    {
     "fr": "Je voudrais essayer cette robe.",
@@ -16398,7 +16412,6 @@ var AUDIO_SEGMENTS = {
   "Je ne sais pas, je vais demander à quelqu'un.": ["s-help", 8.498, 11.647],
   "Je ne sais pas.": ["l-negation-questions", 0.0, 1.29],
   "Je ne trouve pas la rue.": ["s-directions", 11.688, 13.953],
-  "Je ne trouve pas ma taille.": ["s-shopping", 30.274, 32.321],
   "Je ne veux pas de sucre dans mon thé.": ["s-canteen", 109.392, 111.993],
   "Je ne veux plus.": ["l-negation-questions", 7.26, 9.227],
   "Je ne vois pas bien le tableau.": ["s-classroom", 119.191, 121.934],
@@ -20624,7 +20637,7 @@ function evictBuffers(keepId){
   audioBufferSeconds=total;
 }
 function pumpAudioWarm(){
-  while(audioWarmActive<2&&audioWarmQueue.length){
+  while(audioWarmActive<1&&audioWarmQueue.length){
     var packId=audioWarmQueue.shift();
     var rec=audioBuffers[packId];
     if(rec&&(rec.buffer||rec.promise))continue;
@@ -20669,8 +20682,17 @@ function warmVisibleAudio(){
   ids.slice(0,limit).forEach(function(id){ warmAudioPack(id,false); });
 }
 function scheduleWarmVisibleAudio(){
+  /* Warming fetches and decodes whole audio packs; doing that right after
+     render (or while the learner starts scrolling) steals the main thread
+     and the network from scrolling, worst in in-app webviews. Defer it to
+     idle time instead: a tap still warms its own pack immediately. */
   clearTimeout(audioWarmTimer);
-  audioWarmTimer=setTimeout(warmVisibleAudio,30);
+  if(window.requestIdleCallback){
+    if(audioWarmTimer&&window.cancelIdleCallback)cancelIdleCallback(audioWarmTimer);
+    audioWarmTimer=requestIdleCallback(warmVisibleAudio,{timeout:2500});
+  }else{
+    audioWarmTimer=setTimeout(warmVisibleAudio,1200);
+  }
 }
 function clearAudioTimers(audio){
   clearTimeout(audio._stopTimer); clearInterval(audio._stopPoll);
@@ -20937,13 +20959,13 @@ function phraseRow(phrase,kind,itemKey,hideKa,big){
 }
 function progressBar(value,max,color){
   var pct=max>0?Math.min(100,Math.round(value/max*100)):0;
-  return '<div class="bar" role="progressbar" aria-valuenow="'+value+'" aria-valuemax="'+max+'"><div class="'+(color||'mint')+'" style="width:'+pct+'%"></div></div>';
+  return '<div class="bar" role="progressbar" aria-valuenow="'+value+'" aria-valuemax="'+max+'"><div class="'+(color||'mint')+'" style="transform:scaleX('+(pct/100)+')"></div></div>';
 }
 function backBtn(action,label){
   return '<button type="button" class="back" data-action="'+action+'">← '+esc(label)+'</button>';
 }
 function heroImg(src,alt,big,sub){
-  return '<div class="hero"><img src="'+src+'" alt="'+esc(alt)+'"><div class="cap"><p class="big">'+big+'</p><p class="sub">'+sub+'</p></div></div>';
+  return '<div class="hero"><img src="'+src+'" alt="'+esc(alt)+'" decoding="async" fetchpriority="high"><div class="cap"><p class="big">'+big+'</p><p class="sub">'+sub+'</p></div></div>';
 }
 
 /* ===== Grammar reference =====
@@ -22280,7 +22302,12 @@ function clearPressed(){
 }
 document.addEventListener('pointerup',clearPressed,{passive:true});
 document.addEventListener('pointercancel',clearPressed,{passive:true});
-document.addEventListener('pointerover',warmFromEvent,{passive:true});
+/* Hover-warming is for a mouse only: on touch, pointerover fires at the
+   start of a scroll gesture, and fetching/decoding an audio pack then is
+   exactly what makes scrolling stutter. */
+document.addEventListener('pointerover',function(e){
+  if(e.pointerType==='mouse')warmFromEvent(e);
+},{passive:true});
 document.addEventListener('focusin',warmFromEvent);
 
 document.addEventListener('click',function(e){
