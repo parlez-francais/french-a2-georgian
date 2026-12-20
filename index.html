@@ -370,6 +370,10 @@ audio{max-width:100%}
 .unlock-row .pill{padding:13px 22px}
 .unlock-status{margin-top:9px;font-weight:600}
 .unlock-status:empty{margin-top:0}
+.unlocked-status{display:flex;align-items:center;gap:13px;border:1px solid color-mix(in srgb,var(--mint) 40%,var(--border));border-radius:20px;background:var(--mint-soft);padding:15px 18px}
+.unlocked-status .us-ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--surface);display:flex;align-items:center;justify-content:center}
+.unlocked-status b{display:block;font-size:16.5px;font-weight:900;line-height:1.35;color:var(--text)}
+.unlocked-status .us-sub{display:block;margin-top:2px;font-size:14.5px;font-weight:600;line-height:1.5;color:var(--dim)}
 .homescreen{margin-top:22px;border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:18px;background:color-mix(in srgb,var(--surface-2) 55%,transparent);padding:18px 20px}
 .homescreen .hs-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:900;line-height:1.35}
 .homescreen .hs-title .ic{color:var(--accent)}
@@ -21316,8 +21320,8 @@ function viewToday(){
   var other=countsFor(level==='a1'?'a2':'a1');
   h+='<p class="dim" style="margin-top:12px;font-weight:600">'+levelName(level==='a1'?'a2':'a1')+' '+t('levelSuffix')+': '+t('lessons')+' '+other.lessons+' / '+other.lessonsTotal+' · '+t('words')+' '+other.words+' / '+other.wordsTotal+' · '+t('sentencesWord')+' '+other.sentences+' / '+other.sentencesTotal+'</p>';
   h+='</section>';
-  if(!effectiveUnlocked())h+=previewHtml();
-  h+=pricingHtml();
+  if(effectiveUnlocked())h+=unlockedStatusHtml();
+  else{h+=previewHtml();h+=pricingHtml();}
   return h+'</div>';
 }
 function backupHtml(){
@@ -21331,6 +21335,7 @@ function backupHtml(){
 }
 
 function buyStepsHtml(){
+  if(effectiveUnlocked())return '';
   var en=state.lang==='en';
   var pink='<a class="gumroad-pink" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'+(en?'Open Gumroad to buy the course':'გახსენი Gumroad კურსის საყიდლად')+'">I want this!</a>';
   var steps=en?[
@@ -21347,17 +21352,24 @@ function buyStepsHtml(){
   return h+'</ol></div>';
 }
 /* ===== Gumroad licence unlock (verified against Gumroad, saved on device) ===== */
+/* Once unlocked (licence key or Admin preview), every buy/pricing prompt
+   disappears and only this small full-access status is shown instead. */
+function unlockedStatusHtml(){
+  var admin=!state.unlocked&&ADMIN_PREVIEW_ALLOWED&&state.adminPreview;
+  return '<section class="unlocked-status" role="status"><span class="us-ic" aria-hidden="true">'+icon('check',18)+'</span><span>'
+    +'<b>'+(admin?tx('Admin preview — სრული წვდომა აქტიურია','Admin preview — full access is active'):tx('სრული წვდომა აქტიურია','Full access is active'))+'</b>'
+    +'<span class="us-sub">'+tx('კურსი გახსნილია — ყველა გაკვეთილი, დიალოგი, სიტყვა და წინადადება ხელმისაწვდომია.','The course is unlocked — every lesson, dialogue, word and sentence is available.')+'</span>'
+    +'</span></section>';
+}
 function unlockFormHtml(){
-  if(state.unlocked)return '<div class="unlock-box"><p class="done-note">'+t('unlockedOk')+'</p></div>';
-  var adminNote=(ADMIN_PREVIEW_ALLOWED&&state.adminPreview)
-    ? '<p class="done-note">Admin preview: '+tx('კურსი გახსნილია შესამოწმებლად. ლიცენზიის ფორმა ქვემოთ ისევ ჩანს, როგორც მომხმარებელი ნახავს.','the course is unlocked for inspection. The licence form below still shows as customers see it.')+'</p>' : '';
+  if(effectiveUnlocked())return '';
   var h='<div class="unlock-box">';
   h+='<p class="unlock-label">'+icon('key',19)+t('haveCode')+'</p>';
   h+='<div class="unlock-row">';
   h+='<input type="text" id="license-key" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'">';
   h+='<button type="button" class="pill solid" data-action="unlock-course">'+t('unlockBtn')+'</button></div>';
   h+='<p id="unlock-status" class="dim unlock-status" role="status"></p></div>';
-  return adminNote+h;
+  return h;
 }
 function verifyLicense(){
   var input=document.getElementById('license-key');
@@ -21442,6 +21454,7 @@ function lockedPreviewHtml(tab){
   return h;
 }
 function lockView(tab){
+  if(effectiveUnlocked())return '<div class="stack">'+unlockedStatusHtml()+'</div>';
   tab=tab||state.route.tab;
   var en=state.lang==='en';
   var titles={lessons:t('lessons'),dialogues:t('dialogues'),words:t('words'),sentences:t('sentences'),speak:t('speakPractice'),grammar:t('grammarFull')};
@@ -21506,6 +21519,7 @@ function homeScreenHtml(){
   return h+'</div>';
 }
 function pricingHtml(){
+  if(effectiveUnlocked())return unlockedStatusHtml();
   var en=state.lang==='en';
   var moments=en?[
     ['coffee','Ordering confidently in a café'],
@@ -22127,6 +22141,7 @@ function renderSettings(){
   });
   h+='</div></section>';
   h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
+  if(effectiveUnlocked())h+='<section class="setsec">'+unlockedStatusHtml()+'</section>';
   h+='<section class="setsec">'+homeScreenHtml()+'</section>';
   h+='<section class="setsec"><h3>'+t('progressBackup')+'</h3>'+backupHtml()+'</section>';
   document.getElementById('settings-body').innerHTML=h;
