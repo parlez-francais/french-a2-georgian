@@ -1,5 +1,7 @@
 name: Rename perf index
-on: workflow_dispatch
+on:
+  push:
+    branches: [perf-index]
 permissions:
   contents: write
 jobs:
@@ -10,8 +12,10 @@ jobs:
         with:
           ref: perf-index
       - run: |
-          git mv french-a2-perf-index.html index.html
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Rename performance index to index.html"
-          git push origin perf-index
+          if [ -f french-a2-perf-index.html ]; then
+            git mv french-a2-perf-index.html index.html
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Rename performance index to index.html"
+            git push origin perf-index
+          fi
