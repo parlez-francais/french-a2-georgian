@@ -21230,6 +21230,7 @@ function dayIndex(){
   var now=new Date(), start=new Date(now.getFullYear(),0,0);
   return Math.floor((now-start)/86400000);
 }
+
 function viewToday(){
   var level=state.level, c=countsFor(level), lvl=levelFor(state.xp), idx=dayIndex();
   var todayXp=xpToday(), streak=effectiveStreak();
@@ -21303,7 +21304,7 @@ function backupHtml(){
 
 function buyStepsHtml(){
   var en=state.lang==='en';
-  var pink='<a class="gumroad-pink" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'+(en?'Open Gumroad to buy the course':'გახსენი Gumroad კურსის საყიდლად')+'">I want this!</a>';
+  var pink='<a class="gumroad-pink" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'+(en?'Open Gumroad to buy the course':'გახსენი Gumroad კურსის საყიდლად')+'">I want this!</a>';
   var steps=en?[
     'Press the <b>“Buy on Gumroad — €4.99”</b> button above. The Gumroad page will open.',
     'On the Gumroad page, press the <b>big pink button</b> that says:'+pink+'That pink button starts the purchase. Then enter your email and card details and pay <b>€4.99</b> on Gumroad’s secure page.',
@@ -21421,7 +21422,7 @@ function lockView(tab){
   h+='<h1 class="page">'+esc(titles[tab]||t('lockedTitle'))+'</h1>';
   h+='<p style="font-size:17px;line-height:1.6;margin-top:8px">'+t('lockedText')+'</p>';
   h+='<div style="margin-top:20px">'+lockedPreviewHtml(tab)+'</div>';
-  h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+='<a class="buy-btn" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyStepsHtml();
   h+=unlockFormHtml();
   h+=homeScreenHtml();
@@ -21465,8 +21466,8 @@ function homeScreenHtml(){
   var h='<div class="homescreen">';
   h+='<h3 class="hs-title">'+icon('home',20)+(en?'Add it to your Home Screen — like an app':'დაამატე მთავარ ეკრანზე — როგორც აპლიკაცია')+'</h3>';
   h+='<p class="hs-intro">'+(en
-    ?'<b>No download needed.</b> Add this site to your phone’s Home Screen and the course opens with one tap, just like a normal app.'
-    :'<b>ჩამოტვირთვა არ არის საჭირო.</b> დაამატე ეს საიტი ტელეფონის მთავარ ეკრანზე და კურსი ერთი შეხებით გაიხსნება, როგორც ჩვეულებრივი აპლიკაცია.')+'</p>';
+    ?'<b>No download needed.</b> Add this site to your phone’s Home Screen and the course opens with one tap, just like a normal app. <b>Coming from Facebook?</b> First tap the <b>three dots (•••)</b> at the top right and choose <b>“Open in browser”</b>, then follow the steps below.'
+    :'<b>ჩამოტვირთვა არ არის საჭირო.</b> დაამატე ეს საიტი ტელეფონის მთავარ ეკრანზე და კურსი ერთი შეხებით გაიხსნება, როგორც ჩვეულებრივი აპლიკაცია. <b>Facebook-იდან მოხვედი?</b> ჯერ დააჭირე <b>სამ წერტილს (•••)</b> ზედა მარჯვენა კუთხეში და აირჩიე <b>„Open in browser“</b>, შემდეგ ქვემოთ მოცემული ნაბიჯები გააკეთე.')+'</p>';
   h+='<div class="hs-grid">';
   h+='<div class="hs-os"><h4>'+icon('share',18)+'iPhone · Safari</h4>'+steps(iphone)+'</div>';
   h+='<div class="hs-os"><h4>'+icon('dots',18)+'Android · Chrome</h4>'+steps(android)+'</div>';
@@ -21525,7 +21526,7 @@ function pricingHtml(){
   h+='<p class="price-close">'+(en
     ?'Life in France gets easier when you understand the language.<span class="dim">Start today, one small step at a time — pay once and the full course is yours.</span>'
     :'ცხოვრება საფრანგეთში უფრო მარტივი ხდება, როცა ენა გესმის.<span class="dim">დაიწყე დღეს, პატარა ნაბიჯით — გადაიხადე ერთხელ და სრული კურსი შენია.</span>')+'</p>';
-  h+='<a class="buy-btn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+='<a class="buy-btn" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyStepsHtml();
   h+=unlockFormHtml();
   h+=homeScreenHtml();
