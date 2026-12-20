@@ -245,6 +245,73 @@ audio{max-width:100%}
 .filelbl input{position:absolute;width:1px;height:1px;opacity:0}
 .heard{margin-top:12px;border-radius:16px;background:var(--surface-2);padding:16px}
 .divider{border-top:1px solid var(--border);padding-top:16px;margin-top:20px}
+/* Speaking page: one phrase, listen, big mic, correction */
+.speak-page{max-width:760px;margin:0 auto}
+.speak-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.speak-top .seg{flex:0 0 auto;margin-top:6px}
+.speak-top .seg button{padding:8px 18px;font-size:16px}
+.speak-progress p{font-size:15.5px;font-weight:700;color:var(--dim);margin-bottom:7px}
+.speak-card{scroll-margin-top:16px;padding:26px 21px 24px}
+.speak-card .fr{font-size:clamp(27px,7.2vw,36px)}
+.speak-card .pron{font-size:clamp(20px,5.4vw,25px);line-height:1.45}
+.speak-hint{background:var(--surface-2);color:var(--accent);margin-top:14px;padding:9px 20px}
+.speak-card .ka{margin-top:14px}
+.listen-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.listen-btn{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:18px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);padding:15px 10px;font-size:16.5px;font-weight:800;line-height:1.25;min-height:58px}
+.listen-btn.slow{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.listen-btn:active{transform:scale(.98)}
+.mic-zone{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:13px}
+.big-mic{width:96px;height:96px;border-radius:50%;background:var(--coral);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px color-mix(in srgb,var(--coral) 38%,transparent);transition:transform .1s ease}
+.big-mic:active{transform:scale(.95)}
+.big-mic.listening{animation:mic-pulse 1.15s ease-in-out infinite}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--coral) 45%,transparent)}50%{box-shadow:0 0 0 20px color-mix(in srgb,var(--coral) 0%,transparent)}}
+.mic-label{font-size:17px;font-weight:750;line-height:1.45;max-width:34ch}
+.speak-feedback{scroll-margin-top:16px}
+.score-head{display:flex;gap:18px;align-items:center}
+.score-ring{--ring:var(--mint);flex:0 0 auto;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--ring) calc(var(--pct)*1%),var(--surface-2) 0);position:relative}
+.score-ring.mid{--ring:var(--amber)}
+.score-ring.low{--ring:var(--coral)}
+.score-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.score-ring span{position:relative;z-index:1;font-size:25px;font-weight:900}
+.score-text{min-width:0}
+.score-title{font-size:20px;font-weight:900;line-height:1.35}
+.score-correct{font-size:23px;font-weight:900;line-height:1.3;margin-top:5px}
+.score-text .pron{font-size:19px;font-weight:700;color:var(--coral);line-height:1.4;margin-top:3px}
+.score-text .dim{margin-top:6px;line-height:1.5}
+.closeness{margin-top:18px;font-size:16.5px;font-weight:650}
+.speak-feedback .bar{margin-top:8px}
+.diff-block{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.diff-label{font-size:14.5px;font-weight:800;color:var(--dim);margin:12px 0 7px}
+.diff-label:first-child{margin-top:0}
+.diff-row{line-height:2.15;font-size:19px;font-weight:750}
+.diff-row .w,.diff-legend .w{border-radius:9px;padding:2px 9px;white-space:nowrap}
+.w.ok{background:var(--mint-soft);color:var(--mint)}
+.w.close{background:var(--amber-soft);color:var(--amber)}
+.w.bad,.w.miss,.w.extra{background:var(--coral-soft);color:var(--coral)}
+.w.miss{outline:1.5px dashed var(--coral);outline-offset:-1.5px}
+.w.extra{text-decoration:line-through}
+.diff-legend{margin-top:10px;font-size:13.5px;font-weight:700;line-height:2}
+.fix-block,.why-block{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.fix-block h3,.why-block h3{font-size:18px;font-weight:900;display:flex;align-items:center;gap:8px}
+.fix-block ul{margin:10px 0 0;padding-left:22px;line-height:1.6;font-size:16.5px;font-weight:600}
+.fix-block li+li{margin-top:5px}
+.why-note{margin-top:13px;border-radius:16px;background:var(--tip-bg);border:1px solid var(--tip-border);padding:14px 16px;line-height:1.6;font-size:16px;font-weight:550}
+.why-title{font-weight:900;margin-bottom:4px}
+.speak-note{margin-top:16px;font-size:14.5px;line-height:1.55}
+.speak-actions{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:18px}
+.speak-actions .pill{justify-content:center;padding:16px 12px;font-size:17px;text-align:center}
+.speak-skip{width:100%;justify-content:center;padding:15px;font-size:17px}
+@media(max-width:430px){
+  .score-head{gap:14px}
+  .score-ring{width:82px;height:82px}
+  .score-ring span{font-size:22px}
+  .score-title{font-size:18.5px}
+  .score-correct{font-size:21px}
+  .listen-btn{font-size:15.5px;padding:14px 6px}
+  .speak-actions{grid-template-columns:1fr 1fr}
+  .speak-actions .pill{font-size:15.5px;padding:15px 8px}
+}
+@media(prefers-reduced-motion:reduce){.big-mic.listening{animation:none}.listen-btn:active,.big-mic:active{transform:none}}
 #toast{position:fixed;left:0;right:0;bottom:calc(230px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;margin:0 auto;width:fit-content;max-width:90vw;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:10px 20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
 @media(min-width:640px){#toast{bottom:32px}}
 @keyframes pop-in{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
@@ -21816,7 +21883,7 @@ function dialogueDetail(d){
         }
         h+='</div></div>';
       });
-      if(!done)h+='<button type="button" class="bigbtn bg-mint" data-action="done-case" data-id="'+d.id+'" data-i="'+ci+'">'+tx('სიტუაცია ვივარჯიშე ✓ (+5 XP)','I practised this situation ✓ (+5 XP)')+'</button>';
+      if(!done)h+='<button type="button" class="bigbtn bg-mint" data-action="done-case" data-id="'+d.id+'" data-i="'+ci+'">'+tx('სიტუაცია ვივარჯიშე ✓','I practised this situation ✓')+'</button>';
       else h+='<p class="done-note">'+tx('ეს სიტუაცია დასრულებულია. კიდევ ერთხელ მოუსმინე ხვალ!','This situation is done. Listen once more tomorrow!')+'</p>';
       h+='</div>';
     }
@@ -21987,21 +22054,358 @@ function initSpeak(){
   if(!state.speak){
     var pool=speakPool();
     state.speak={pool:pool,index:Math.floor(Math.random()*pool.length),showKa:false,
-      practiced:state.speakByDate[todayKey()]||0,repeats:0,recording:false,audioUrl:null,micError:null,
-      listening:false,heard:null,recogError:null};
+      practiced:state.speakByDate[todayKey()]||0,bestScore:0,xpForPhrase:0,counted:false,recording:false,audioUrl:null,micError:null,
+      listening:false,heard:null,live:'',attempts:0,recogError:null};
   }
   return state.speak;
 }
 function normalizeWords(s){
-  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-    .replace(/[^a-zà-ÿ\s'-]/gi,' ').split(/[\s'-]+/).filter(Boolean);
+  return speakTokens(s).map(function(t){return t.norm;}).filter(Boolean);
 }
-function scoreMatch(target,heard){
-  var t=normalizeWords(target), hset={};
-  normalizeWords(heard).forEach(function(w){hset[w]=true;});
-  if(!t.length)return 0;
-  return Math.round(t.filter(function(w){return hset[w];}).length/t.length*100);
+/* Split a phrase into display tokens. Apostrophes stay attached to the
+   elided piece (m' + appelle, s' + il) and hyphens split (est-ce ->
+   est + ce), so the target and the recogniser transcript line up
+   word by word even when the recogniser writes them differently. */
+function speakTokens(s){
+  var raw=String(s||'').replace(/’/g,"'");
+  /* Common ways recognisers flatten elisions. */
+  raw=raw.replace(/\bsil vous\b/gi,"s'il vous").replace(/\bsil te\b/gi,"s'il te")
+    .replace(/\bcest\b/gi,"c'est").replace(/\bnest\b/gi,"n'est")
+    .replace(/\bmappelle\b/gi,"m'appelle").replace(/\btappelles\b/gi,"t'appelles")
+    .replace(/\bsappelle\b/gi,"s'appelle").replace(/\bjhabite\b/gi,"j'habite")
+    .replace(/\bdaccord\b/gi,"d'accord").replace(/\baujourdhui\b/gi,"aujourd'hui")
+    .replace(/\bquil\b/gi,"qu'il").replace(/\bquelle heure\b/gi,"quelle heure");
+  var parts=raw.match(/[A-Za-zÀ-ÖØ-öø-ÿ0-9]+['’]?/g)||[];
+  return parts.map(function(p){ return {show:p,norm:speakNorm(p)}; })
+    .filter(function(t){return t.norm;});
 }
+var SPEAK_NUMBERS={'0':'zero','1':'un','2':'deux','3':'trois','4':'quatre','5':'cinq',
+  '6':'six','7':'sept','8':'huit','9':'neuf','10':'dix','11':'onze','12':'douze',
+  '13':'treize','14':'quatorze','15':'quinze','16':'seize','17':'dix sept',
+  '18':'dix huit','19':'dix neuf','20':'vingt','30':'trente','40':'quarante',
+  '50':'cinquante','60':'soixante','70':'soixante dix','80':'quatre vingts',
+  '90':'quatre vingt dix','100':'cent','1000':'mille'};
+function speakNorm(w){
+  var n=String(w||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/['’]$/,'').replace(/[^a-z0-9]/g,'');
+  if(SPEAK_NUMBERS[n])n=SPEAK_NUMBERS[n].replace(/\s+/g,'');
+  return n;
+}
+/* Rough sound-folding: two spellings that sound (almost) the same fold
+   to the same string, so a near miss earns partial credit instead of
+   being marked simply wrong. ou and u stay different on purpose. */
+function speakFold(n){
+  var f=n.replace(/ph/g,'f').replace(/qu/g,'k').replace(/ç/g,'s')
+    .replace(/eau/g,'o').replace(/au/g,'o').replace(/oi/g,'wa')
+    .replace(/ai/g,'e').replace(/ei/g,'e').replace(/eu/g,'e').replace(/oeu/g,'e')
+    .replace(/gn/g,'ny').replace(/ill/g,'y').replace(/tion/g,'sion')
+    .replace(/ou/g,'U').replace(/u/g,'Y').replace(/y/g,'i')
+    .replace(/(.)\1+/g,'$1').replace(/h/g,'');
+  while(f.length>2&&/[estdxp]$/.test(f))f=f.slice(0,-1);
+  return f;
+}
+function speakLev(a,b){
+  var m=a.length,n=b.length,i,j,prev=[],cur=[];
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){cur[0]=i;
+    for(j=1;j<=n;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    var tmp=prev;prev=cur;cur=tmp;}
+  return prev[n];
+}
+function speakWordCredit(targetNorm,heardNorm){
+  if(!targetNorm||!heardNorm)return 0;
+  if(targetNorm===heardNorm)return 1;
+  var ft=speakFold(targetNorm),fh=speakFold(heardNorm);
+  if(ft&&ft===fh)return 0.92;
+  var sim=1-speakLev(ft,fh)/Math.max(ft.length,fh.length,1);
+  if(sim>=0.8)return 0.75;
+  if(sim>=0.62)return 0.5;
+  if(sim>=0.45)return 0.3;
+  return 0;
+}
+/* Align target and heard word by word (dynamic programming), so a
+   skipped or extra word does not shift every following word into
+   "wrong". Returns ops in order plus a closeness score 0-100. */
+function speakMergeTokens(list,other){
+  var norms={};other.forEach(function(x){norms[x.norm]=true;});
+  var out=[],i=0;
+  while(i<list.length){
+    if(i+1<list.length&&norms[list[i].norm+list[i+1].norm]){
+      out.push({show:list[i].show+' '+list[i+1].show,norm:list[i].norm+list[i+1].norm});i+=2;
+    }else{out.push(list[i]);i++;}
+  }
+  return out;
+}
+function analyzeSpeech(target,heard){
+  var T=speakTokens(target),H=speakTokens(heard);
+  H=speakMergeTokens(H,T);T=speakMergeTokens(T,H);
+  var m=T.length,n=H.length,i,j;
+  var credit=[];
+  for(i=0;i<m;i++){credit[i]=[];for(j=0;j<n;j++)credit[i][j]=speakWordCredit(T[i].norm,H[j].norm);}
+  var GAP=-0.25,dp=[],back=[];
+  for(i=0;i<=m;i++){dp[i]=[];back[i]=[];dp[i][0]=i*GAP;back[i][0]='miss';}
+  for(j=0;j<=n;j++){dp[0][j]=j*GAP;back[0][j]='extra';}
+  for(i=1;i<=m;i++)for(j=1;j<=n;j++){
+    var pair=dp[i-1][j-1]+credit[i-1][j-1];
+    var miss=dp[i-1][j]+GAP, extra=dp[i][j-1]+GAP;
+    if(pair>=miss&&pair>=extra){dp[i][j]=pair;back[i][j]='pair';}
+    else if(miss>=extra){dp[i][j]=miss;back[i][j]='miss';}
+    else{dp[i][j]=extra;back[i][j]='extra';}
+  }
+  var ops=[],total=0;i=m;j=n;
+  while(i>0||j>0){
+    var step=(i>0&&j>0)?back[i][j]:(i>0?'miss':'extra');
+    if(step==='pair'){var c=credit[i-1][j-1];total+=c;
+      ops.unshift({type:'pair',target:T[i-1],heard:H[j-1],credit:c,
+        status:c>=1?'ok':(c>=0.5?'close':'bad')});i--;j--;}
+    else if(step==='miss'){ops.unshift({type:'miss',target:T[i-1],status:'miss'});i--;}
+    else{ops.unshift({type:'extra',heard:H[j-1],status:'extra'});j--;}
+  }
+  var denom=Math.max(m,n,1);
+  var score=m===0?0:Math.max(0,Math.min(100,Math.round(total/denom*100)));
+  return {ops:ops,score:score,target:T,heard:H};
+}
+function scoreMatch(target,heard){ return analyzeSpeech(target,heard).score; }
+
+/* ===== Why is it like that? — Georgian explanations =====
+   Rules fire on the words the learner missed or nearly missed first,
+   then on notable features of the whole phrase. Wording is careful:
+   "ჩვეულებრივ" (usually) wherever French has exceptions. */
+var SPEAK_VERB_FORMS={
+  suis:['être','მე ვარ'],es:['être','შენ ხარ'],est:['être','ის არის'],
+  sommes:['être','ჩვენ ვართ'],etes:['être','თქვენ ხართ'],sont:['être','ისინი არიან'],
+  ai:['avoir','მე მაქვს'],as:['avoir','შენ გაქვს'],a:['avoir','მას აქვს'],
+  avons:['avoir','ჩვენ გვაქვს'],avez:['avoir','თქვენ გაქვთ'],ont:['avoir','მათ აქვთ'],
+  vais:['aller','მე მივდივარ'],vas:['aller','შენ მიდიხარ'],va:['aller','ის მიდის'],
+  allons:['aller','ჩვენ მივდივართ'],allez:['aller','თქვენ მიდიხართ'],vont:['aller','ისინი მიდიან'],
+  veux:['vouloir','მე მინდა'],veut:['vouloir','მას უნდა'],voulons:['vouloir','ჩვენ გვინდა'],
+  voulez:['vouloir','თქვენ გინდათ'],veulent:['vouloir','მათ უნდათ'],
+  peux:['pouvoir','მე შემიძლია'],peut:['pouvoir','მას შეუძლია'],pouvons:['pouvoir','ჩვენ შეგვიძლია'],
+  pouvez:['pouvoir','თქვენ შეგიძლიათ'],peuvent:['pouvoir','მათ შეუძლიათ'],
+  dois:['devoir','მე უნდა'],doit:['devoir','მას უნდა'],devons:['devoir','ჩვენ უნდა'],
+  devez:['devoir','თქვენ უნდა'],doivent:['devoir','მათ უნდა'],
+  viens:['venir','მე მოვდივარ'],vient:['venir','ის მოდის'],venons:['venir','ჩვენ მოვდივართ'],
+  venez:['venir','თქვენ მოდიხართ'],viennent:['venir','ისინი მოდიან'],
+  fais:['faire','მე ვაკეთებ'],fait:['faire','ის აკეთებს'],faisons:['faire','ჩვენ ვაკეთებთ'],
+  faites:['faire','თქვენ აკეთებთ'],font:['faire','ისინი აკეთებენ'],
+  voudrais:['vouloir','მე მინდოდა / მინდა (თავაზიანად)'],voudrait:['vouloir','მას უნდოდა / უნდა (თავაზიანად)'],
+  appelle:["s'appeler",'მქვია / ჰქვია'],appelles:["s'appeler",'გქვია'],
+  habite:['habiter','ვცხოვრობ / ცხოვრობს'],habites:['habiter','ცხოვრობ'],
+  parle:['parler','ვლაპარაკობ / ლაპარაკობს'],parles:['parler','ლაპარაკობ'],
+  apprends:['apprendre','ვსწავლობ'],apprend:['apprendre','სწავლობს'],
+  cherche:['chercher','ვეძებ / ეძებს'],cherches:['chercher','ეძებ'],
+  travaille:['travailler','ვმუშაობ / მუშაობს'],travailles:['travailler','მუშაობ'],
+  mange:['manger','ვჭამ / ჭამს'],bois:['boire','ვსვამ'],boit:['boire','სვამს'],
+  sais:['savoir','ვიცი'],sait:['savoir','იცის'],connais:['connaître','ვიცნობ'],connait:['connaître','იცნობს']
+};
+function speakExplain(item,analysis){
+  var found=[],seen={};
+  var focus={};
+  analysis.ops.forEach(function(op){
+    if(op.target&&op.status!=='ok')focus[op.target.norm]=true;
+  });
+  var wordCounts={};
+  function add(key,priority,word,titleKa,bodyKa,titleEn,bodyEn){
+    if(seen[key])return;
+    if(word){wordCounts[word]=(wordCounts[word]||0)+1;if(wordCounts[word]>2)return;}
+    seen[key]=true;
+    var boost=(word&&focus[speakNorm(word)])?100:0;
+    found.push({key:key,score:priority+boost,title:tx(titleKa,titleEn),body:tx(bodyKa,bodyEn)});
+  }
+  var T=analysis.target;
+  var norms=T.map(function(t){return t.norm;});
+  var phrase=' '+norms.join(' ')+' ';
+  T.forEach(function(tok,idx){
+    var w=tok.norm,show=tok.show.replace(/[.,!?;:]+$/,'');
+    var next=T[idx+1]?T[idx+1].norm:'';
+    var prev=idx>0?norms[idx-1]:'';
+    /* Verb person forms */
+    var vf=(show==='à'||show==='où'||/é$/.test(show))?null:SPEAK_VERB_FORMS[w];
+    if(vf)add('verb-'+vf[0],60,show,'«'+show+'» — ზმნა «'+vf[0]+'»',
+      '«'+vf[0]+'» ზმნა პირის მიხედვით იცვლება. აქ «'+show+'» ნიშნავს: '+vf[1]+'. ამიტომ სხვა პირთან სხვა ფორმა იქნება — ზმნა წინადადებაში ვინ ლაპარაკობს, იმას უნდა დაემთხვეს.',
+      '“'+show+'” — the verb “'+vf[0]+'”',
+      'The verb “'+vf[0]+'” changes with the person. Here “'+show+'” means: '+vf[1]+'. With another person the form changes too — the verb must match who is speaking.');
+    /* ils/elles + -ent: the ending is silent */
+    var silentEnt=/^(arriv|parl|mang|travaill|regard|ecout|habit|cherch|aim|jou|dans|chant|etudi|prepar|visit|rencontr|demand|donn|trouv|pass|rest|entr|mont|tomb|port|montr|pens|commenc|finiss|choisiss|dorm|part|sort|ven|pren|apprenn|comprenn|mett|ecriv|lis|dis|fais|peuv|veul|doiv|sav|connaiss)ent$/.test(w);
+    if(/ent$/.test(w)&&w.length>4&&(prev==='ils'||prev==='elles'||silentEnt))
+      add('ent-silent',silentEnt?68:65,show,'«'+show+'» — -ent არ ისმის',
+        'როცა ზმნა ils / elles-ს მოჰყვება, ბოლო -ent იწერება, მაგრამ არ წარმოითქმის. «'+show+'» თქვი ისე, თითქოს -ent საერთოდ არ ეწეროს.',
+        '“'+show+'” — -ent is silent',
+        'After ils / elles the ending -ent is written but not pronounced. Say “'+show+'” as if -ent were not there.');
+    /* nous -ons / vous -ez endings */
+    if(/ons$/.test(w)&&prev==='nous')
+      add('nous-ons',55,show,'«'+show+'» — nous-ის ფორმა',
+        'nous-ს (ჩვენ) შემდეგ ზმნა ჩვეულებრივ -ons-ით მთავრდება: nous '+show+'. ეს დაბოლოება გეუბნება, რომ მოქმედებას „ჩვენ“ ვაკეთებთ.',
+        '“'+show+'” — the nous form',
+        'After nous (we) the verb usually ends in -ons: nous '+show+'. That ending tells you “we” are doing it.');
+    if(/ez$/.test(w)&&prev==='vous')
+      add('vous-ez',55,show,'«'+show+'» — vous-ის ფორმა',
+        'vous-ს (თქვენ) შემდეგ ზმნა ჩვეულებრივ -ez-ით მთავრდება და ეს -ez იკითხება როგორც „ე“: vous '+show+'.',
+        '“'+show+'” — the vous form',
+        'After vous the verb usually ends in -ez, pronounced “é”: vous '+show+'.');
+    /* Elision */
+    if(/['’]$/.test(tok.show))
+      add('elision',58,show,'«'+tok.show+'» — ხმოვანი გაქრა',
+        'ფრანგულში ორი ხმოვანი ერთად არ უყვართ. როცა შემდეგი სიტყვა ხმოვნით იწყება, პირველი სიტყვის ბოლო ხმოვანი ქრება და მის ადგილას აპოსტროფი (’) დგას: '+tok.show+' + შემდეგი სიტყვა ერთად, ერთი სიტყვასავით თქვი.',
+        '“'+tok.show+'” — a vowel disappeared',
+        'French avoids two vowels together. When the next word starts with a vowel, the last vowel of the first word drops and an apostrophe (’) takes its place. Say '+tok.show+' and the next word together, like one word.');
+    /* Liaison */
+    var liaisonS=/^(les|des|nous|vous|ils|elles|mes|tes|ses|ces|aux|deux|trois|tres)$/.test(w);
+    var liaisonT=/^(est|ont|sont|peut|veut|faut|petit|grand)$/.test(w);
+    if(next&&/^[aeiouy]/.test(next)&&(liaisonS||liaisonT))
+      add('liaison',62,focus[next]?T[idx+1].show:show,'«'+show+' '+T[idx+1].show+'» — სიტყვები ერთდება (liaison)',
+        '«'+show+'»-ის ბოლო ასო ცალკე არ ისმის, მაგრამ შემდეგი სიტყვა ხმოვნით იწყება, ამიტომ ის „ცოცხლდება“ და ორ სიტყვას აერთებს'+(liaisonS?' — s ისმის როგორც „ზ“':' — t ისმის')+'. თქვი შეუსვენებლად, თითქოს ერთი სიტყვა იყოს.',
+        '“'+show+' '+T[idx+1].show+'” — the words join (liaison)',
+        'The last letter of “'+show+'” is silent alone, but the next word starts with a vowel, so it “wakes up” and joins the two words'+(liaisonS?' — s sounds like “z”':' — the t is heard')+'. Say them without a pause, like one word.');
+    /* Nasal vowels */
+    var nasal=silentEnt?null:w.match(/(ien|ain|ein|an|en|on|in|un)(?![aeiouy])/);
+    if(nasal&&w.length>2&&!/^(en|on|un|in)$/.test(w)||/^(en|on|un)$/.test(w)){
+      var sound={'an':'ა(ნ)','en':'ა(ნ)','on':'ო(ნ)','in':'ე(ნ)','ain':'ე(ნ)','ein':'ე(ნ)','ien':'იე(ნ)','un':'ე(ნ)'}[nasal?nasal[1]:w]||'ა(ნ)';
+      add('nasal',50,show,'«'+show+'» — ცხვირის ხმა',
+        '«'+show+'»-ში '+(nasal?nasal[1]:w)+' ცხვირის ხმაა: იკითხება „'+sound+'“. (ნ) ბოლომდე არ თქვა — ხმა ცხვირით გაატარე, თითქოს ნ-ს მხოლოდ ეხები. ქართულში ასეთი ხმა არ არის, ამიტომ ჯერ უცნაურად ჟღერს, მაგრამ ეს სწორია.',
+        '“'+show+'” — a nasal sound',
+        'In “'+show+'” the '+(nasal?nasal[1]:w)+' is a nasal vowel, read “'+sound+'”. Do not say a full n — let the sound go through your nose, as if you only touch the n.');
+    }
+    /* u vs ou */
+    if(/ou/.test(w))
+      add('ou',42,show,'«'+show+'» — ou = უ',
+        '«'+show+'»-ში ou ერთად იკითხება როგორც ქართული „უ“. ორი ასო — ერთი ხმა.',
+        '“'+show+'” — ou = “oo”',
+        'In “'+show+'” the letters ou together sound like “oo”. Two letters, one sound.');
+    else if(/u/.test(w.replace(/qu/g,'').replace(/gu(?=[ei])/g,'').replace(/un(?![aeiouy])/g,'').replace(/u(?=i)/g,'')))
+      add('u',52,show,'«'+show+'» — u = იუ',
+        '«'+show+'»-ში მარტო u ქართული „უ“ არ არის. თქვი „ი“, მაგრამ ტუჩები მრგვალად დაიჭირე, თითქოს „უ“-ს ამბობ — გამოვა „იუ“. მაგალითად tu = ტიუ, მაგრამ tout = ტუ. ეს განსხვავება მნიშვნელოვანია.',
+        '“'+show+'” — u is not “oo”',
+        'In “'+show+'” a lone u is not “oo”. Say “ee” with your lips rounded as if for “oo” — that gives the French u. For example tu ≠ tout.');
+    /* Letter pairs */
+    if(/oi/.test(w))add('oi',44,show,'«'+show+'» — oi = უა',
+      '«'+show+'»-ში oi იკითხება „უა“: ორი ასო ერთი ხმაა. მაგალითად moi = მუა.',
+      '“'+show+'” — oi = “wa”','In “'+show+'” oi sounds like “wa”: two letters, one sound. For example moi = mwa.');
+    if(/eau|au/.test(w))add('au',40,show,'«'+show+'» — au / eau = ო',
+      '«'+show+'»-ში au (ან eau) იკითხება როგორც „ო“. მაგალითად beau = ბო.',
+      '“'+show+'” — au / eau = “o”','In “'+show+'” au (or eau) sounds like “o”. For example beau = bo.');
+    if(/eu|oeu/.test(w))add('eu',40,show,'«'+show+'» — eu = ე',
+      '«'+show+'»-ში eu იკითხება დაახლოებით როგორც „ე“, ოღონდ ტუჩები ოდნავ მრგვალად. მაგალითად deux = დე.',
+      '“'+show+'” — eu sounds like “e”','In “'+show+'” eu sounds roughly like “e” with slightly rounded lips. For example deux.');
+    if(/ch/.test(w))add('ch',44,show,'«'+show+'» — ch = შ',
+      '«'+show+'»-ში ch იკითხება „შ“, როგორც ქართული შ. მაგალითად chat = შა.',
+      '“'+show+'” — ch = “sh”','In “'+show+'” ch sounds like “sh”. For example chat = sha.');
+    if(/^j/.test(w)||/ge|gi/.test(w))add('j',44,show,'«'+show+'» — j / g = ჟ',
+      '«'+show+'»-ში ეს ასო იკითხება „ჟ“, როგორც ქართული ჟ. მაგალითად je = ჟე, Géorgie = ჟე-ორ-ჟი.',
+      '“'+show+'” — j / g = “zh”','In “'+show+'” this letter sounds like “zh”. For example je, Géorgie.');
+    if(/gn/.test(w))add('gn',44,show,'«'+show+'» — gn = ნი',
+      '«'+show+'»-ში gn იკითხება „ნი“. მაგალითად montagne = მო(ნ)-ტანი.',
+      '“'+show+'” — gn = “ny”','In “'+show+'” gn sounds like “ny”. For example montagne.');
+    if(/ill/.test(w))add('ill',40,show,'«'+show+'» — ill = იი',
+      '«'+show+'»-ში ill ჩვეულებრივ იკითხება „იი“. მაგალითად fille = ფიი.',
+      '“'+show+'” — ill = “y”','In “'+show+'” ill usually sounds like “y”. For example fille.');
+    if(/^h/.test(w))add('h',46,show,'«'+show+'» — h ჩუმია',
+      '«'+show+'» h-ით იწყება, მაგრამ h ფრანგულში არასოდეს ისმის. სიტყვა პირდაპირ შემდეგი ხმით დაიწყე.',
+      '“'+show+'” — h is silent','“'+show+'” starts with h, but h is never pronounced in French. Start straight with the next sound.');
+    if(/qu/.test(w))add('qu',40,show,'«'+show+'» — qu = კ',
+      '«'+show+'»-ში qu იკითხება „კ“ — u აქ არ ისმის. მაგალითად qui = კი.',
+      '“'+show+'” — qu = “k”','In “'+show+'” qu sounds like “k” — the u is silent. For example qui = kee.');
+    if(/tion$/.test(w))add('tion',46,show,'«'+show+'» — -tion = სიო(ნ)',
+      'სიტყვის ბოლოს -tion იკითხება „სიო(ნ)“ — ცხვირის ხმით. მაგალითად attention = ა-ტა(ნ)-სიო(ნ).',
+      '“'+show+'” — -tion','At the end of a word, -tion sounds like “syon” with a nasal vowel. For example attention.');
+    if(/ment$/.test(w)&&w.length>5)add('ment',42,show,'«'+show+'» — -ment = მა(ნ)',
+      '«'+show+'»-ის ბოლო -ment იკითხება „მა(ნ)“ — t არ ისმის და ხმა ცხვირისაა.',
+      '“'+show+'” — -ment','The ending -ment in “'+show+'” sounds like “mahn”: the t is silent and the vowel is nasal.');
+    if(/é$/.test(show))add('e-acute',46,show,'«'+show+'» — é ისმის',
+      '«'+show+'»-ის ბოლო é ჩუმი არ არის — ის იკითხება „ე“ და სიტყვა ამ ხმით მთავრდება.'+(/gué$/.test(show)?' u აქ ცალკე არ ისმის: gué ერთად იკითხება „გე“.':'')+' ჩუმი მხოლოდ აქცენტის გარეშე დაწერილი ბოლო e-ა.',
+      '“'+show+'” — é is pronounced',
+      'The final é in “'+show+'” is not silent — it sounds like “eh” and ends the word.'+(/gué$/.test(show)?' The u is not sounded separately: gué together is “geh”.':'')+' Only a final e without an accent is silent.');
+    /* Silent final letter (only when it is not already covered) */
+    if(w.length>2&&/[estdxp]$/.test(w)&&!/[éè]$/.test(show)&&!/^(est|les|des|mes|tes|ses|ces|vous|nous|tres|plus|tous)$/.test(w))
+      add('silent-final',38,show,'«'+show+'» — ბოლო ასო ჩუმია',
+        '«'+show+'»-ის ბოლო ასო იწერება, მაგრამ ჩვეულებრივ არ წარმოითქმის. ფრანგულში სიტყვის ბოლოს -e, -s, -t, -d, -x უმეტესად ჩუმია — ნუ იტყვი მას.',
+        '“'+show+'” — the last letter is silent',
+        'The last letter of “'+show+'” is written but usually not pronounced. Final -e, -s, -t, -d, -x are mostly silent in French — do not say it.');
+    /* Articles */
+    if(/^(le|la|les|un|une|des)$/.test(w))
+      add('article',48,show,'«'+show+'» — არტიკლი',
+        '«'+show+'» არტიკლია — პატარა სიტყვა არსებითი სახელის წინ. ფრანგულში ყოველი სახელი მამრობითი ან მდედრობითია: le / un მამრობითთან დგას, la / une — მდედრობითთან, les / des — მრავლობითთან. ამიტომ არტიკლი სიტყვასთან ერთად უნდა დაიმახსოვრო.',
+        '“'+show+'” — the article',
+        '“'+show+'” is an article, the little word before a noun. Every French noun is masculine or feminine: le / un with masculine, la / une with feminine, les / des with plurals. Learn the article together with the word.');
+    if(/^(au|aux|du)$/.test(w))
+      add('contraction',56,show,'«'+show+'» — ორი სიტყვა ერთში',
+        '«'+show+'» ორი სიტყვის შეერთებაა: '+(w==='au'?'à + le = au':w==='aux'?'à + les = aux':'de + le = du')+'. ფრანგულში ეს ორი ცალ-ცალკე არასოდეს იწერება — ყოველთვის ასე, ერთ სიტყვად.',
+        '“'+show+'” — two words in one',
+        '“'+show+'” is two words joined: '+(w==='au'?'à + le = au':w==='aux'?'à + les = aux':'de + le = du')+'. They are never written separately.');
+    if(/^(mon|ma|mes|ton|ta|tes|son|sa|ses|notre|votre|leur|leurs)$/.test(w))
+      add('possessive',46,show,'«'+show+'» — „ჩემი / შენი / მისი“',
+        '«'+show+'» კუთვნილებას აჩვენებს (ჩემი, შენი, მისი...). მისი ფორმა იმ სიტყვაზეა დამოკიდებული, რომელიც შემდეგ მოდის — მამრობითია, მდედრობითი თუ მრავლობითი. ამიტომ ზოგჯერ mon არის, ზოგჯერ ma, ზოგჯერ mes.',
+        '“'+show+'” — “my / your / his”',
+        '“'+show+'” shows possession (my, your, his...). Its form depends on the next word — masculine, feminine or plural. That is why you see mon, ma or mes.');
+  });
+  /* Whole-phrase grammar */
+  if(/ (ne|n) /.test(phrase)&&/ (pas|jamais|plus|rien|personne) /.test(phrase))
+    add('negation',66,focus['pas']?'pas':(focus['ne']?'ne':''),'უარყოფა: ne ... pas',
+      'უარყოფა ორი ნაწილისგან შედგება: ne ზმნის წინ დგას, pas (ან jamais / plus) — ზმნის შემდეგ. ზმნა ამ ორ სიტყვას შორისაა მოქცეული. ორივე ნაწილი უნდა თქვა, თორემ წინადადება დადებითი გამოვა.',
+      'Negation: ne ... pas',
+      'Negation has two parts: ne before the verb, pas (or jamais / plus) after it. The verb sits between them. Say both parts, or the sentence turns positive.');
+  if(/ est ce que /.test(phrase))
+    add('estceque',60,'','კითხვა: est-ce que',
+      'est-ce que წინადადების დასაწყისში კითხვას აკეთებს და ცალკე არ ითარგმნება. ის იკითხება „ეს-კე“. მის შემდეგ სიტყვების რიგი ჩვეულებრივია, როგორც დადებით წინადადებაში.',
+      'Question: est-ce que',
+      'est-ce que at the start makes a question and is not translated word by word. After it, the word order stays normal.');
+  if(/ (ou|quand|comment|pourquoi|combien|quel|quelle|quels|quelles|qui|quoi) /.test(phrase))
+    add('question-word',50,'','საკითხავი სიტყვა',
+      'ამ წინადადებაში კითხვა საკითხავი სიტყვით იწყება (où = სად, quand = როდის, comment = როგორ, pourquoi = რატომ, combien = რამდენი). ასეთი კითხვის ბოლოს ხმა ოდნავ ადის.',
+      'The question word',
+      'This question starts with a question word (où = where, quand = when, comment = how, pourquoi = why, combien = how much). Your voice rises a little at the end.');
+  if(/ il y a /.test(phrase))
+    add('ilya',58,'','il y a — „არის / არსებობს“',
+      'il y a მზა გამოთქმაა და ნიშნავს „არის / არსებობს“. ის ერთად იკითხება „ი-ლია“. ცალ-ცალკე სიტყვებად ნუ დაშლი — მთლიანად დაიმახსოვრე.',
+      'il y a — “there is”',
+      'il y a is a fixed expression meaning “there is / there are”, read together as one piece. Learn it whole.');
+  if(/ c est /.test(phrase))
+    add('cest',54,'',"c'est — „ეს არის“",
+      "c'est ნიშნავს „ეს არის“ და იკითხება „სე“. t ბოლოს არ ისმის. ადამიანის წარდგენისას ამბობენ: c'est + სახელი.",
+      "c'est — “it is / this is”",
+      "c'est means “it is / this is” and sounds like “seh” — the final t is silent. To introduce a person: c'est + name.");
+  if(/ il faut /.test(phrase))
+    add('ilfaut',56,'','il faut — „საჭიროა“',
+      'il faut მზა ფორმაა და ნიშნავს „საჭიროა / უნდა“. მის შემდეგ ზმნა საწყისი ფორმით (ინფინიტივით) დგას.',
+      'il faut — “it is necessary”',
+      'il faut is a fixed form meaning “it is necessary / you must”. The verb after it stays in the infinitive.');
+  if(/ s il (vous|te) plait /.test(phrase))
+    add('silvousplait',52,'',"s'il vous plaît — „გეთაყვა“",
+      "s'il vous plaît თავაზიანი „გეთაყვაა“ და ერთად იკითხება „სილ ვუ პლე“. მეგობართან ამბობენ s'il te plaît, უცხოსთან და უფროსთან — s'il vous plaît.",
+      "s'il vous plaît — “please”",
+      "s'il vous plaît is the polite “please”, said together. With a friend: s'il te plaît; with a stranger or an older person: s'il vous plaît.");
+  /* Passé composé: avoir/être + participle in -é */
+  var auxIdx=-1;
+  norms.forEach(function(w,i){ if(/^(ai|as|a|avons|avez|ont|suis|es|est|sommes|etes|sont)$/.test(w)&&T[i+1]&&/é/.test(T[i+1].show)&&!(T[i].show==='à'))auxIdx=i; });
+  var etreParticiple=/^(alle|allee|venu|venue|arrive|arrivee|parti|partie|entre|entree|monte|montee|descendu|descendue|reste|restee|tombe|tombee|ne|nee|mort|morte|devenu|devenue|retourne|retournee|rentre|rentree|passe|passee)$/;
+  if(auxIdx>-1&&norms[auxIdx+1]&&T[auxIdx+1]&&/é/.test(T[auxIdx+1].show)&&
+     (/^(ai|as|a|avons|avez|ont)$/.test(norms[auxIdx])||etreParticiple.test(norms[auxIdx+1])))
+    add('passe-compose',64,T[auxIdx+1].show,'წარსული დრო: '+T[auxIdx].show+' '+T[auxIdx+1].show,
+      'ეს წარსული დროა (passé composé) და ორი ნაწილისგან შედგება: ჯერ დამხმარე ზმნა ('+T[auxIdx].show+'), მერე მთავარი ზმნის წარსული ფორმა -é-ით ('+T[auxIdx+1].show+'). ორივე ნაწილი ერთად უნდა თქვა.',
+      'Past tense: '+T[auxIdx].show+' '+T[auxIdx+1].show,
+      'This is the past tense (passé composé) in two parts: first the helper verb ('+T[auxIdx].show+'), then the main verb in its -é form ('+T[auxIdx+1].show+'). Say both parts together.');
+  /* Futur proche: aller + infinitive */
+  var allerIdx=-1;
+  norms.forEach(function(w,i){ if(/^(vais|vas|va|allons|allez|vont)$/.test(w))allerIdx=i; });
+  if(allerIdx>-1&&norms[allerIdx+1]&&/(er|ir|re|oir)$/.test(norms[allerIdx+1]))
+    add('futur-proche',60,T[allerIdx+1].show,'ახლო მომავალი: '+T[allerIdx].show+' '+T[allerIdx+1].show,
+      'aller + საწყისი ზმნა ახლო მომავალს ნიშნავს: „ვაპირებ / მალე გავაკეთებ“. მეორე ზმნა არ იცვლება — საწყის ფორმაში რჩება.',
+      'Near future: '+T[allerIdx].show+' '+T[allerIdx+1].show,
+      'aller + infinitive means the near future: “I am going to…”. The second verb does not change.');
+  if(/ voudrais /.test(phrase))
+    add('voudrais',58,'voudrais','je voudrais — თავაზიანი „მინდა“',
+      'je voudrais ნიშნავს „მინდა“, ოღონდ თავაზიანად — მაღაზიაში, კაფეში, უცხოსთან ასე ამბობენ. je veux უფრო პირდაპირია და ზოგჯერ უხეშად ჟღერს.',
+      'je voudrais — polite “I would like”',
+      'je voudrais means “I would like” — the polite way to ask in a shop or café. je veux is more direct and can sound blunt.');
+  found.sort(function(a,b){return b.score-a.score;});
+  var out=found.slice(0,3);
+  if(out.length===0)
+    out.push({title:tx('რატომ ჟღერს ასე','Why it sounds like that'),
+      body:tx('ფრანგულში მახვილი ყოველთვის წინადადების ბოლო მარცვალზეა. ბოლო სიტყვა ოდნავ ძლიერად თქვი და სიტყვები შეუსვენებლად შეაერთე — ასე უფრო ბუნებრივად ჟღერს.',
+        'In French the stress always falls on the last syllable. Say the last word a little stronger and join the words without pauses.')});
+  return out;
+}
+
 /* Speaking errors are stored as codes and translated at render time,
    so switching language re-translates a warning already on screen. */
 function speakErrorText(code){
@@ -22009,40 +22413,131 @@ function speakErrorText(code){
     case 'micUnsupported': return tx('ამ მოწყობილობაზე მიკროფონით ჩაწერა ვერ ხერხდება. შეგიძლია ხმა ტელეფონის ჩამწერით ჩაწერო და ქვემოთ ატვირთო, ან უბრალოდ ხმამაღლა გაიმეორო ჩაწერის გარეშე — ესეც კარგი ვარჯიშია.','Microphone recording does not work on this device. You can record with your phone recorder and upload it below, or simply repeat out loud without recording — that is good practice too.');
     case 'micPermission': return tx('მიკროფონი ვერ ჩაირთო — ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“. თუ მაინც არ მუშაობს, ჩაწერე ხმა ტელეფონის ჩამწერით და ქვემოთ ატვირთე, ან ხმამაღლა გაიმეორე ჩაწერის გარეშე.','The microphone could not start — permission was not given. If your phone asks, tap “Allow”. If it still does not work, record with your phone recorder and upload below, or repeat out loud without recording.');
     case 'recogPermission': return tx('მიკროფონის ნებართვა არ არის მოცემული. თუ ტელეფონი გეკითხება, დააჭირე „ნებართვას“ და კიდევ სცადე.','Microphone permission was not given. If your phone asks, tap “Allow” and try again.');
-    case 'recogNoSpeech': return tx('ხმა ვერ გავიგე. დააჭირე ღილაკს და მაშინვე თქვი წინადადება ხმამაღლა.','I could not hear you. Tap the button and say the sentence out loud right away.');
-    case 'recogUnsupported': return tx('ამ მოწყობილობაზე ხმის ამოცნობა ვერ მუშაობს. ჩაწერე შენი ხმა ზემოთ და შეადარე ორიგინალს — ესეც იგივე ვარჯიშია.','Voice recognition does not work on this device. Record your voice above and compare with the original — it is the same practice.');
-    case 'recogStartFailed': return tx('ხმის ამოცნობა ვერ ჩაირთო. კიდევ ერთხელ დააჭირე ღილაკს.','Voice recognition could not start. Tap the button once more.');
+    case 'recogNoSpeech': return tx('ხმა ვერ გავიგე. დააჭირე მიკროფონს და მაშინვე თქვი წინადადება ხმამაღლა, ტელეფონთან ახლოს.','I could not hear you. Tap the microphone and say the sentence out loud right away, close to the phone.');
+    case 'recogUnsupported': return tx('ამ მოწყობილობაზე ხმის ამოცნობა ვერ მუშაობს. ჩაწერე შენი ხმა ქვემოთ და შეადარე ორიგინალს — ესეც იგივე ვარჯიშია.','Voice recognition does not work on this device. Record your voice below and compare with the original — it is the same practice.');
+    case 'recogNetwork': return tx('ხმის ამოცნობას ინტერნეტი სჭირდება და ახლა ვერ დაუკავშირდა. შეამოწმე ინტერნეტი და კიდევ სცადე, ან ჩაწერე შენი ხმა ქვემოთ.','Voice recognition needs the internet and could not connect. Check your connection and try again, or record your voice below.');
+    case 'recogAudio': return tx('მიკროფონი ვერ მოიძებნა. შეამოწმე, სხვა აპი ხომ არ იყენებს მას, და კიდევ სცადე.','No microphone was found. Check that another app is not using it, and try again.');
+    case 'recogStartFailed': return tx('ხმის ამოცნობა ვერ ჩაირთო. კიდევ ერთხელ დააჭირე მიკროფონს.','Voice recognition could not start. Tap the microphone once more.');
     default: return code||'';
   }
 }
+
+function speakFeedbackHtml(item,s){
+  var a=analyzeSpeech(item.fr,s.heard);
+  var score=a.score;
+  var tier=score>=90?'good':score>=60?'mid':'low';
+  var head,sub;
+  if(score>=95){head=tx('ზუსტად თქვი! ყოჩაღ!','You said it exactly! Well done!');
+    sub=tx('სწორი ფორმა ზუსტად ასეთია:','The correct form is exactly this:');}
+  else if(score>=75){head=tx('ახლოს ხარ, მაგრამ სწორი ფორმაა:','You are close, but the correct form is:');
+    sub=tx('თითქმის გამოგივიდა — ერთი-ორი სიტყვა შესასწორებელია.','Almost there — one or two words need fixing.');}
+  else if(score>=45){head=tx('კარგი მცდელობაა — ახლოს ხარ, მაგრამ სწორი ფორმაა:','Good try — you are close, but the correct form is:');
+    sub=tx('ნახევარი სწორია. შეხედე, რომელი სიტყვები განსხვავდება.','Half of it is right. Look at which words differ.');}
+  else{head=tx('ჯერ შორს ხარ, მაგრამ არაუშავს. სწორი ფორმაა:','Not close yet, but that is fine. The correct form is:');
+    sub=tx('ჯერ ნელა მოუსმინე, მერე სიტყვა-სიტყვით გაიმეორე.','Listen slowly first, then repeat word by word.');}
+  var h='<section class="card speak-feedback" id="speak-feedback" aria-live="polite">';
+  h+='<div class="score-head">';
+  h+='<div class="score-ring '+tier+'" style="--pct:'+score+'" role="img" aria-label="'+tx('სიახლოვე ','Closeness ')+score+'%"><span>'+score+'%</span></div>';
+  h+='<div class="score-text"><p class="score-title">'+head+'</p>';
+  h+='<p class="score-correct">'+esc(item.fr)+'</p>';
+  h+='<p class="pron">'+esc(item.pron)+'</p>';
+  h+='<p class="dim">'+sub+'</p></div></div>';
+  h+='<p class="closeness">'+tx('სწორ ფორმასთან სიახლოვე: ','Closeness to the correct form: ')+'<b>'+score+'%</b>'
+    +(s.attempts>1?' · '+tx('მცდელობა','attempt')+' '+s.attempts:'')
+    +((s.xpForPhrase||0)>0?' · <b>+'+s.xpForPhrase+' XP</b>'
+      :' · '+tx('XP მიიღება 25%-იანი სიახლოვიდან','XP starts at 25% closeness'))+'</p>';
+  h+='<div class="bar" role="progressbar" aria-valuenow="'+score+'" aria-valuemax="100"><div class="'+(tier==='good'?'mint':tier==='mid'?'amber':'coral')+'" style="transform:scaleX('+(score/100)+')"></div></div>';
+  /* Word by word: what they said vs the correct form */
+  h+='<div class="diff-block"><p class="diff-label">'+tx('შენ თქვი (კომპიუტერმა ასე გაიგო):','You said (this is what the computer heard):')+'</p><p class="diff-row">';
+  a.ops.forEach(function(op){
+    if(op.type==='miss')return;
+    h+='<span class="w '+op.status+'">'+esc(op.heard.show)+'</span> ';
+  });
+  h+='</p><p class="diff-label">'+tx('სწორი ფორმა:','The correct form:')+'</p><p class="diff-row">';
+  a.ops.forEach(function(op){
+    if(op.type==='extra')return;
+    h+='<span class="w '+op.status+'">'+esc(op.target.show)+'</span> ';
+  });
+  h+='</p><p class="diff-legend"><span class="w ok">'+tx('სწორია','right')+'</span> <span class="w close">'+tx('თითქმის','almost')+'</span> <span class="w bad">'+tx('შესასწორებელია','to fix')+'</span></p></div>';
+  /* Concrete corrections */
+  var fixes=[];
+  a.ops.forEach(function(op){
+    if(op.type==='pair'&&op.status==='close')
+      fixes.push(tx('«'+op.heard.show+'» თითქმის სწორია — სწორი ფორმაა «'+op.target.show+'».',
+        '“'+op.heard.show+'” is almost right — the correct form is “'+op.target.show+'”.'));
+    else if(op.type==='pair'&&op.status==='bad')
+      fixes.push(tx('«'+op.heard.show+'» კი არა — აქ უნდა იყოს «'+op.target.show+'».',
+        'Not “'+op.heard.show+'” — here it should be “'+op.target.show+'”.'));
+    else if(op.type==='miss')
+      fixes.push(tx('გამოგრჩა სიტყვა «'+op.target.show+'» — ისიც უნდა თქვა.',
+        'You missed the word “'+op.target.show+'” — say that one too.'));
+    else if(op.type==='extra')
+      fixes.push(tx('«'+op.heard.show+'» ზედმეტია — ამ წინადადებაში ეს სიტყვა არ არის.',
+        '“'+op.heard.show+'” is extra — that word is not in this sentence.'));
+  });
+  if(fixes.length){
+    h+='<div class="fix-block"><h3>'+tx('რა უნდა შეასწორო','What to fix')+'</h3><ul>';
+    fixes.slice(0,6).forEach(function(f){h+='<li>'+esc(f)+'</li>';});
+    h+='</ul></div>';
+  }
+  /* Why it is like that */
+  var notes=speakExplain(item,a);
+  h+='<div class="why-block"><h3>'+icon('bulb',20)+' '+tx('რატომ არის ასე?','Why is it like that?')+'</h3>';
+  notes.forEach(function(n){
+    h+='<div class="why-note"><p class="why-title">'+esc(n.title)+'</p><p>'+esc(n.body)+'</p></div>';
+  });
+  h+='</div>';
+  h+='<p class="dim speak-note">'+tx('თუ დარწმუნებული ხარ, რომ სწორად თქვი, შეიძლება კომპიუტერმა ვერ გაიგო — კიდევ სცადე მშვიდ გარემოში, ტელეფონთან ახლოს.','If you are sure you said it right, the computer may have misheard — try again somewhere quiet, close to the phone.')+'</p>';
+  h+='<div class="speak-actions">';
+  h+='<button type="button" class="pill ghost" data-action="speak-try-again">'+icon('refresh',20)+' '+tx('კიდევ ვცდი','Try again')+'</button>';
+  h+='<button type="button" class="pill mint" data-action="speak-next">'+tx('შემდეგი წინადადება','Next sentence')+' →</button>';
+  h+='</div></section>';
+  return h;
+}
+
 function viewSpeak(){
   var s=initSpeak();
   var current=s.pool[s.index%s.pool.length];
-  var canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=='undefined';
   var hasRecognition=('SpeechRecognition' in window)||('webkitSpeechRecognition' in window);
-  var h='<div class="stack">';
-  h+=heroImg(state.level==='a1'?'assets/a1-hero.webp':'assets/sport.webp',
-    state.level==='a1'?tx('მოსწავლე პარიზის კაფეში ფრანგულს სწავლობს','A student learning French in a Paris café'):tx('ახალგაზრდები სპორტით ვარჯიშობენ','Young people doing sport'),
-    tx('ლაპარაკის ვარჯიში','Speaking practice')+' · '+levelName(state.level),
-    tx('მოუსმინე ნელა → გაიმეორე ხმამაღლა → ჩაწერე და შეადარე','Listen slowly → repeat out loud → record and compare')+(s.practiced>0?' · '+tx('დღეს ნავარჯიშევია','practised today')+' '+s.practiced:''));
-  h+=levelSwitcherHtml();
-  h+='<section class="card speak-card">';
+  var goal=10;
+  var h='<div class="stack speak-page">';
+  h+='<div class="speak-top"><div><h1 class="page">'+tx('ლაპარაკი','Speaking')+'</h1>'
+    +'<p class="intro">'+tx('მოუსმინე → თქვი ხმამაღლა → მიიღე შესწორება','Listen → say it out loud → get corrected')+'</p></div>'
+    +'<div class="seg" role="group" aria-label="'+t('levelChoice')+'">'
+    +'<button type="button" data-action="set-level" data-level="a1" aria-pressed="'+(state.level==='a1')+'">A1</button>'
+    +'<button type="button" data-action="set-level" data-level="a2" aria-pressed="'+(state.level==='a2')+'">A2</button></div></div>';
+  h+='<div class="speak-progress"><p>'+tx('დღეს ნავარჯიშევია','Practised today')+': <b>'+s.practiced+' / '+goal+'</b>'
+    +(s.practiced>=goal?' · '+tx('დღის მიზანი შესრულებულია!','Daily goal done!'):'')+'</p>'
+    +progressBar(Math.min(s.practiced,goal),goal,'mint')+'</div>';
+  h+='<section class="card speak-card" id="speak-card">';
   h+='<p class="kick-sm" style="margin:0">'+esc(tt(current.group.title))+'</p>';
   h+='<p class="fr">'+esc(current.item.fr)+'</p><p class="pron">'+esc(current.item.pron)+'</p>';
   if(s.showKa)h+='<p class="ka">'+esc(current.item.ka)+'</p>';
-  else h+='<button type="button" class="pill" style="background:var(--surface-2);color:var(--accent);margin-top:12px;padding:8px 20px" data-action="speak-show-ka">'+tx('აჩვენე თარგმანი','Show translation')+'</button>';
-  h+='<div style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:12px">';
-  h+=speakBtn(current.item.fr,'lg',tx('მოუსმინე ნელა','Listen slowly'));
-  h+='<button type="button" class="pill ghost" style="padding:14px 20px" data-action="speak-normal" data-speak="'+esc(current.item.fr)+'">'+tx('ჩვეულებრივი სიჩქარე','Normal speed')+'</button></div>';
-  h+='<p class="dim" style="margin-top:12px">'+tx('ნაბიჯი 1: მოუსმინე ნელ ჩაწერილ ხმას. ნაბიჯი 2: ხმამაღლა გაიმეორე 3-ჯერ და ყოველ ჯერზე დააჭირე ღილაკს.','Step 1: listen to the slow recorded voice. Step 2: repeat out loud 3 times and tap the button each time.')+'</p>';
-  h+='<button type="button" class="pill '+(s.repeats>=3?'mint':'amber-soft')+'" style="margin-top:12px;padding:14px 24px;font-size:18px" data-action="speak-repeat" aria-label="'+tx('გავიმეორე ხმამაღლა, ','I repeated out loud, ')+s.repeats+tx(' სამიდან',' of three')+'">'
-    +(s.repeats>=3?tx('სამჯერ თქვი — ყოჩაღ!','You said it three times — well done!'):tx('გავიმეორე ხმამაღლა (','I repeated out loud (')+s.repeats+'/3)')+'</button>';
+  else h+='<button type="button" class="pill speak-hint" data-action="speak-show-ka">'+icon('eye',18)+' '+tx('მაჩვენე თარგმანი','Show translation')+'</button>';
+  h+='<div class="listen-row">';
+  h+='<button type="button" class="listen-btn slow" data-action="speak" data-speak="'+esc(current.item.fr)+'" aria-label="'+tx('მოუსმინე ნელა: ','Listen slowly: ')+esc(current.item.fr)+'">'+icon('turtle',24)+'<span>'+tx('ნელა მოუსმინე','Listen slowly')+'</span></button>';
+  h+='<button type="button" class="listen-btn" data-action="speak-normal" data-speak="'+esc(current.item.fr)+'" aria-label="'+tx('მოუსმინე ჩვეულებრივი სიჩქარით: ','Listen at normal speed: ')+esc(current.item.fr)+'">'+icon('play',22)+'<span>'+tx('ჩვეულებრივი სიჩქარე','Normal speed')+'</span></button>';
+  h+='</div>';
+  if(hasRecognition){
+    h+='<div class="mic-zone">';
+    h+='<button type="button" class="big-mic'+(s.listening?' listening':'')+'" data-action="recognize" aria-pressed="'+s.listening+'" aria-label="'+(s.listening?tx('გაჩერება','Stop'):tx('დააჭირე და თქვი წინადადება ფრანგულად','Tap and say the sentence in French'))+'">'+icon(s.listening?'square':'mic',44)+'</button>';
+    h+='<p class="mic-label" id="speak-live" aria-live="polite">'
+      +(s.listening?tx('გისმენ… თქვი ახლა','Listening… speak now')
+        :s.heard!==null?tx('კიდევ ერთხელ სათქმელად დააჭირე მიკროფონს','Tap the microphone to say it again')
+        :tx('დააჭირე მიკროფონს და თქვი წინადადება','Tap the microphone and say the sentence'))+'</p>';
+    if(s.recogError)h+='<p class="err">'+esc(speakErrorText(s.recogError))+'</p>';
+    h+='</div>';
+  }else{
+    h+='<p class="dim" style="margin-top:18px">'+tx('ამ მოწყობილობაზე ხმის ამოცნობა არ არის, ამიტომ კომპიუტერი ვერ შეგისწორებს. ჩაწერე შენი ხმა ქვემოთ და შეადარე ორიგინალს — ჯერ ჩაწერილ ხმას მოისმენ, მერე შენს თავს.','Voice recognition is not available on this device, so the computer cannot correct you here. Record your voice below and compare with the original — you hear the recorded voice first, then yourself.')+'</p>';
+  }
   h+='</section>';
-  /* record */
-  h+='<section class="card"><h2 class="sec">'+tx('ჩაწერე შენი ხმა','Record your voice')+'</h2>';
+  if(s.heard!==null&&hasRecognition)h+=speakFeedbackHtml(current.item,s);
+  /* Record your own voice — secondary, and the fallback when there is
+     no speech recognition on the device. */
+  h+='<section class="card speak-record"><h2 class="sec">'+tx('ჩაწერე შენი ხმა და შეადარე','Record your voice and compare')+'</h2>';
   h+='<p class="dim" style="margin:8px 0 12px">'+tx('ჩაწერე, როგორ ამბობ წინადადებას, მერე მოუსმინე შენს თავს და შეადარე ორიგინალს.','Record how you say the sentence, then listen to yourself and compare with the original.')+'</p>';
   h+='<div class="btnrow" style="align-items:center">';
-  h+='<button type="button" class="pill '+(s.recording?'coral':'solid')+'" style="padding:14px 24px;font-size:18px" data-action="record" aria-pressed="'+s.recording+'">'
+  h+='<button type="button" class="pill '+(s.recording?'coral':'solid')+'" style="padding:14px 24px;font-size:17px" data-action="record" aria-pressed="'+s.recording+'">'
     +icon(s.recording?'square':'mic',22)+' '+(s.recording?tx('გაჩერება','Stop'):tx('ჩაწერა','Record'))+'</button>';
   h+='<label class="filelbl">'+icon('upload',20)+' '+tx('ატვირთე ჩაწერა','Upload a recording')+'<input type="file" accept="audio/*" id="upload-audio" aria-label="'+tx('ატვირთე შენი ჩაწერილი ხმა','Upload your recorded voice')+'"></label>';
   h+='</div>';
@@ -22050,50 +22545,29 @@ function viewSpeak(){
   if(s.audioUrl){
     h+='<div class="btnrow" style="align-items:center;margin-top:16px">';
     h+='<audio id="my-audio" controls src="'+s.audioUrl+'" aria-label="'+tx('შენი ჩაწერილი ხმა','Your recorded voice')+'"></audio>';
-    h+='<button type="button" class="pill solid" data-action="compare">'+icon('volume',20)+' '+tx('შეადარე: ჯერ ჩაწერილი ხმა, მერე შენ','Compare: recorded voice first, then you')+'</button></div>';
+    h+='<button type="button" class="pill solid" data-action="compare">'+icon('volume',20)+' '+tx('შეადარე: ჯერ ორიგინალი, მერე შენ','Compare: original first, then you')+'</button></div>';
   }
-  /* recognition */
-  h+='<div class="divider"><h3 class="sec" style="display:flex;align-items:center;gap:8px"><span style="color:var(--mint)">'+icon('ear',22)+'</span> '+tx('კომპიუტერი მოგისმენს','The computer listens to you')+'</h3>';
-  if(hasRecognition){
-    h+='<p class="dim" style="margin:8px 0 12px">'+tx('დააჭირე ღილაკს და თქვი წინადადება ფრანგულად. კომპიუტერი დაწერს, რა გაიგო.','Tap the button and say the sentence in French. The computer writes what it heard.')+'</p>';
-    h+='<button type="button" class="pill '+(s.listening?'coral':'mint')+'" style="padding:14px 24px;font-size:18px" data-action="recognize" aria-pressed="'+s.listening+'">'
-      +icon('mic',22)+' '+(s.listening?tx('გისმენ… თქვი ახლა','Listening… speak now'):tx('თქვი და შეამოწმე','Speak and check'))+'</button>';
-    if(s.recogError)h+='<p class="err">'+esc(speakErrorText(s.recogError))+'</p>';
-    if(s.heard!==null){
-      var score=scoreMatch(current.item.fr,s.heard);
-      h+='<div class="heard"><p class="dim" style="font-weight:600">'+tx('კომპიუტერმა გაიგო:','The computer heard:')+'</p>';
-      h+='<p style="font-size:20px;font-weight:700">«'+esc(s.heard)+'»</p>';
-      h+='<p style="font-size:18px;font-weight:800;margin-top:4px">'
-        +(score>=80?tx('შესანიშნავია! ','Excellent! ')+score+tx('% დაემთხვა.','% matched.')
-          :score>=50?tx('კარგია! ','Good! ')+score+tx('% დაემთხვა. კიდევ ერთხელ სცადე ნელა.','% matched. Try once more, slowly.')
-          :score+tx('% დაემთხვა. მოუსმინე კიდევ ერთხელ ნელა და გაიმეორე.','% matched. Listen once more slowly and repeat.'))+'</p></div>';
-    }
-  }else{
-    h+='<p class="dim" style="margin-top:8px">'+tx('ამ მოწყობილობაზე ხმის ამოცნობა არ არის. არაუშავს — ჩაწერე შენი ხმა ზემოთ და დააჭირე „შეადარეს“: ჯერ ჩაწერილ ხმას მოისმენ, მერე შენს თავს. თუ ერთნაირად ჟღერს, გამოგივიდა!','Voice recognition is not available on this device. No problem — record your voice above and tap “Compare”: you hear the recorded voice first, then yourself. If they sound the same, you did it!')+'</p>';
+  h+='</section>';
+  if(s.heard===null){
+    h+='<button type="button" class="pill ghost speak-skip" data-action="speak-next">'+icon('refresh',20)+' '+tx('სხვა წინადადება მომეცი','Give me another sentence')+'</button>';
   }
-  h+='</div></section>';
-  h+='<div class="grid2" style="grid-template-columns:1fr 1fr;padding-bottom:8px">';
-  h+='<button type="button" class="pill ghost" style="justify-content:center;padding:16px;font-size:18px" data-action="speak-next" data-knew="0">'+icon('refresh',20)+' '+tx('კიდევ ვივარჯიშებ','Keep practising')+'</button>';
-  h+='<button type="button" class="pill mint" style="justify-content:center;padding:16px;font-size:18px" data-action="speak-next" data-knew="1">'+icon('thumbs',20)+' '+tx('გამომივიდა!','I did it!')+'</button>';
-  h+='</div>';
-  h+='<p class="center dim" style="font-weight:600">'+icon('play',16)+' '+tx('დღეში 10 წინადადება ხმამაღლა — და ერთ თვეში თავისუფლად ილაპარაკებ.','10 sentences out loud a day — and in a month you will speak freely.')+'</p>';
+  h+='<p class="center dim" style="font-weight:600">'+tx('დღეში 10 წინადადება ხმამაღლა — და ერთ თვეში თავისუფლად ილაპარაკებ.','10 sentences out loud a day — and in a month you will speak freely.')+'</p>';
   return h+'</div>';
 }
-var recorder=null, recChunks=[], recognition=null;
-function speakNext(knew){
+var recorder=null, recChunks=[], recognition=null, recogGotFinal=false;
+/* Moving to another phrase earns nothing and marks nothing: XP and
+   progress come only from a scored speech attempt (see
+   toggleRecognition) or from completing a lesson / quiz. */
+function speakNext(){
   var s=initSpeak();
-  var current=s.pool[s.index%s.pool.length];
-  var key=current.group.id+':'+current.item.fr;
-  if(knew&&statusOf('sentence',key)!=='known'){mark('sentence',key,'known');awardXp(5,tx('კარგად თქვი!','Well said!'));}
-  else if(knew)awardXp(3,tx('კიდევ ერთი წინადადება!','One more sentence!'));
-  else mark('sentence',key,'learning');
-  s.practiced++;
-  state.speakByDate[todayKey()]=s.practiced;
-  saveProgress();
-  s.index=Math.floor(Math.random()*s.pool.length);
-  s.showKa=false;s.heard=null;s.recogError=null;s.micError=null;s.repeats=0;
+  var next=s.index;
+  if(s.pool.length>1){while(next===s.index)next=Math.floor(Math.random()*s.pool.length);}
+  s.index=next;
+  s.showKa=false;s.heard=null;s.live='';s.attempts=0;s.bestScore=0;s.xpForPhrase=0;s.counted=false;s.recogError=null;s.micError=null;
   if(s.audioUrl){URL.revokeObjectURL(s.audioUrl);s.audioUrl=null;}
   render();
+  var card=document.getElementById('speak-card');
+  if(card)card.scrollIntoView({block:'start'});
 }
 function toggleRecord(){
   var s=initSpeak();
@@ -22126,25 +22600,87 @@ function toggleRecognition(){
   var s=initSpeak();
   if(s.listening){ if(recognition)recognition.stop(); return; }
   var Ctor=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Ctor)return;
+  if(!Ctor){ s.recogError='recogUnsupported'; render(); return; }
+  stopSpeaking();
+  var current=s.pool[s.index%s.pool.length];
   recognition=new Ctor();
   recognition.lang='fr-FR';
-  recognition.interimResults=false;
-  recognition.maxAlternatives=1;
+  recognition.interimResults=true;
+  recognition.continuous=false;
+  recognition.maxAlternatives=3;
+  recogGotFinal=false;
   recognition.onresult=function(e){
-    s.heard=(e.results[0]&&e.results[0][0]&&e.results[0][0].transcript)||'';
-    render();
+    var interim='',finals=[];
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var res=e.results[i];
+      if(res.isFinal){
+        for(var k=0;k<res.length;k++)finals.push(res[k].transcript||'');
+      }else interim+=res[0].transcript||'';
+    }
+    if(finals.length){
+      /* Pick the alternative closest to the target phrase, so a
+         recogniser guess between two similar words does not punish
+         the learner for the machine's choice. */
+      var best=finals[0],bestScore=-1;
+      finals.forEach(function(f){
+        var sc=scoreMatch(current.item.fr,f);
+        if(sc>bestScore){bestScore=sc;best=f;}
+      });
+      recogGotFinal=true;
+      s.heard=best.trim();
+      s.live='';
+      s.listening=false;
+      s.attempts=(s.attempts||0)+1;
+      /* Real scored attempt: this is where speaking XP comes from.
+         XP follows the best score on this phrase, so retrying only
+         earns the improvement — the same result never pays twice. */
+      s.bestScore=Math.max(s.bestScore||0,bestScore);
+      var entitled=s.bestScore>=90?5:s.bestScore>=75?4:s.bestScore>=50?2:s.bestScore>=25?1:0;
+      var xpDelta=entitled-(s.xpForPhrase||0);
+      if(xpDelta>0)s.xpForPhrase=entitled;
+      var key=current.group.id+':'+current.item.fr;
+      if(s.bestScore>=80)mark('sentence',key,'known');
+      else if(statusOf('sentence',key)!=='known')mark('sentence',key,'learning');
+      if(!s.counted){
+        s.counted=true;
+        s.practiced++;
+        state.speakByDate[todayKey()]=s.practiced;
+        saveProgress();
+      }
+      render();
+      if(xpDelta>0)awardXp(xpDelta,tx('ლაპარაკი: ','Speaking: ')+bestScore+'%');
+      var fb=document.getElementById('speak-feedback');
+      if(fb)fb.scrollIntoView({block:'start',behavior:'smooth'});
+    }else if(interim){
+      s.live=interim;
+      var live=document.getElementById('speak-live');
+      if(live)live.textContent='«'+interim+'»';
+    }
   };
   recognition.onerror=function(e){
     s.listening=false;
+    if(e.error==='aborted'&&recogGotFinal)return;
     s.recogError=(e.error==='not-allowed'||e.error==='service-not-allowed')?'recogPermission'
-      :e.error==='no-speech'?'recogNoSpeech':'recogUnsupported';
+      :e.error==='no-speech'?'recogNoSpeech'
+      :e.error==='network'?'recogNetwork'
+      :e.error==='audio-capture'?'recogAudio'
+      :e.error==='aborted'?null:'recogUnsupported';
     render();
   };
-  recognition.onend=function(){ if(s.listening){s.listening=false;render();} };
-  s.heard=null;s.recogError=null;s.listening=true;
+  recognition.onend=function(){
+    if(s.listening){s.listening=false;render();}
+  };
+  s.recogError=null;s.listening=true;s.live='';
   try{ recognition.start(); render(); }
   catch(e){ s.listening=false; s.recogError='recogStartFailed'; render(); }
+}
+function speakTryAgain(){
+  var s=initSpeak();
+  s.heard=null;s.recogError=null;
+  render();
+  var card=document.getElementById('speak-card');
+  if(card)card.scrollIntoView({block:'start'});
+  toggleRecognition();
 }
 
 /* ===== Shell & navigation ===== */
@@ -22436,12 +22972,15 @@ document.addEventListener('click',function(e){
   else if(action==='toggle-known'){
     var kind=el.getAttribute('data-kind'), key=el.getAttribute('data-key');
     if(statusOf(kind,key)==='known')mark(kind,key,'none');
-    else{mark(kind,key,'known');awardXp(2,tx('კარგად მიდიხარ!','You are doing well!'));}
+    else mark(kind,key,'known');
     render();
   }
   else if(action==='done-lesson'){
-    mark('lesson',el.getAttribute('data-id'),'done');
-    awardXp(20,tx('გაკვეთილი დასრულდა!','Lesson completed!')); render();
+    if(statusOf('lesson',el.getAttribute('data-id'))!=='done'){
+      mark('lesson',el.getAttribute('data-id'),'done');
+      awardXp(20,tx('გაკვეთილი დასრულდა!','Lesson completed!'));
+    }
+    render();
   }
   else if(action==='open-case'){
     var ci=parseInt(el.getAttribute('data-i'),10);
@@ -22450,7 +22989,7 @@ document.addEventListener('click',function(e){
   }
   else if(action==='done-case'){
     mark('case',el.getAttribute('data-id')+':'+el.getAttribute('data-i'),'done');
-    awardXp(5,tx('სიტუაცია დასრულდა!','Situation done!')); render();
+    render();
   }
   else if(action==='toggle-admin'){
     if(ADMIN_PREVIEW_ALLOWED){ state.adminPreview=!state.adminPreview; render(); }
@@ -22488,7 +23027,7 @@ document.addEventListener('click',function(e){
     var f2=state.flash, card2=f2.order[f2.index], knew=el.getAttribute('data-knew')==='1';
     var key2=f2.groupId+':'+card2.fr;
     if(knew){
-      if(statusOf('word',key2)!=='known'){mark('word',key2,'known');awardXp(2,tx('სიტყვა ნასწავლია!','Word learned!'));}
+      if(statusOf('word',key2)!=='known')mark('word',key2,'known');
       f2.knownCount++;
     }else mark('word',key2,'learning');
     f2.flipped=false; f2.index++; render();
@@ -22506,10 +23045,10 @@ document.addEventListener('click',function(e){
     state.dialogue.revealed[el.getAttribute('data-i')]=true; render();
   }
   else if(action==='speak-show-ka'){ initSpeak().showKa=true; render(); }
-  else if(action==='speak-repeat'){ var s=initSpeak(); s.repeats=Math.min(3,s.repeats+1); render(); }
-  else if(action==='speak-next'){ speakNext(el.getAttribute('data-knew')==='1'); }
+  else if(action==='speak-next'){ speakNext(); }
   else if(action==='record'){ toggleRecord(); }
   else if(action==='recognize'){ toggleRecognition(); }
+  else if(action==='speak-try-again'){ speakTryAgain(); }
   else if(action==='compare'){
     var s2=initSpeak(), cur=s2.pool[s2.index%s2.pool.length];
     speak(cur.item.fr,{repeat:false,onEnd:function(){
