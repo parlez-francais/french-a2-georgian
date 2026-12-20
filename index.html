@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="ფრანგული A1–A2 ქართულად — A1 ნულიდან და A2 გაგრძელება: გაკვეთილები, დიალოგები, 1200 სიტყვა, 1200 წინადადება, ლაპარაკის ვარჯიში, ქართული ახსნები და ნელი ხმა." />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
 <title>ფრანგული A1–A2 ქართულად</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +36,9 @@ h1,h2,h3,p{margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 header.top{padding-top:16px}
 .toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0}
+.logo-badge{flex-shrink:0;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,#232c5c,#141a3d 72%);border:1px solid #3e4c8c;box-shadow:0 4px 14px rgba(13,17,38,.28)}
+.logo-badge img{width:82%;height:86%;object-fit:contain}
 .brand{font-size:20px;font-weight:900;line-height:1.25}
 .brand .red{color:var(--coral)}
 .brand small{display:block;font-size:14px;font-weight:600;color:var(--dim)}
@@ -229,8 +233,11 @@ button:disabled{cursor:not-allowed;opacity:.65}
 <body>
 <header class="top wrap">
   <div class="toprow">
-    <p class="brand">ფრანგული A1–A2 <span class="red">ქართულად</span>
-      <small>A1 ნულიდან · A2 გაგრძელება · პროგრესი ინახება ამ მოწყობილობაზე</small></p>
+    <div class="brandrow">
+      <span class="logo-badge"><img src="assets/logo-blue-droplet.png" alt="კურსის ლოგო — ლურჯი მომღიმარი წვეთი" width="476" height="512" /></span>
+      <p class="brand">ფრანგული A1–A2 <span class="red">ქართულად</span>
+        <small>A1 ნულიდან · A2 გაგრძელება · პროგრესი ინახება ამ მოწყობილობაზე</small></p>
+    </div>
     <div class="speed" id="speed"></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="მთავარი ნავიგაცია"></nav>
