@@ -1,0 +1,17 @@
+name: Rename perf index
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: perf-index
+      - run: |
+          git mv french-a2-perf-index.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rename performance index to index.html"
+          git push origin perf-index
