@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="ფრანგული A2 ქართულად — 1000 სიტყვა, 1000 წინადადება, დიალოგები და ლაპარაკის ვარჯიში, ქართული ახსნებითა და ნელი ხმით." />
+<meta name="description" content="ფრანგული A1–A2 ქართულად — A1 ნულიდან და A2 გაგრძელება: გაკვეთილები, დიალოგები, 1200 სიტყვა, 1200 წინადადება, ლაპარაკის ვარჯიში, ქართული ახსნები და ნელი ხმა." />
 <link rel="icon" href="data:," />
-<title>ფრანგული A2 ქართულად</title>
+<title>ფრანგული A1–A2 ქართულად</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -208,14 +208,29 @@ audio{max-width:100%}
 @media(min-width:640px){#toast{bottom:32px}}
 @keyframes pop-in{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 .pop-in{animation:pop-in .25s ease-out}
+
+.levelgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.levelcard{border-radius:24px;border:2px solid var(--border);background:var(--surface);padding:16px;text-align:left;width:100%}
+.levelcard[aria-pressed="true"]{border-color:var(--accent);background:var(--surface-2)}
+.levelcard .lv{font-size:28px;font-weight:900}
+.levelcard .lvsub{display:block;font-weight:700;color:var(--dim);margin-top:2px}
+.levelcard .bar{margin-top:12px}
+.levelcard .lvprog{display:block;font-size:14px;font-weight:700;color:var(--dim);margin-top:6px}
+.price{border:2px solid var(--accent)}
+.price .amount{font-size:40px;font-weight:900;line-height:1}
+.price ul{margin:12px 0 0;padding-left:22px;font-size:17px;line-height:1.65}
+.goalrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.goalrow .lbl{font-weight:800;color:var(--dim)}
+.save-note{border-radius:16px;background:var(--mint-soft);padding:12px;font-weight:600;line-height:1.55;margin-top:12px}
+button:disabled{cursor:not-allowed;opacity:.65}
 @media(prefers-reduced-motion:reduce){.pop-in{animation:none}.bar>div{transition:none}}
 </style>
 </head>
 <body>
 <header class="top wrap">
   <div class="toprow">
-    <p class="brand">ფრანგული A2 <span class="red">ქართულად</span>
-      <small>1000 სიტყვა · 1000 წინადადება · დიალოგები · ლაპარაკი</small></p>
+    <p class="brand">ფრანგული A1–A2 <span class="red">ქართულად</span>
+      <small>A1 ნულიდან · A2 გაგრძელება · პროგრესი ინახება ამ მოწყობილობაზე</small></p>
     <div class="speed" id="speed"></div>
   </div>
   <nav class="tabs" id="tabs" aria-label="მთავარი ნავიგაცია"></nav>
@@ -363,7 +378,7 @@ var LESSONS = [
           "EPIDE-ში პირველ დღეს ამ წინადადებებს ბევრჯერ იტყვი. ისწავლე ზეპირად — მერე თავდაჯერებულად იგრძნობ თავს.",
         ],
         examples: [
-          { fr: "Bonjour, je m'appelle Nicolas.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ნიკოლა", ka: "გამარჯობა, მე მქვია ნიკოლასი." },
+          { fr: "Bonjour, je m'appelle Léo.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ლე-ო", ka: "გამარჯობა, მე ლეო მქვია." },
           { fr: "Je viens de Géorgie.", pron: "ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "მე საქართველოდან ვარ." },
           { fr: "J'habite à Montpellier.", pron: "ჟა-ბიტ ა მო(ნ)-პე-ლიე", ka: "მე მონპელიეში ვცხოვრობ." },
           { fr: "Je parle géorgien et un peu français.", pron: "ჟე პარლ ჟე-ორ-ჟიე(ნ) ე ე(ნ) პე ფრა(ნ)-სე", ka: "მე ვლაპარაკობ ქართულად და ცოტა ფრანგულად." },
@@ -1252,17 +1267,17 @@ var LESSONS = [
 
 
 // Everyday dialogues for life at EPIDE and in France.
-// A = Nicolas (you), B = the other person. Role-play mode hides your lines.
+// A = the learner (you), B = the other person. Role-play mode hides your lines.
 var DIALOGUES = [
   {
     id: "first-day",
     title: "პირველი დღე ცენტრში",
     place: "EPIDE — მიღება",
-    image: "hero",
+    image: "a1",
     lines: [
       { speaker: "B", name: "პერსონალი", fr: "Bonjour ! Bienvenue au centre. Comment vous appelez-vous ?", pron: "ბო(ნ)-ჟურ ბიე(ნ)-ვე-ნიუ ო სა(ნ)ტრ კო-მა(ნ) ვუ ზა-პლე ვუ", ka: "გამარჯობა! კეთილი იყოს თქვენი მობრძანება ცენტრში. რა გქვიათ?" },
-      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je m'appelle Nicolas. Je viens de Géorgie.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ნიკოლა ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "გამარჯობა, მე მქვია ნიკოლასი. საქართველოდან ვარ." },
-      { speaker: "B", name: "პერსონალი", fr: "Enchantée, Nicolas. Voici votre chambre et votre emploi du temps.", pron: "ა(ნ)-შა(ნ)-ტე ნიკოლა ვუა-სი ვოტრ შა(მ)ბრ ე ვოტრ ა(მ)-პლუა დიუ ტა(ნ)", ka: "სასიამოვნოა, ნიკოლას. აი თქვენი ოთახი და განრიგი." },
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je m'appelle Léo. Je viens de Géorgie.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ლე-ო ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "გამარჯობა, მე ლეო მქვია. საქართველოდან ვარ." },
+      { speaker: "B", name: "პერსონალი", fr: "Enchantée, Léo. Voici votre chambre et votre emploi du temps.", pron: "ა(ნ)-შა(ნ)-ტე ლე-ო ვუა-სი ვოტრ შა(მ)ბრ ე ვოტრ ა(მ)-პლუა დიუ ტა(ნ)", ka: "სასიამოვნოა, ლეო. აი თქვენი ოთახი და განრიგი." },
       { speaker: "A", name: "მოსწავლე", fr: "Merci beaucoup. À quelle heure commence le cours demain ?", pron: "მერ-სი ბო-კუ ა კელ ერ კო-მა(ნ)ს ლე კურ დე-მე(ნ)", ka: "დიდი მადლობა. ხვალ რომელ საათზე იწყება გაკვეთილი?" },
       { speaker: "B", name: "პერსონალი", fr: "Le cours commence à huit heures. Le petit-déjeuner est à sept heures.", pron: "ლე კურ კო-მა(ნ)ს ა უი-ტერ ლე პე-ტი დე-ჟე-ნე ე ტა სე-ტერ", ka: "გაკვეთილი 8 საათზე იწყება. საუზმე 7 საათზეა." },
       { speaker: "A", name: "მოსწავლე", fr: "D'accord. Où se trouve la cantine, s'il vous plaît ?", pron: "და-კორ უ სე ტრუვ ლა კა(ნ)-ტინ სილ ვუ პლე", ka: "კარგი. სად არის სასადილო, თუ შეიძლება?" },
@@ -1409,7 +1424,7 @@ var DIALOGUES = [
     title: "მეგობართან — გეგმები შაბათ-კვირას",
     place: "EPIDE — დასვენების ოთახი",
     lines: [
-      { speaker: "B", name: "მეგობარი", fr: "Salut Nicolas ! Ça va ? Qu'est-ce que tu fais ce week-end ?", pron: "სა-ლიუ ნიკოლა სა ვა კეს კე ტიუ ფე სე უიკ-ენდ", ka: "სალამი, ნიკოლას! როგორ ხარ? ამ შაბათ-კვირას რას აკეთებ?" },
+      { speaker: "B", name: "მეგობარი", fr: "Salut Léo ! Ça va ? Qu'est-ce que tu fais ce week-end ?", pron: "სა-ლიუ ლე-ო სა ვა კეს კე ტიუ ფე სე უიკ-ენდ", ka: "სალამი, ლეო! როგორ ხარ? ამ შაბათ-კვირას რას აკეთებ?" },
       { speaker: "A", name: "მოსწავლე", fr: "Salut ! Ça va bien. Samedi, je vais faire du sport.", pron: "სა-ლიუ სა ვა ბიე(ნ) სამ-დი ჟე ვე ფერ დიუ სპორ", ka: "სალამი! კარგად ვარ. შაბათს სპორტს გავაკეთებ." },
       { speaker: "B", name: "მეგობარი", fr: "On joue au foot ensemble dimanche ?", pron: "ო(ნ) ჟუ ო ფუტ ა(ნ)-სა(მ)ბლ დი-მა(ნ)შ", ka: "კვირას ერთად ვითამაშოთ ფეხბურთი?" },
       { speaker: "A", name: "მოსწავლე", fr: "Oui, avec plaisir ! À quelle heure ?", pron: "უი ა-ვეკ პლე-ზირ ა კელ ერ", ka: "დიახ, სიამოვნებით! რომელ საათზე?" },
@@ -1454,7 +1469,7 @@ var DIALOGUES = [
     lines: [
       { speaker: "A", name: "მოსწავლე", fr: "Bonjour, j'ai un rendez-vous à dix heures.", pron: "ბო(ნ)-ჟურ ჟე ე(ნ) რა(ნ)-დე-ვუ ა დი-ზერ", ka: "გამარჯობა, შეხვედრა მაქვს 10 საათზე." },
       { speaker: "B", name: "თანამშრომელი", fr: "Bonjour. Votre nom, s'il vous plaît ? Et votre carte d'identité.", pron: "ბო(ნ)-ჟურ ვოტრ ნო(ნ) სილ ვუ პლე ე ვოტრ კარტ დი-და(ნ)-ტი-ტე", ka: "გამარჯობა. თქვენი გვარი, თუ შეიძლება? და პირადობის მოწმობა." },
-      { speaker: "A", name: "მოსწავლე", fr: "Voici ma carte. Je m'appelle Nicolas Meltauri.", pron: "ვუა-სი მა კარტ ჟე მა-პელ ნიკოლა მელტაური", ka: "აი ჩემი ბარათი. მე მქვია ნიკოლას მელტაური." },
+      { speaker: "A", name: "მოსწავლე", fr: "Voici ma carte. Je m'appelle Léo Martin.", pron: "ვუა-სი მა კარტ ჟე მა-პელ ლე-ო მარ-ტე(ნ)", ka: "აი ჩემი ბარათი. მე ლეო მარტენი მქვია." },
       { speaker: "B", name: "თანამშრომელი", fr: "Merci. Vous devez remplir ce formulaire.", pron: "მერ-სი ვუ დე-ვე რა(მ)-პლირ სე ფორ-მიუ-ლერი", ka: "მადლობა. ეს ფორმა უნდა შეავსოთ." },
       { speaker: "A", name: "მოსწავლე", fr: "Excusez-moi, je ne comprends pas cette question.", pron: "ექს-კიუ-ზე მუა ჟე ნე კო(მ)-პრა(ნ) პა სეტ კეს-ტიო(ნ)", ka: "მაპატიეთ, ეს კითხვა არ მესმის." },
       { speaker: "B", name: "თანამშრომელი", fr: "Ici, écrivez votre adresse et votre numéro de téléphone.", pron: "ი-სი ე-კრი-ვე ვოტრ ა-დრეს ე ვოტრ ნიუ-მე-რო დე ტე-ლე-ფონ", ka: "აქ დაწერეთ თქვენი მისამართი და ტელეფონის ნომერი." },
@@ -1473,7 +1488,7 @@ var DIALOGUES = [
     title: "ტელეფონით საუბარი",
     place: "ტელეფონი",
     lines: [
-      { speaker: "B", name: "მეგობარი", fr: "Allô, Nicolas ? C'est Karim. Tu m'entends ?", pron: "ა-ლო ნიკოლა სე კარიმ ტიუ მა(ნ)-ტა(ნ)", ka: "ალო, ნიკოლას? ქარიმი ვარ. გესმის ჩემი?" },
+      { speaker: "B", name: "მეგობარი", fr: "Allô, Léo ? C'est Karim. Tu m'entends ?", pron: "ა-ლო ლე-ო სე კარიმ ტიუ მა(ნ)-ტა(ნ)", ka: "ალო, ლეო? ქარიმი ვარ. გესმის ჩემი?" },
       { speaker: "A", name: "მოსწავლე", fr: "Allô ! Oui, je t'entends, mais pas très bien.", pron: "ა-ლო უი ჟე ტა(ნ)-ტა(ნ) მე პა ტრე ბიე(ნ)", ka: "ალო! დიახ, მესმის, მაგრამ არა ძალიან კარგად." },
       { speaker: "B", name: "მეგობარი", fr: "Je te rappelle dans cinq minutes, d'accord ?", pron: "ჟე ტე რა-პელ და(ნ) სე(ნ)კ მი-ნიუტ და-კორ", ka: "5 წუთში დაგირეკავ, კარგი?" },
       { speaker: "A", name: "მოსწავლე", fr: "D'accord. Ou envoie-moi un message.", pron: "და-კორ უ ა(ნ)-ვუა მუა ე(ნ) მე-საჟ", ka: "კარგი. ან შეტყობინება გამომიგზავნე." },
@@ -1495,7 +1510,7 @@ var DIALOGUES = [
     place: "სასტუმრო — გასაუბრება",
     lines: [
       { speaker: "B", name: "დამსაქმებელი", fr: "Bonjour, asseyez-vous. Présentez-vous, s'il vous plaît.", pron: "ბო(ნ)-ჟურ ა-სე-იე ვუ პრე-ზა(ნ)-ტე ვუ სილ ვუ პლე", ka: "გამარჯობა, დაბრძანდით. გაგვეცანით, თუ შეიძლება." },
-      { speaker: "A", name: "მოსწავლე", fr: "Bonjour. Je m'appelle Nicolas, je viens de Géorgie et j'habite à Montpellier.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ნიკოლა ჟე ვიე(ნ) დე ჟე-ორ-ჟი ე ჟა-ბიტ ა მო(ნ)-პე-ლიე", ka: "გამარჯობა. მე მქვია ნიკოლასი, საქართველოდან ვარ და მონპელიეში ვცხოვრობ." },
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour. Je m'appelle Léo, je viens de Géorgie et j'habite à Paris.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ლე-ო ჟე ვიე(ნ) დე ჟე-ორ-ჟი ე ჟა-ბიტ ა პა-რი", ka: "გამარჯობა. მე ლეო მქვია, საქართველოდან ვარ და პარიზში ვცხოვრობ." },
       { speaker: "B", name: "დამსაქმებელი", fr: "Vous avez de l'expérience dans la restauration ?", pron: "ვუ ზა-ვე დე ლექს-პე-რიე(ნ)ს და(ნ) ლა რეს-ტო-რა-სიო(ნ)", ka: "გაქვთ გამოცდილება რესტორნის სფეროში?" },
       { speaker: "A", name: "მოსწავლე", fr: "Oui, j'ai travaillé comme serveur. Je suis sérieux et motivé.", pron: "უი ჟე ტრა-ვა-იე კომ სერ-ვერ ჟე სუი სე-რიე ე მო-ტი-ვე", ka: "დიახ, მიმტანად ვმუშაობდი. სერიოზული და მოტივირებული ვარ." },
       { speaker: "B", name: "დამსაქმებელი", fr: "Vous pouvez travailler le soir et le week-end ?", pron: "ვუ პუ-ვე ტრა-ვა-იე ლე სუარ ე ლე უიკ-ენდ", ka: "შეგიძლიათ საღამოს და შაბათ-კვირას მუშაობა?" },
@@ -11791,7 +11806,2920 @@ var SENTENCE_GROUPS = [
 // dialogue line, packed per category. Generated at build time from
 // the course data; do not edit by hand.
 
+/* ===== A1 level (added before A2) =====
+   Georgian explanations, Georgian-letter pronunciation for every French phrase. */
+var A1_LESSONS = [
+  {
+    id: "a1-sounds", level: "a1",
+    title: "A1 · ფრანგული ხმები და კითხვა",
+    frTitle: "Les sons du français",
+    goal: "ისწავლე, როგორ იკითხება ფრანგული სიტყვები, რომ თავიდანვე სწორად თქვა.",
+    minutes: 8, color: "coral",
+    sections: [
+      {
+        heading: "ფრანგულში ყველა ასო არ ისმის",
+        body: [
+          "ფრანგულში ბევრი ასო იწერება, მაგრამ არ წარმოითქმის. ეს ნორმალურია. ამიტომ ამ კურსში ყოველ ფრანგულ სიტყვას ქვემოთ ქართული ასოებით უწერია, როგორ უნდა თქვა.",
+          "მაგალითად beaucoup იკითხება „ბო-კუ“. დააჭირე სიტყვას, მოუსმინე ნელა და ხმამაღლა გაიმეორე სამჯერ.",
+        ],
+        examples: [
+          { fr: "bonjour", pron: "ბო(ნ)-ჟურ", ka: "გამარჯობა" },
+          { fr: "merci", pron: "მერ-სი", ka: "მადლობა" },
+          { fr: "beaucoup", pron: "ბო-კუ", ka: "ბევრი" },
+          { fr: "au revoir", pron: "ო რე-ვუარ", ka: "ნახვამდის" },
+        ],
+      },
+      {
+        heading: "ou = უ, მაგრამ u = იუ",
+        body: [
+          "ეს განსხვავება ძალიან მნიშვნელოვანია. ou იკითხება როგორც ქართული უ: vous = ვუ, jour = ჟურ.",
+          "მარტო u სხვა ხმაა: tu = ტიუ. თქვი „ი“, მაგრამ ტუჩები მრგვალად დაიჭირე, თითქოს უ-ს ამბობ.",
+        ],
+        examples: [
+          { fr: "tu", pron: "ტიუ", ka: "შენ" },
+          { fr: "tout", pron: "ტუ", ka: "ყველაფერი" },
+          { fr: "vous", pron: "ვუ", ka: "თქვენ" },
+          { fr: "jour", pron: "ჟურ", ka: "დღე" },
+        ],
+      },
+      {
+        heading: "ცხვირის ხმები — (ნ)",
+        body: [
+          "an, en, on, in ცხვირით ისმის. ამ კურსში ისინი (ნ)-ით არის მონიშნული. ნ სრულად არ თქვა — მხოლოდ ოდნავ, ცხვირით.",
+          "თავიდან უცნაური იქნება. მოუსმინე და გაიმეორე. ყური მალე მიეჩვევა.",
+        ],
+        table: {
+          head: ["იწერება", "იკითხება", "მაგალითი"],
+          rows: [
+            ["an / en", "ა(ნ)", "enfant = ა(ნ)-ფა(ნ) — ბავშვი"],
+            ["on", "ო(ნ)", "bon = ბო(ნ) — კარგი"],
+            ["in / ain", "ე(ნ)", "pain = პე(ნ) — პური"],
+            ["ien", "იე(ნ)", "bien = ბიე(ნ) — კარგად"],
+          ],
+        },
+        examples: [
+          { fr: "bon", pron: "ბო(ნ)", ka: "კარგი" },
+          { fr: "pain", pron: "პე(ნ)", ka: "პური" },
+          { fr: "bien", pron: "ბიე(ნ)", ka: "კარგად" },
+          { fr: "enfant", pron: "ა(ნ)-ფა(ნ)", ka: "ბავშვი" },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "როგორ იკითხება „vous“?", options: ["ვუს", "ვუ", "ვოუს"], answer: 1, explain: "ბოლო s ჩუმია: vous = ვუ." },
+      { q: "როგორ იკითხება „tu“ (შენ)?", options: ["ტუ", "ტიუ", "თუ"], answer: 1, explain: "მარტო u = იუ. ტუ არის tout — ყველაფერი." },
+      { q: "როგორ იკითხება „bon“?", options: ["ბონ", "ბო(ნ) — ცხვირით", "ბუნ"], answer: 1, explain: "on ცხვირის ხმაა: ბო(ნ)." },
+      { q: "როგორ იკითხება „beaucoup“?", options: ["ბეაუკოუპ", "ბო-კუ", "ბუკუ"], answer: 1, explain: "beaucoup = ბო-კუ. ბევრი ასო ჩუმია." },
+    ],
+    tip: "ხმამაღლა თქმა აუცილებელია. პირი უნდა მიეჩვიოს ახალ ხმებს — ჩუმად კითხვა არ არის საკმარისი.",
+  },
+  {
+    id: "a1-hello", level: "a1",
+    title: "A1 · მისალმება და გაცნობა",
+    frTitle: "Bonjour, je m'appelle…",
+    goal: "თქვი შენი სახელი, საიდან ხარ და სად ცხოვრობ.",
+    minutes: 8, color: "navy",
+    sections: [
+      {
+        heading: "პირველი წინადადებები",
+        body: [
+          "ეს წინადადებები პირველ დღესვე დაგჭირდება. ისწავლე ზეპირად და შენი სახელი ჩასვი: Je m'appelle + შენი სახელი.",
+        ],
+        examples: [
+          { fr: "Bonjour, je m'appelle Anna.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ა-ნა", ka: "გამარჯობა, მე ანა მქვია." },
+          { fr: "Je viens de Géorgie.", pron: "ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "მე საქართველოდან ვარ." },
+          { fr: "J'habite à Tbilissi.", pron: "ჟა-ბიტ ა ტბი-ლი-სი", ka: "თბილისში ვცხოვრობ." },
+          { fr: "Enchanté !", pron: "ა(ნ)-შა(ნ)-ტე", ka: "სასიამოვნოა თქვენი გაცნობა!" },
+        ],
+      },
+      {
+        heading: "როგორ ხარ?",
+        body: [
+          "მეგობარს ეკითხები: Ça va ? უფროსს ან უცნობს — Comment allez-vous ? პასუხი მარტივია: Je vais bien, merci.",
+        ],
+        examples: [
+          { fr: "Comment allez-vous ?", pron: "კო-მა(ნ) ა-ლე ვუ", ka: "როგორ ხართ?" },
+          { fr: "Ça va ?", pron: "სა ვა", ka: "როგორ ხარ? (მეგობრულად)" },
+          { fr: "Je vais très bien, merci.", pron: "ჟე ვე ტრე ბიე(ნ) მერ-სი", ka: "ძალიან კარგად ვარ, მადლობა." },
+          { fr: "Et toi, ça va ?", pron: "ე ტუა სა ვა", ka: "და შენ, როგორ ხარ?" },
+        ],
+      },
+      {
+        heading: "tu თუ vous?",
+        body: [
+          "tu — მეგობრებისთვის და შენი ასაკის ხალხისთვის. vous — უფროსებისთვის, მასწავლებლისთვის და უცნობებისთვის. თუ არ ხარ დარწმუნებული, vous თქვი — ეს თავაზიანია.",
+        ],
+        table: {
+          head: ["", "tu (შენ)", "vous (თქვენ)"],
+          rows: [
+            ["რა გქვია?", "Comment tu t'appelles ?", "Comment vous appelez-vous ?"],
+            ["საიდან ხარ?", "Tu es d'où ?", "D'où venez-vous ?"],
+            ["მადლობა", "Merci !", "Merci beaucoup !"],
+          ],
+        },
+        examples: [
+          { fr: "Comment tu t'appelles ?", pron: "კო-მა(ნ) ტიუ ტა-პელ", ka: "შენ რა გქვია?" },
+          { fr: "Comment vous appelez-vous ?", pron: "კო-მა(ნ) ვუ-ზა-პე-ლე ვუ", ka: "თქვენ რა გქვიათ?" },
+          { fr: "Tu es d'où ?", pron: "ტიუ ე დუ", ka: "საიდან ხარ?" },
+          { fr: "Merci beaucoup !", pron: "მერ-სი ბო-კუ", ka: "დიდი მადლობა!" },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "მასწავლებელს როგორ მიმართავ?", options: ["tu", "vous", "ორივე ერთნაირია"], answer: 1, explain: "უფროსებს და უცნობებს — ყოველთვის vous." },
+      { q: "„მე საქართველოდან ვარ“ ფრანგულად:", options: ["Je suis de Géorgie.", "Je viens de Géorgie.", "J'ai de Géorgie."], answer: 1, explain: "venir de = საიდანმე ყოფნა: Je viens de Géorgie." },
+      { q: "„რა გქვია?“ მეგობრულად:", options: ["Comment tu t'appelles ?", "Quel âge as-tu ?", "Où habites-tu ?"], answer: 0, explain: "Comment tu t'appelles ? = რა გქვია?" },
+      { q: "„სასიამოვნოა თქვენი გაცნობა“:", options: ["Enchanté !", "Au revoir !", "Pardon !"], answer: 0, explain: "Enchanté = სასიამოვნოა გაცნობა." },
+    ],
+    tip: "ერთი ღიმილი და „Bonjour“ უკვე კარგი დასაწყისია. ფრანგები აფასებენ მცდელობას.",
+  },
+  {
+    id: "a1-numbers", level: "a1",
+    title: "A1 · რიცხვები, ასაკი და ტელეფონი",
+    frTitle: "Les nombres",
+    goal: "დაითვალე 100-მდე, თქვი შენი ასაკი და ტელეფონის ნომერი.",
+    minutes: 10, color: "mint",
+    sections: [
+      {
+        heading: "0-დან 10-მდე",
+        body: ["რიცხვები ყოველ დღე დაგჭირდება: ფასი, საათი, ტელეფონი. ჯერ ეს ათი ისწავლე ზეპირად."],
+        table: {
+          head: ["რიცხვი", "ფრანგულად", "იკითხება"],
+          rows: [
+            ["0", "zéro", "ზე-რო"], ["1", "un", "ე(ნ)"], ["2", "deux", "დე"],
+            ["3", "trois", "ტრუა"], ["4", "quatre", "კატრ"], ["5", "cinq", "სე(ნ)კ"],
+            ["6", "six", "სის"], ["7", "sept", "სეტ"], ["8", "huit", "იუიტ"],
+            ["9", "neuf", "ნეფ"], ["10", "dix", "დის"],
+          ],
+        },
+        examples: [
+          { fr: "un", pron: "ე(ნ)", ka: "ერთი" },
+          { fr: "deux", pron: "დე", ka: "ორი" },
+          { fr: "trois", pron: "ტრუა", ka: "სამი" },
+          { fr: "dix", pron: "დის", ka: "ათი" },
+        ],
+      },
+      {
+        heading: "11-დან 100-მდე",
+        body: [
+          "20 = vingt, 30 = trente, 40 = quarante, 50 = cinquante, 60 = soixante, 100 = cent. 70, 80 და 90 ფრანგულში უცნაურია — ისინი A2-ში ვისწავლით დეტალურად.",
+        ],
+        examples: [
+          { fr: "onze", pron: "ო(ნ)ზ", ka: "თერთმეტი" },
+          { fr: "vingt", pron: "ვე(ნ)", ka: "ოცი" },
+          { fr: "cinquante", pron: "სე(ნ)-კა(ნ)ტ", ka: "ორმოცდაათი" },
+          { fr: "cent", pron: "სა(ნ)", ka: "ასი" },
+        ],
+      },
+      {
+        heading: "ასაკი — ფრანგები „მაქვს“-ს ამბობენ",
+        body: [
+          "ქართულად ვამბობთ „ვარ 20 წლის“. ფრანგულად კი: J'ai vingt ans — სიტყვასიტყვით „მაქვს 20 წელი“. აქ avoir (ქონა) გამოიყენება.",
+          "ტელეფონის ნომერი ფრანგულში წყვილებად იკითხება: 06 12 34 = zéro six, douze, trente-quatre.",
+        ],
+        blocks: [
+          {
+            parts: [
+              { text: "J'ai", label: "მე მაქვს", color: "navy" },
+              { text: "vingt ans", label: "20 წელი", color: "coral" },
+            ],
+            ka: "მე 20 წლის ვარ. (სიტყვასიტყვით: მაქვს 20 წელი)",
+          },
+        ],
+        examples: [
+          { fr: "Quel âge avez-vous ?", pron: "კელ აჟ ა-ვე ვუ", ka: "რამდენი წლის ხართ?" },
+          { fr: "J'ai vingt ans.", pron: "ჟე ვე(ნ)-ტა(ნ)", ka: "მე 20 წლის ვარ." },
+          { fr: "Quel est votre numéro de téléphone ?", pron: "კელ ე ვოტრ ნიუ-მე-რო დე ტე-ლე-ფონ", ka: "რა არის თქვენი ტელეფონის ნომერი?" },
+          { fr: "Mon numéro est le zéro six, douze, trente-quatre.", pron: "მო(ნ) ნიუ-მე-რო ე ლე ზე-რო სის დუზ ტრა(ნ)ტ-კატრ", ka: "ჩემი ნომერია 06 12 34." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„მე 20 წლის ვარ“:", options: ["Je suis vingt ans.", "J'ai vingt ans.", "Je vais vingt ans."], answer: 1, explain: "ასაკისთვის avoir გამოიყენება: J'ai vingt ans." },
+      { q: "რას ნიშნავს „cinquante“?", options: ["15", "50", "5"], answer: 1, explain: "cinquante = 50. quinze = 15." },
+      { q: "როგორ იკითხება „deux“ (ორი)?", options: ["დეუქს", "დე", "დუ"], answer: 1, explain: "deux = დე. ბოლო x ჩუმია." },
+      { q: "„რამდენი წლის ხართ?“:", options: ["Quel âge avez-vous ?", "Combien ça coûte ?", "Quelle heure est-il ?"], answer: 0, explain: "Quel âge avez-vous ? = რამდენი წლის ხართ?" },
+    ],
+    tip: "ტელეფონის ნომერი ხმამაღლა თქვი წყვილებად. ეს ყოველ დღე დაგჭირდება საფრანგეთში.",
+  },
+  {
+    id: "a1-family", level: "a1",
+    title: "A1 · ოჯახი და ადამიანები",
+    frTitle: "La famille",
+    goal: "ისაუბრე შენს ოჯახზე: დედა, მამა, და, ძმა და მეგობრები.",
+    minutes: 8, color: "amber",
+    sections: [
+      {
+        heading: "ჩემი ოჯახი",
+        body: ["ოჯახზე საუბარი პირველი თემაა გაცნობისას. ეს წინადადებები ზეპირად ისწავლე."],
+        examples: [
+          { fr: "J'ai un frère et une sœur.", pron: "ჟე ე(ნ) ფრერ ე იუ(ნ) სერ", ka: "მე ერთი ძმა და ერთი და მყავს." },
+          { fr: "Ma mère habite à Paris.", pron: "მა მერ ა-ბიტ ა პა-რი", ka: "დედაჩემი პარიზში ცხოვრობს." },
+          { fr: "Mon père travaille beaucoup.", pron: "მო(ნ) პერ ტრა-ვაი ბო-კუ", ka: "მამაჩემი ბევრს მუშაობს." },
+          { fr: "Nous habitons avec mes parents.", pron: "ნუ-ზა-ბი-ტო(ნ) ა-ვეკ მე პა-რა(ნ)", ka: "ჩვენ მშობლებთან ერთად ვცხოვრობთ." },
+        ],
+      },
+      {
+        heading: "mon, ma, mes — ჩემი",
+        body: [
+          "„ჩემი“ ფრანგულში სამი სიტყვაა: mon — მამრობითისთვის (mon frère), ma — მდედრობითისთვის (ma sœur), mes — მრავლობითისთვის (mes parents).",
+        ],
+        table: {
+          head: ["", "მაგალითი", "ქართულად"],
+          rows: [
+            ["mon", "mon frère / mon père", "ჩემი ძმა / ჩემი მამა"],
+            ["ma", "ma sœur / ma mère", "ჩემი და / ჩემი დედა"],
+            ["mes", "mes parents / mes amis", "ჩემი მშობლები / ჩემი მეგობრები"],
+          ],
+        },
+        examples: [
+          { fr: "Voici mon frère.", pron: "ვუა-სი მო(ნ) ფრერ", ka: "აი ჩემი ძმა." },
+          { fr: "Voici ma sœur.", pron: "ვუა-სი მა სერ", ka: "აი ჩემი და." },
+          { fr: "Voici mes parents.", pron: "ვუა-სი მე პა-რა(ნ)", ka: "აი ჩემი მშობლები." },
+          { fr: "C'est ma famille.", pron: "სე მა ფა-მიი", ka: "ეს ჩემი ოჯახია." },
+        ],
+      },
+      {
+        heading: "ადამიანის აღწერა",
+        body: ["il = ის (მამაკაცი), elle = ის (ქალი). მარტივი აღწერისთვის ეს წინადადებები საკმარისია."],
+        examples: [
+          { fr: "Elle est gentille et drôle.", pron: "ელ ე ჟა(ნ)-ტიი ე დროლ", ka: "ის კეთილი და მხიარულია." },
+          { fr: "Il est grand et sympa.", pron: "ილ ე გრა(ნ) ე სა(ნ)-პა", ka: "ის მაღალი და სასიამოვნოა." },
+          { fr: "Ma fille a dix ans.", pron: "მა ფიი ა დი-ზა(ნ)", ka: "ჩემი გოგო 10 წლისაა." },
+          { fr: "Mon fils est petit et joyeux.", pron: "მო(ნ) ფის ე პე-ტი ე ჟუა-იე", ka: "ჩემი ბიჭი პატარა და მხიარულია." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„ჩემი და“ ფრანგულად:", options: ["mon sœur", "ma sœur", "mes sœur"], answer: 1, explain: "sœur მდედრობითია: ma sœur." },
+      { q: "„ჩემი მშობლები“:", options: ["ma parents", "mon parents", "mes parents"], answer: 2, explain: "მრავლობითისთვის mes: mes parents." },
+      { q: "„მე ერთი ძმა მყავს“:", options: ["Je suis un frère.", "J'ai un frère.", "Je vais un frère."], answer: 1, explain: "ქონა avoir-ით: J'ai un frère." },
+      { q: "რას ნიშნავს „elle“?", options: ["ის (მამაკაცი)", "ის (ქალი)", "ჩვენ"], answer: 1, explain: "elle = ის (ქალი), il = ის (მამაკაცი)." },
+    ],
+    tip: "ოჯახის ფოტო აჩვენე და ფრანგულად თქვი ვინ ვინ არის. ასე სიტყვები მალე დაგამახსოვრდება.",
+  },
+  {
+    id: "a1-home", level: "a1",
+    title: "A1 · სახლი და ოთახი",
+    frTitle: "La maison",
+    goal: "თქვი სად არის ნივთები და ისაუბრე შენს ოთახზე.",
+    minutes: 8, color: "mint",
+    sections: [
+      {
+        heading: "სახლში",
+        body: [
+          "il y a ნიშნავს „არის / არსებობს“: Il y a une cuisine = არის სამზარეულო. ეს ორი სიტყვა ყველგან დაგჭირდება.",
+        ],
+        examples: [
+          { fr: "Il y a une cuisine.", pron: "ილ ი ა იუ(ნ) კიუი-ზინ", ka: "არის სამზარეულო." },
+          { fr: "La chambre est petite.", pron: "ლა შა(მ)ბრ ე პე-ტიტ", ka: "ოთახი პატარაა." },
+          { fr: "Où sont les toilettes ?", pron: "უ სო(ნ) ლე ტუა-ლეტ", ka: "სად არის ტუალეტი?" },
+          { fr: "Je cherche mes clés.", pron: "ჟე შერშ მე კლე", ka: "ჩემს გასაღებებს ვეძებ." },
+        ],
+      },
+      {
+        heading: "dans, sur, sous — ში, ზე, ქვეშ",
+        body: ["სამი პატარა სიტყვა და უკვე შეგიძლია თქვა სად არის ნებისმიერი ნივთი."],
+        table: {
+          head: ["ფრანგულად", "ქართულად", "მაგალითი"],
+          rows: [
+            ["dans", "-ში", "dans la cuisine — სამზარეულოში"],
+            ["sur", "-ზე", "sur la table — მაგიდაზე"],
+            ["sous", "ქვეშ", "sous la chaise — სკამის ქვეშ"],
+          ],
+        },
+        examples: [
+          { fr: "Le livre est sur la table.", pron: "ლე ლივრ ე სიუ(რ) ლა ტაბლ", ka: "წიგნი მაგიდაზეა." },
+          { fr: "Le sac est sous la chaise.", pron: "ლე საკ ე სუ ლა შეზ", ka: "ჩანთა სკამის ქვეშაა." },
+          { fr: "Le chat est dans la cuisine.", pron: "ლე შა ე და(ნ) ლა კიუი-ზინ", ka: "კატა სამზარეულოშია." },
+          { fr: "La clé est dans mon sac.", pron: "ლა კლე ე და(ნ) მო(ნ) საკ", ka: "გასაღები ჩემს ჩანთაშია." },
+        ],
+      },
+      {
+        heading: "ყოველდღე სახლში",
+        body: ["ეს წინადადებები საცხოვრებელში ყოველ დღე გამოგადგება."],
+        examples: [
+          { fr: "Je prends une douche le matin.", pron: "ჟე პრა(ნ) იუ(ნ) დუშ ლე მა-ტე(ნ)", ka: "დილით შხაპს ვიღებ." },
+          { fr: "Nous cuisinons ensemble dans la cuisine.", pron: "ნუ კიუი-ზი-ნო(ნ) ა(ნ)-სა(მ)ბლ და(ნ) ლა კიუი-ზინ", ka: "სამზარეულოში ერთად ვამზადებთ საჭმელს." },
+          { fr: "Je vais nettoyer la chambre aujourd'hui.", pron: "ჟე ვე ნე-ტუა-იე ლა შა(მ)ბრ ო-ჟურ-დიუი", ka: "დღეს ოთახს დავასუფთავებ." },
+          { fr: "Tu peux éteindre la lumière, s'il te plaît ?", pron: "ტიუ პე ე-ტე(ნ)დრ ლა ლიუ-მი-ერ სილ ტე პლე", ka: "შეგიძლია შუქი ჩააქრო, გეთაყვა?" },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "რას ნიშნავს „il y a“?", options: ["მე მაქვს", "არის / არსებობს", "მე ვარ"], answer: 1, explain: "il y a = არის: Il y a une cuisine." },
+      { q: "„წიგნი მაგიდაზეა“:", options: ["Le livre est dans la table.", "Le livre est sur la table.", "Le livre est sous la table."], answer: 1, explain: "sur = -ზე: sur la table." },
+      { q: "„სად არის ტუალეტი?“:", options: ["Où sont les toilettes ?", "Quand sont les toilettes ?", "Qui sont les toilettes ?"], answer: 0, explain: "où = სად: Où sont les toilettes ?" },
+      { q: "რას ნიშნავს „sous“?", options: ["-ზე", "-ში", "ქვეშ"], answer: 2, explain: "sous = ქვეშ: sous la chaise." },
+    ],
+    tip: "შენს ოთახში იარე და ხმამაღლა თქვი: la porte, la fenêtre, le lit. ასე სიტყვები ადგილს დაუკავშირდება.",
+  },
+  {
+    id: "a1-food", level: "a1",
+    title: "A1 · საჭმელი და კაფე",
+    frTitle: "Au café",
+    goal: "შეუკვეთე კაფეში და თქვი რა გიყვარს და რა — არა.",
+    minutes: 8, color: "coral",
+    sections: [
+      {
+        heading: "კაფეში შეკვეთა",
+        body: [
+          "თავაზიანი შეკვეთა ასე იწყება: Je voudrais… = მე მსურს… ბოლოს ყოველთვის დაამატე s'il vous plaît — გეთაყვა.",
+        ],
+        examples: [
+          { fr: "Je voudrais un café, s'il vous plaît.", pron: "ჟე ვუ-დრე ე(ნ) კა-ფე სილ ვუ პლე", ka: "ერთი ყავა მსურს, გეთაყვა." },
+          { fr: "Un thé, s'il vous plaît.", pron: "ე(ნ) ტე სილ ვუ პლე", ka: "ერთი ჩაი, გეთაყვა." },
+          { fr: "L'addition, s'il vous plaît.", pron: "ლა-დი-სიო(ნ) სილ ვუ პლე", ka: "ანგარიში, გეთაყვა." },
+          { fr: "C'est délicieux !", pron: "სე დე-ლი-სიე", ka: "გემრიელია!" },
+        ],
+      },
+      {
+        heading: "მშია და მწყურია",
+        body: [
+          "ქართულად ვამბობთ „მშია“. ფრანგულად: J'ai faim — სიტყვასიტყვით „მაქვს შიმშილი“. მწყურია = J'ai soif.",
+        ],
+        table: {
+          head: ["ფრანგულად", "იკითხება", "ქართულად"],
+          rows: [
+            ["J'ai faim", "ჟე ფე(ნ)", "მშია"],
+            ["J'ai soif", "ჟე სუაფ", "მწყურია"],
+            ["un café / une salade", "ე(ნ) კა-ფე / იუ(ნ) სა-ლად", "ერთი ყავა / ერთი სალათა"],
+            ["du poulet / de l'eau", "დიუ პუ-ლე / დე ლო", "ქათამი / წყალი (ცოტა)"],
+          ],
+        },
+        examples: [
+          { fr: "J'ai très faim.", pron: "ჟე ტრე ფე(ნ)", ka: "ძალიან მშია." },
+          { fr: "Tu as soif ?", pron: "ტიუ ა სუაფ", ka: "გწყურია?" },
+          { fr: "Je voudrais du poulet, s'il vous plaît.", pron: "ჟე ვუ-დრე დიუ პუ-ლე სილ ვუ პლე", ka: "ქათამი მსურს, გეთაყვა." },
+          { fr: "Nous prenons du poisson et du riz.", pron: "ნუ პრე-ნო(ნ) დიუ პუა-სო(ნ) ე დიუ რი", ka: "თევზსა და ბრინჯს ვიღებთ." },
+        ],
+      },
+      {
+        heading: "მიყვარს / არ მიყვარს",
+        body: ["j'aime = მიყვარს, je n'aime pas = არ მიყვარს. ეს ორი ფორმა ყველგან გამოგადგება."],
+        examples: [
+          { fr: "J'aime beaucoup le fromage.", pron: "ჟემ ბო-კუ ლე ფრო-მაჟ", ka: "ყველი ძალიან მიყვარს." },
+          { fr: "Je n'aime pas le poisson.", pron: "ჟე ნემ პა ლე პუა-სო(ნ)", ka: "თევზი არ მიყვარს." },
+          { fr: "Elle adore les fruits frais.", pron: "ელ ა-დორ ლე ფრუი ფრე", ka: "მას ახალი ხილი ძალიან უყვარს." },
+          { fr: "Je ne mange jamais de viande.", pron: "ჟე ნე მა(ნ)ჟ ჟა-მე დე ვია(ნ)დ", ka: "ხორცს არასოდეს ვჭამ." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„მშია“ ფრანგულად:", options: ["Je suis faim.", "J'ai faim.", "Je vais faim."], answer: 1, explain: "J'ai faim — სიტყვასიტყვით „მაქვს შიმშილი“." },
+      { q: "თავაზიანი შეკვეთა იწყება:", options: ["Je voudrais…", "Donne-moi…", "Je suis…"], answer: 0, explain: "Je voudrais… = მე მსურს…" },
+      { q: "„ანგარიში, გეთაყვა“:", options: ["L'addition, s'il vous plaît.", "Le menu, s'il vous plaît.", "La table, s'il vous plaît."], answer: 0, explain: "L'addition = ანგარიში." },
+      { q: "„არ მიყვარს“:", options: ["J'aime pas", "Je n'aime pas", "Je ne suis pas"], answer: 1, explain: "უარყოფა: je n'aime pas." },
+    ],
+    tip: "კაფეში ერთი წინადადებაც საკმარისია: Je voudrais un café, s'il vous plaît. გაბედე!",
+  },
+  {
+    id: "a1-day", level: "a1",
+    title: "A1 · დღეები, საათი და ჩემი დღე",
+    frTitle: "Les jours et l'heure",
+    goal: "თქვი რომელი დღეა, რომელი საათია და რას აკეთებ ყოველ დღე.",
+    minutes: 10, color: "navy",
+    sections: [
+      {
+        heading: "კვირის დღეები",
+        body: ["დღეები ფრანგულში პატარა ასოთი იწერება: lundi, mardi… კვირა იწყება ორშაბათით."],
+        table: {
+          head: ["ფრანგულად", "იკითხება", "ქართულად"],
+          rows: [
+            ["lundi", "ლე(ნ)-დი", "ორშაბათი"], ["mardi", "მარ-დი", "სამშაბათი"],
+            ["mercredi", "მერ-კრე-დი", "ოთხშაბათი"], ["jeudi", "ჟე-დი", "ხუთშაბათი"],
+            ["vendredi", "ვა(ნ)-დრე-დი", "პარასკევი"], ["samedi", "სამ-დი", "შაბათი"],
+            ["dimanche", "დი-მა(ნ)შ", "კვირა"],
+          ],
+        },
+        examples: [
+          { fr: "aujourd'hui", pron: "ო-ჟურ-დიუი", ka: "დღეს" },
+          { fr: "demain", pron: "დე-მე(ნ)", ka: "ხვალ" },
+          { fr: "le lundi", pron: "ლე ლე(ნ)-დი", ka: "ორშაბათი" },
+          { fr: "le dimanche", pron: "ლე დი-მა(ნ)შ", ka: "კვირა" },
+        ],
+      },
+      {
+        heading: "რომელი საათია?",
+        body: [
+          "Quelle heure est-il ? = რომელი საათია? პასუხი: Il est sept heures = შვიდი საათია. წუთები: et demie = ნახევარი (7:30).",
+        ],
+        examples: [
+          { fr: "Quelle heure est-il ?", pron: "კელ ერ ე-ტილ", ka: "რომელი საათია?" },
+          { fr: "Il est sept heures.", pron: "ილ ე სე-ტერ", ka: "შვიდი საათია." },
+          { fr: "À quelle heure commence le cours ?", pron: "ა კელ ერ კო-მა(ნ)ს ლე კურ", ka: "რომელ საათზე იწყება გაკვეთილი?" },
+          { fr: "Mon rendez-vous est à dix heures.", pron: "მო(ნ) რა(ნ)-დე-ვუ ე ტა დი-ზერ", ka: "ჩემი შეხვედრა ათ საათზეა." },
+        ],
+      },
+      {
+        heading: "აწმყო დრო — je parle",
+        body: [
+          "ბევრი ზმნა -er-ით მთავრდება: parler (ლაპარაკი), habiter (ცხოვრება), travailler (მუშაობა). ფორმები მარტივია და ბოლო ასოები ხშირად ჩუმია.",
+        ],
+        table: {
+          head: ["", "parler", "იკითხება"],
+          rows: [
+            ["je (მე)", "je parle", "ჟე პარლ"],
+            ["tu (შენ)", "tu parles", "ტიუ პარლ"],
+            ["il / elle (ის)", "il parle", "ილ პარლ"],
+            ["nous (ჩვენ)", "nous parlons", "ნუ პარ-ლო(ნ)"],
+            ["vous (თქვენ)", "vous parlez", "ვუ პარ-ლე"],
+            ["ils (ისინი)", "ils parlent", "ილ პარლ"],
+          ],
+        },
+        examples: [
+          { fr: "Je parle géorgien et un peu français.", pron: "ჟე პარლ ჟე-ორ-ჟიე(ნ) ე ე(ნ) პე ფრა(ნ)-სე", ka: "მე ვლაპარაკობ ქართულად და ცოტა ფრანგულად." },
+          { fr: "Nous parlons français à la maison.", pron: "ნუ პარ-ლო(ნ) ფრა(ნ)-სე ა ლა მე-ზო(ნ)", ka: "სახლში ფრანგულად ვლაპარაკობთ." },
+          { fr: "Tu parles anglais ?", pron: "ტიუ პარლ ა(ნ)-გლე", ka: "ინგლისურად ლაპარაკობ?" },
+          { fr: "Elle parle trois langues.", pron: "ელ პარლ ტრუა ლა(ნ)გ", ka: "ის სამ ენაზე ლაპარაკობს." },
+        ],
+      },
+      {
+        heading: "ჩემი დღე",
+        body: ["თქვი შენი დღე ამ წინადადებებით. საათები შენით შეცვალე."],
+        examples: [
+          { fr: "Je me lève à six heures.", pron: "ჟე მე ლევ ა სი-ზერ", ka: "ექვს საათზე ვდგები." },
+          { fr: "On prend le petit déjeuner à sept heures.", pron: "ო(ნ) პრა(ნ) ლე პე-ტი დე-ჟე-ნე ა სე-ტერ", ka: "საუზმე შვიდ საათზეა." },
+          { fr: "Nous avons cours de français le matin.", pron: "ნუ-ზა-ვო(ნ) კურ დე ფრა(ნ)-სე ლე მა-ტე(ნ)", ka: "დილით ფრანგულის გაკვეთილი გვაქვს." },
+          { fr: "Je vais faire du sport cet après-midi.", pron: "ჟე ვე ფერ დიუ სპორ სეტ ა-პრე-მი-დი", ka: "დღეს შუადღის შემდეგ სპორტით ვივარჯიშებ." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„რომელი საათია?“:", options: ["Quelle heure est-il ?", "Quel âge as-tu ?", "Où est la gare ?"], answer: 0, explain: "Quelle heure est-il ? = რომელი საათია?" },
+      { q: "„ჩვენ ვლაპარაკობთ“:", options: ["je parle", "nous parlons", "vous parlez"], answer: 1, explain: "nous parlons = ჩვენ ვლაპარაკობთ." },
+      { q: "რომელია შაბათი?", options: ["dimanche", "samedi", "lundi"], answer: 1, explain: "samedi = შაბათი, dimanche = კვირა." },
+      { q: "„ხვალ“ ფრანგულად:", options: ["hier", "aujourd'hui", "demain"], answer: 2, explain: "demain = ხვალ, aujourd'hui = დღეს, hier = გუშინ." },
+    ],
+    tip: "ყოველ დილით თქვი: Aujourd'hui, c'est lundi. Il est sept heures. პატარა ჩვევა დიდ შედეგს იძლევა.",
+  },
+  {
+    id: "a1-city", level: "a1",
+    title: "A1 · ქალაქი და გზა",
+    frTitle: "Dans la ville",
+    goal: "იკითხე გზა და გაიგე პასუხი: მარცხნივ, მარჯვნივ, პირდაპირ.",
+    minutes: 8, color: "mint",
+    sections: [
+      {
+        heading: "სად არის…?",
+        body: [
+          "გზის კითხვა ასე იწყება: Excusez-moi, où est… ? = უკაცრავად, სად არის…? ბოლოს s'il vous plaît დაამატე.",
+        ],
+        examples: [
+          { fr: "Où est la gare, s'il vous plaît ?", pron: "უ ე ლა გარ სილ ვუ პლე", ka: "სად არის სადგური, გეთაყვა?" },
+          { fr: "Je cherche la poste.", pron: "ჟე შერშ ლა პოსტ", ka: "ფოსტას ვეძებ." },
+          { fr: "C'est près d'ici ?", pron: "სე პრე დი-სი", ka: "აქ ახლოსაა?" },
+          { fr: "Ce n'est pas loin.", pron: "სე ნე პა ლუე(ნ)", ka: "შორს არ არის." },
+        ],
+      },
+      {
+        heading: "მიმართულებები",
+        body: ["სამი სიტყვა და გზას გაიგებ: à gauche — მარცხნივ, à droite — მარჯვნივ, tout droit — პირდაპირ."],
+        table: {
+          head: ["ფრანგულად", "იკითხება", "ქართულად"],
+          rows: [
+            ["à gauche", "ა გოშ", "მარცხნივ"],
+            ["à droite", "ა დრუატ", "მარჯვნივ"],
+            ["tout droit", "ტუ დრუა", "პირდაპირ"],
+            ["à côté de", "ა კო-ტე დე", "გვერდით"],
+            ["près de / loin de", "პრე დე / ლუე(ნ) დე", "ახლოს / შორს"],
+          ],
+        },
+        examples: [
+          { fr: "Allez tout droit jusqu'à la place.", pron: "ა-ლე ტუ დრუა ჟის-კა ლა პლას", ka: "პირდაპირ იარეთ მოედნამდე." },
+          { fr: "Tournez à droite après le pont.", pron: "ტურ-ნე ა დრუატ ა-პრე ლე პო(ნ)", ka: "ხიდის შემდეგ მარჯვნივ მოუხვიეთ." },
+          { fr: "Tu tournes à gauche au carrefour.", pron: "ტიუ ტურნ ა გოშ ო კარ-ფურ", ka: "გზაჯვარედინზე მარცხნივ უხვევ." },
+          { fr: "Le magasin est à côté de la banque.", pron: "ლე მა-გა-ზე(ნ) ე ტა კო-ტე დე ლა ბა(ნ)კ", ka: "მაღაზია ბანკის გვერდითაა." },
+        ],
+      },
+      {
+        heading: "ავტობუსი და მატარებელი",
+        body: ["ბილეთის ყიდვა და გაჩერება — ეს წინადადებები ქალაქში ყოველ დღე დაგჭირდება."],
+        examples: [
+          { fr: "Je voudrais un billet pour Paris, s'il vous plaît.", pron: "ჟე ვუ-დრე ე(ნ) ბი-იე პურ პა-რი სილ ვუ პლე", ka: "ერთი ბილეთი მსურს პარიზში, გეთაყვა." },
+          { fr: "On prend le bus à huit heures.", pron: "ო(ნ) პრა(ნ) ლე ბიუს ა იუი-ტერ", ka: "ავტობუსს რვა საათზე ვიღებთ." },
+          { fr: "Je descends à la prochaine station.", pron: "ჟე დე-სა(ნ) ა ლა პრო-შენ სტა-სიო(ნ)", ka: "შემდეგ სადგურზე ჩავდივარ." },
+          { fr: "Le train a dix minutes de retard.", pron: "ლე ტრე(ნ) ა დი მი-ნიუტ დე რე-ტარ", ka: "მატარებელს ათი წუთი დაგვიანება აქვს." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„მარცხნივ“ ფრანგულად:", options: ["à droite", "à gauche", "tout droit"], answer: 1, explain: "à gauche = მარცხნივ, à droite = მარჯვნივ." },
+      { q: "„სად არის სადგური?“:", options: ["Où est la gare ?", "Quand est la gare ?", "Qui est la gare ?"], answer: 0, explain: "où = სად: Où est la gare ?" },
+      { q: "რას ნიშნავს „tout droit“?", options: ["მარჯვნივ", "პირდაპირ", "უკან"], answer: 1, explain: "tout droit = პირდაპირ." },
+      { q: "„შორს არ არის“:", options: ["Ce n'est pas loin.", "C'est très loin.", "Je suis loin."], answer: 0, explain: "Ce n'est pas loin = შორს არ არის." },
+    ],
+    tip: "ქუჩაში გზა იკითხე ფრანგულად, თუნდაც პასუხის ნახევარი გაიგო. ეს საუკეთესო ვარჯიშია.",
+  },
+  {
+    id: "a1-shopping", level: "a1",
+    title: "A1 · მაღაზია და ფასი",
+    frTitle: "Au magasin",
+    goal: "იყიდე ტანსაცმელი: ზომა, ფერი, ფასი და გადახდა.",
+    minutes: 8, color: "amber",
+    sections: [
+      {
+        heading: "მაღაზიაში",
+        body: ["Je cherche… = ვეძებ… Combien coûte… ? = რა ღირს…? ეს ორი წინადადება მაღაზიაში საკმარისია დასაწყისისთვის."],
+        examples: [
+          { fr: "Je cherche un pantalon noir.", pron: "ჟე შერშ ე(ნ) პა(ნ)-ტა-ლო(ნ) ნუარ", ka: "შავ შარვალს ვეძებ." },
+          { fr: "Combien coûte cette veste ?", pron: "კო(მ)-ბიე(ნ) კუტ სეტ ვესტ", ka: "რა ღირს ეს ქურთუკი?" },
+          { fr: "C'est trop cher pour moi.", pron: "სე ტრო შერ პურ მუა", ka: "ჩემთვის ძალიან ძვირია." },
+          { fr: "Je voudrais essayer cette robe.", pron: "ჟე ვუ-დრე ე-სე-იე სეტ რობ", ka: "ამ კაბის მორგება მსურს." },
+        ],
+      },
+      {
+        heading: "ზომა და ფერი",
+        body: ["ფერები: rouge — წითელი, bleu — ლურჯი, vert — მწვანე, noir — შავი, blanc — თეთრი, jaune — ყვითელი."],
+        table: {
+          head: ["ფრანგულად", "იკითხება", "ქართულად"],
+          rows: [
+            ["rouge", "რუჟ", "წითელი"], ["bleu", "ბლე", "ლურჯი"],
+            ["vert", "ვერ", "მწვანე"], ["noir", "ნუარ", "შავი"],
+            ["blanc", "ბლა(ნ)", "თეთრი"], ["jaune", "ჟონ", "ყვითელი"],
+          ],
+        },
+        examples: [
+          { fr: "Cette taille est trop petite.", pron: "სეტ ტაი ე ტრო პე-ტიტ", ka: "ეს ზომა ძალიან პატარაა." },
+          { fr: "Vous avez ce modèle en taille M ?", pron: "ვუ-ზა-ვე სე მო-დელ ა(ნ) ტაი ემ", ka: "ეს მოდელი M ზომაში გაქვთ?" },
+          { fr: "Quelle couleur préférez-vous ?", pron: "კელ კუ-ლერ პრე-ფე-რე ვუ", ka: "რომელი ფერი გირჩევნიათ?" },
+          { fr: "Je préfère la couleur verte.", pron: "ჟე პრე-ფერ ლა კუ-ლერ ვერტ", ka: "მწვანე ფერი მირჩევნია." },
+        ],
+      },
+      {
+        heading: "გადახდა",
+        body: ["par carte = ბარათით, en espèces = ნაღდი ფულით. Ça fait combien ? = სულ რამდენია?"],
+        examples: [
+          { fr: "Nous allons payer par carte.", pron: "ნუ-ზა-ლო(ნ) პე-იე პარ კარტ", ka: "ბარათით გადავიხდით." },
+          { fr: "Je vais payer en espèces.", pron: "ჟე ვე პე-იე ა(ნ) ნეს-პეს", ka: "ნაღდი ფულით გადავიხდი." },
+          { fr: "Ça fait combien au total ?", pron: "სა ფე კო(მ)-ბიე(ნ) ო ტო-ტალ", ka: "სულ რამდენია?" },
+          { fr: "Gardez le ticket de caisse, s'il vous plaît.", pron: "გარ-დე ლე ტი-კე დე კეს სილ ვუ პლე", ka: "ქვითარი შეინახეთ, გეთაყვა." },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„რა ღირს?“ ფრანგულად:", options: ["Combien coûte… ?", "Où coûte… ?", "Quand coûte… ?"], answer: 0, explain: "Combien coûte… ? = რა ღირს…?" },
+      { q: "„ძალიან ძვირია“:", options: ["C'est trop cher.", "C'est pas cher.", "C'est gratuit."], answer: 0, explain: "trop cher = ძალიან ძვირი, pas cher = იაფი." },
+      { q: "რომელია წითელი?", options: ["bleu", "rouge", "vert"], answer: 1, explain: "rouge = წითელი." },
+      { q: "„ბარათით გადავიხდი“:", options: ["Je vais payer en espèces.", "Je vais payer par carte.", "Je vais payer demain."], answer: 1, explain: "par carte = ბარათით." },
+    ],
+    tip: "ფასები ხმამაღლა თქვი მაღაზიაში: vingt euros, trente euros. რიცხვები ასე მალე ისწავლება.",
+  },
+  {
+    id: "a1-health", level: "a1",
+    title: "A1 · ჯანმრთელობა და დახმარება",
+    frTitle: "Je ne me sens pas bien",
+    goal: "თქვი სად გტკივა და სთხოვე დახმარება, როცა ვერ იგებ.",
+    minutes: 8, color: "coral",
+    sections: [
+      {
+        heading: "ცუდად ვარ",
+        body: [
+          "J'ai mal à… = მტკივა… J'ai mal à la tête = თავი მტკივა. ეს ფორმა სხეულის ყველა ნაწილზე მუშაობს.",
+        ],
+        examples: [
+          { fr: "Je ne me sens pas bien.", pron: "ჟე ნე მე სა(ნ) პა ბიე(ნ)", ka: "თავს კარგად ვერ ვგრძნობ." },
+          { fr: "J'ai mal à la tête.", pron: "ჟე მალ ა ლა ტეტ", ka: "თავი მტკივა." },
+          { fr: "J'ai mal au ventre.", pron: "ჟე მალ ო ვა(ნ)ტრ", ka: "მუცელი მტკივა." },
+          { fr: "Elle a de la fièvre.", pron: "ელ ა დე ლა ფი-ევრ", ka: "მას სიცხე აქვს." },
+        ],
+      },
+      {
+        heading: "ექიმთან და აფთიაქში",
+        body: ["rendez-vous = შეხვედრა ექიმთან. ordonnance = რეცეპტი. ეს სიტყვები საფრანგეთში ძალიან მნიშვნელოვანია."],
+        examples: [
+          { fr: "Je vais voir le médecin.", pron: "ჟე ვე ვუარ ლე მედ-სე(ნ)", ka: "ექიმთან მივდივარ." },
+          { fr: "Je voudrais un rendez-vous avec le médecin.", pron: "ჟე ვუ-დრე ე(ნ) რა(ნ)-დე-ვუ ა-ვეკ ლე მედ-სე(ნ)", ka: "ექიმთან შეხვედრა მსურს." },
+          { fr: "Où est la pharmacie, s'il vous plaît ?", pron: "უ ე ლა ფარ-მა-სი სილ ვუ პლე", ka: "სად არის აფთიაქი, გეთაყვა?" },
+          { fr: "Je n'ai pas d'ordonnance.", pron: "ჟე ნე პა დორ-დო-ნა(ნ)ს", ka: "რეცეპტი არ მაქვს." },
+        ],
+      },
+      {
+        heading: "დახმარება და გაუგებრობა",
+        body: [
+          "თუ ვერ იგებ, ეს ნორმალურია. თქვი: Je ne comprends pas. Pouvez-vous répéter lentement ? ხალხი დაგეხმარება.",
+        ],
+        examples: [
+          { fr: "Excusez-moi, pouvez-vous m'aider, s'il vous plaît ?", pron: "ექს-კიუ-ზე მუა პუ-ვე ვუ მე-დე სილ ვუ პლე", ka: "უკაცრავად, შეგიძლიათ დამეხმაროთ, გეთაყვა?" },
+          { fr: "Je suis perdu, je ne sais pas où je suis.", pron: "ჟე სიუი პერ-დიუ ჟე ნე სე პა უ ჟე სიუი", ka: "დავიკარგე, არ ვიცი სად ვარ." },
+          { fr: "Je ne comprends pas.", pron: "ჟე ნე კო(მ)-პრა(ნ) პა", ka: "ვერ ვიგებ." },
+          { fr: "Pouvez-vous répéter lentement ?", pron: "პუ-ვე ვუ რე-პე-ტე ლა(ნ)ტ-მა(ნ)", ka: "შეგიძლიათ ნელა გაიმეოროთ?" },
+        ],
+      },
+    ],
+    quiz: [
+      { q: "„თავი მტკივა“:", options: ["Je suis mal à la tête.", "J'ai mal à la tête.", "Je vais mal à la tête."], answer: 1, explain: "J'ai mal à la tête = თავი მტკივა." },
+      { q: "„ვერ ვიგებ“:", options: ["Je ne comprends pas.", "Je ne sais pas.", "Je ne veux pas."], answer: 0, explain: "Je ne comprends pas = ვერ ვიგებ." },
+      { q: "„შეგიძლიათ ნელა გაიმეოროთ?“:", options: ["Pouvez-vous répéter lentement ?", "Pouvez-vous parler vite ?", "Pouvez-vous écrire lentement ?"], answer: 0, explain: "répéter lentement = ნელა გამეორება." },
+      { q: "რას ნიშნავს „la pharmacie“?", options: ["საავადმყოფო", "აფთიაქი", "ექიმი"], answer: 1, explain: "la pharmacie = აფთიაქი." },
+    ],
+    tip: "დახმარების თხოვნა სისუსტე არ არის. ერთი თავაზიანი წინადადება და ხალხი თვითონ დაგეხმარება.",
+  },
+];
+
+var A1_DIALOGUES = [
+  {
+    id: "a1-d-hello", level: "a1",
+    title: "A1 · პირველი გაცნობა", place: "ქუჩაში, ახალი მეგობარი", image: "a1",
+    lines: [
+      { speaker: "A", name: "ანა", fr: "Bonjour, je m'appelle Anna.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ა-ნა", ka: "გამარჯობა, მე ანა მქვია." },
+      { speaker: "B", name: "ლეო", fr: "Bonjour Anna, moi c'est Léo.", pron: "ბო(ნ)-ჟურ ა-ნა მუა სე ლე-ო", ka: "გამარჯობა ანა, მე ლეო ვარ." },
+      { speaker: "A", name: "ანა", fr: "Enchantée, Léo. Tu viens d'où ?", pron: "ა(ნ)-შა(ნ)-ტე ლე-ო ტიუ ვიე(ნ) დუ", ka: "სასიამოვნოა, ლეო. საიდან ხარ?" },
+      { speaker: "B", name: "ლეო", fr: "Je viens de France. Et toi ?", pron: "ჟე ვიე(ნ) დე ფრა(ნ)ს ე ტუა", ka: "საფრანგეთიდან ვარ. შენ?" },
+      { speaker: "A", name: "ანა", fr: "Je viens de Géorgie. J'habite à Tbilissi.", pron: "ჟე ვიე(ნ) დე ჟე-ორ-ჟი ჟა-ბიტ ა ტბი-ლი-სი", ka: "საქართველოდან ვარ. თბილისში ვცხოვრობ." },
+      { speaker: "B", name: "ლეო", fr: "Tu parles français ?", pron: "ტიუ პარლ ფრა(ნ)-სე", ka: "ფრანგულად ლაპარაკობ?" },
+      { speaker: "A", name: "ანა", fr: "Un peu. J'apprends le français.", pron: "ე(ნ) პე ჟა-პრა(ნ) ლე ფრა(ნ)-სე", ka: "ცოტა. ფრანგულს ვსწავლობ." },
+      { speaker: "B", name: "ლეო", fr: "Très bien ! Bonne journée !", pron: "ტრე ბიე(ნ) ბონ ჟურ-ნე", ka: "ძალიან კარგი! კარგ დღეს გისურვებ!" },
+    ],
+    keyPhrases: [
+      { fr: "Bonjour, je m'appelle Anna.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ა-ნა", ka: "გამარჯობა, მე ანა მქვია." },
+      { fr: "Tu viens d'où ?", pron: "ტიუ ვიე(ნ) დუ", ka: "საიდან ხარ?" },
+      { fr: "Je viens de Géorgie.", pron: "ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "საქართველოდან ვარ." },
+      { fr: "J'apprends le français.", pron: "ჟა-პრა(ნ) ლე ფრა(ნ)-სე", ka: "ფრანგულს ვსწავლობ." },
+    ],
+    tip: "შენი როლი ჩართე და ანას წინადადებები თავად თქვი ხმამაღლა. მერე სახელი შენით შეცვალე.",
+  },
+  {
+    id: "a1-d-cafe", level: "a1",
+    title: "A1 · კაფეში", place: "კაფე, დილით", image: "cantine",
+    lines: [
+      { speaker: "B", name: "ოფიციანტი", fr: "Bonjour, vous désirez ?", pron: "ბო(ნ)-ჟურ ვუ დე-ზი-რე", ka: "გამარჯობა, რა გსურთ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je voudrais un café, s'il vous plaît.", pron: "ბო(ნ)-ჟურ ჟე ვუ-დრე ე(ნ) კა-ფე სილ ვუ პლე", ka: "გამარჯობა, ერთი ყავა მსურს, გეთაყვა." },
+      { speaker: "B", name: "ოფიციანტი", fr: "Avec du lait ?", pron: "ა-ვეკ დიუ ლე", ka: "რძით?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Non, merci. Un café sans lait.", pron: "ნო(ნ) მერ-სი ე(ნ) კა-ფე სა(ნ) ლე", ka: "არა, მადლობა. ყავა რძის გარეშე." },
+      { speaker: "B", name: "ოფიციანტი", fr: "Vous voulez un croissant ?", pron: "ვუ ვუ-ლე ე(ნ) კრუა-სა(ნ)", ka: "კრუასანი გსურთ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Oui, un croissant, s'il vous plaît.", pron: "უი ე(ნ) კრუა-სა(ნ) სილ ვუ პლე", ka: "დიახ, ერთი კრუასანი, გეთაყვა." },
+      { speaker: "B", name: "ოფიციანტი", fr: "Voilà. Ça fait quatre euros.", pron: "ვუა-ლა სა ფე კატრ ე-რო", ka: "აი. ოთხი ევროა." },
+      { speaker: "A", name: "მოსწავლე", fr: "Merci beaucoup. Voici ma carte.", pron: "მერ-სი ბო-კუ ვუა-სი მა კარტ", ka: "დიდი მადლობა. აი ჩემი ბარათი." },
+    ],
+    keyPhrases: [
+      { fr: "Je voudrais un café, s'il vous plaît.", pron: "ჟე ვუ-დრე ე(ნ) კა-ფე სილ ვუ პლე", ka: "ერთი ყავა მსურს, გეთაყვა." },
+      { fr: "Un café sans lait.", pron: "ე(ნ) კა-ფე სა(ნ) ლე", ka: "ყავა რძის გარეშე." },
+      { fr: "Ça fait quatre euros.", pron: "სა ფე კატრ ე-რო", ka: "ოთხი ევროა." },
+      { fr: "Voici ma carte.", pron: "ვუა-სი მა კარტ", ka: "აი ჩემი ბარათი." },
+    ],
+    tip: "კაფეში შეკვეთა პირველი ნამდვილი გამარჯვებაა. ერთი წინადადება და შენ უკვე ფრანგულად ლაპარაკობ.",
+  },
+  {
+    id: "a1-d-bakery", level: "a1",
+    title: "A1 · პურის მაღაზიაში", place: "ბულანჟერი, დილით", image: "cantine",
+    lines: [
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je voudrais une baguette, s'il vous plaît.", pron: "ბო(ნ)-ჟურ ჟე ვუ-დრე იუ(ნ) ბა-გეტ სილ ვუ პლე", ka: "გამარჯობა, ერთი ბაგეტი მსურს, გეთაყვა." },
+      { speaker: "B", name: "გამყიდველი", fr: "Voilà. Autre chose ?", pron: "ვუა-ლა ოტრ შოზ", ka: "აი. კიდევ რამე?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Oui, deux croissants.", pron: "უი დე კრუა-სა(ნ)", ka: "დიახ, ორი კრუასანი." },
+      { speaker: "B", name: "გამყიდველი", fr: "Ça fait trois euros cinquante.", pron: "სა ფე ტრუა ე-რო სა(ნ)-კა(ნ)ტ", ka: "სამი ევრო და ორმოცდაათი ცენტია." },
+      { speaker: "A", name: "მოსწავლე", fr: "Je peux payer par carte ?", pron: "ჟე პე პე-იე პარ კარტ", ka: "ბარათით შემიძლია გადახდა?" },
+      { speaker: "B", name: "გამყიდველი", fr: "Bien sûr.", pron: "ბიე(ნ) სიუ(რ)", ka: "რა თქმა უნდა." },
+      { speaker: "A", name: "მოსწავლე", fr: "Merci, bonne journée !", pron: "მერ-სი ბონ ჟურ-ნე", ka: "მადლობა, კარგ დღეს გისურვებთ!" },
+      { speaker: "B", name: "გამყიდველი", fr: "Au revoir !", pron: "ო რე-ვუარ", ka: "ნახვამდის!" },
+    ],
+    keyPhrases: [
+      { fr: "Je voudrais une baguette, s'il vous plaît.", pron: "ჟე ვუ-დრე იუ(ნ) ბა-გეტ სილ ვუ პლე", ka: "ერთი ბაგეტი მსურს, გეთაყვა." },
+      { fr: "Autre chose ?", pron: "ოტრ შოზ", ka: "კიდევ რამე?" },
+      { fr: "Je peux payer par carte ?", pron: "ჟე პე პე-იე პარ კარტ", ka: "ბარათით შემიძლია გადახდა?" },
+      { fr: "Merci, bonne journée !", pron: "მერ-სი ბონ ჟურ-ნე", ka: "მადლობა, კარგ დღეს გისურვებთ!" },
+    ],
+    tip: "საფრანგეთში ბულანჟერი ყოველ დღე დაგჭირდება. ეს დიალოგი ზეპირად ისწავლე.",
+  },
+  {
+    id: "a1-d-directions", level: "a1",
+    title: "A1 · გზის კითხვა", place: "ქალაქში, ქუჩაში", image: "a1",
+    lines: [
+      { speaker: "A", name: "მოსწავლე", fr: "Excusez-moi, où est la gare, s'il vous plaît ?", pron: "ექს-კიუ-ზე მუა უ ე ლა გარ სილ ვუ პლე", ka: "უკაცრავად, სად არის სადგური, გეთაყვა?" },
+      { speaker: "B", name: "გამვლელი", fr: "La gare est près d'ici.", pron: "ლა გარ ე პრე დი-სი", ka: "სადგური აქ ახლოსაა." },
+      { speaker: "A", name: "მოსწავლე", fr: "C'est loin ?", pron: "სე ლუე(ნ)", ka: "შორსაა?" },
+      { speaker: "B", name: "გამვლელი", fr: "Non, à cinq minutes. Allez tout droit.", pron: "ნო(ნ) ა სე(ნ)კ მი-ნიუტ ა-ლე ტუ დრუა", ka: "არა, ხუთ წუთში. პირდაპირ იარეთ." },
+      { speaker: "A", name: "მოსწავლე", fr: "Et après ?", pron: "ე ა-პრე", ka: "და მერე?" },
+      { speaker: "B", name: "გამვლელი", fr: "Tournez à gauche après la banque.", pron: "ტურ-ნე ა გოშ ა-პრე ლა ბა(ნ)კ", ka: "ბანკის შემდეგ მარცხნივ მოუხვიეთ." },
+      { speaker: "A", name: "მოსწავლე", fr: "Merci beaucoup !", pron: "მერ-სი ბო-კუ", ka: "დიდი მადლობა!" },
+      { speaker: "B", name: "გამვლელი", fr: "De rien, bonne journée !", pron: "დე რიე(ნ) ბონ ჟურ-ნე", ka: "არაფრის, კარგ დღეს გისურვებთ!" },
+    ],
+    keyPhrases: [
+      { fr: "Où est la gare, s'il vous plaît ?", pron: "უ ე ლა გარ სილ ვუ პლე", ka: "სად არის სადგური, გეთაყვა?" },
+      { fr: "C'est loin ?", pron: "სე ლუე(ნ)", ka: "შორსაა?" },
+      { fr: "Allez tout droit.", pron: "ა-ლე ტუ დრუა", ka: "პირდაპირ იარეთ." },
+      { fr: "Tournez à gauche après la banque.", pron: "ტურ-ნე ა გოშ ა-პრე ლა ბა(ნ)კ", ka: "ბანკის შემდეგ მარცხნივ მოუხვიეთ." },
+    ],
+    tip: "თუ პასუხი ვერ გაიგე, თქვი: Pouvez-vous répéter lentement ? ეს ნორმალურია.",
+  },
+  {
+    id: "a1-d-shop", level: "a1",
+    title: "A1 · ტანსაცმლის მაღაზიაში", place: "მაღაზია, შაბათს", image: "a1",
+    lines: [
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je cherche un pantalon noir.", pron: "ბო(ნ)-ჟურ ჟე შერშ ე(ნ) პა(ნ)-ტა-ლო(ნ) ნუარ", ka: "გამარჯობა, შავ შარვალს ვეძებ." },
+      { speaker: "B", name: "გამყიდველი", fr: "Quelle taille ?", pron: "კელ ტაი", ka: "რომელი ზომა?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Taille M, s'il vous plaît.", pron: "ტაი ემ სილ ვუ პლე", ka: "M ზომა, გეთაყვა." },
+      { speaker: "B", name: "გამყიდველი", fr: "Voilà. Vous voulez essayer ?", pron: "ვუა-ლა ვუ ვუ-ლე ე-სე-იე", ka: "აი. მორგება გსურთ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Oui, où sont les cabines d'essayage ?", pron: "უი უ სო(ნ) ლე კა-ბინ დე-სე-იააჟ", ka: "დიახ, სად არის მოსარგები ოთახები?" },
+      { speaker: "B", name: "გამყიდველი", fr: "Là-bas, à droite.", pron: "ლა-ბა ა დრუატ", ka: "იქ, მარჯვნივ." },
+      { speaker: "A", name: "მოსწავლე", fr: "Il est parfait. Combien coûte-t-il ?", pron: "ილ ე პარ-ფე კო(მ)-ბიე(ნ) კუტ-ტილ", ka: "იდეალურია. რა ღირს?" },
+      { speaker: "B", name: "გამყიდველი", fr: "Trente euros.", pron: "ტრა(ნ)ტ ე-რო", ka: "ოცდაათი ევრო." },
+    ],
+    keyPhrases: [
+      { fr: "Je cherche un pantalon noir.", pron: "ჟე შერშ ე(ნ) პა(ნ)-ტა-ლო(ნ) ნუარ", ka: "შავ შარვალს ვეძებ." },
+      { fr: "Quelle taille ?", pron: "კელ ტაი", ka: "რომელი ზომა?" },
+      { fr: "Où sont les cabines d'essayage ?", pron: "უ სო(ნ) ლე კა-ბინ დე-სე-იააჟ", ka: "სად არის მოსარგები ოთახები?" },
+      { fr: "Combien coûte-t-il ?", pron: "კო(მ)-ბიე(ნ) კუტ-ტილ", ka: "რა ღირს?" },
+    ],
+    tip: "ზომა და ფერი წინასწარ ისწავლე — მაღაზიაში საუბარი მაშინვე ადვილი გახდება.",
+  },
+  {
+    id: "a1-d-doctor", level: "a1",
+    title: "A1 · ექიმთან", place: "ექიმის კაბინეტი", image: "classroom",
+    lines: [
+      { speaker: "B", name: "ექიმი", fr: "Bonjour, comment allez-vous ?", pron: "ბო(ნ)-ჟურ კო-მა(ნ) ა-ლე ვუ", ka: "გამარჯობა, როგორ ხართ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Je ne me sens pas bien.", pron: "ჟე ნე მე სა(ნ) პა ბიე(ნ)", ka: "თავს კარგად ვერ ვგრძნობ." },
+      { speaker: "B", name: "ექიმი", fr: "Vous avez de la fièvre ?", pron: "ვუ-ზა-ვე დე ლა ფი-ევრ", ka: "სიცხე გაქვთ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Oui, un peu. J'ai mal à la tête.", pron: "უი ე(ნ) პე ჟე მალ ა ლა ტეტ", ka: "დიახ, ცოტა. თავი მტკივა." },
+      { speaker: "B", name: "ექიმი", fr: "Vous toussez ?", pron: "ვუ ტუ-სე", ka: "ახველებთ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Oui, je tousse beaucoup.", pron: "უი ჟე ტუს ბო-კუ", ka: "დიახ, ბევრს ვახველებ." },
+      { speaker: "B", name: "ექიმი", fr: "Reposez-vous et buvez beaucoup d'eau.", pron: "რე-პო-ზე ვუ ე ბიუ-ვე ბო-კუ დო", ka: "დაისვენეთ და ბევრი წყალი დალიეთ." },
+      { speaker: "A", name: "მოსწავლე", fr: "Merci, docteur.", pron: "მერ-სი დოკ-ტერ", ka: "მადლობა, ექიმო." },
+    ],
+    keyPhrases: [
+      { fr: "Je ne me sens pas bien.", pron: "ჟე ნე მე სა(ნ) პა ბიე(ნ)", ka: "თავს კარგად ვერ ვგრძნობ." },
+      { fr: "J'ai mal à la tête.", pron: "ჟე მალ ა ლა ტეტ", ka: "თავი მტკივა." },
+      { fr: "Je tousse beaucoup.", pron: "ჟე ტუს ბო-კუ", ka: "ბევრს ვახველებ." },
+      { fr: "Reposez-vous et buvez beaucoup d'eau.", pron: "რე-პო-ზე ვუ ე ბიუ-ვე ბო-კუ დო", ka: "დაისვენეთ და ბევრი წყალი დალიეთ." },
+    ],
+    tip: "ექიმთან მისვლამდე ეს წინადადებები გაიმეორე. ასე თავს მშვიდად იგრძნობ.",
+  },
+  {
+    id: "a1-d-phone", level: "a1",
+    title: "A1 · ტელეფონით შეხვედრა", place: "ტელეფონი, საღამოს", image: "a1",
+    lines: [
+      { speaker: "A", name: "ანა", fr: "Allô, Léo ? C'est Anna.", pron: "ა-ლო ლე-ო სე ა-ნა", ka: "ალო, ლეო? ანა ვარ." },
+      { speaker: "B", name: "ლეო", fr: "Salut Anna ! Ça va ?", pron: "სა-ლიუ ა-ნა სა ვა", ka: "სალამი ანა! როგორ ხარ?" },
+      { speaker: "A", name: "ანა", fr: "Ça va bien. On se voit demain ?", pron: "სა ვა ბიე(ნ) ო(ნ) სე ვუა დე-მე(ნ)", ka: "კარგად. ხვალ შევხვდეთ?" },
+      { speaker: "B", name: "ლეო", fr: "Oui, à quelle heure ?", pron: "უი ა კელ ერ", ka: "დიახ, რომელ საათზე?" },
+      { speaker: "A", name: "ანა", fr: "À dix heures, devant la gare.", pron: "ა დი-ზერ დე-ვა(ნ) ლა გარ", ka: "ათ საათზე, სადგურის წინ." },
+      { speaker: "B", name: "ლეო", fr: "D'accord. À demain !", pron: "და-კორ ა დე-მე(ნ)", ka: "კარგი. ხვალამდე!" },
+      { speaker: "A", name: "ანა", fr: "À demain, Léo !", pron: "ა დე-მე(ნ) ლე-ო", ka: "ხვალამდე, ლეო!" },
+    ],
+    keyPhrases: [
+      { fr: "Allô, Léo ? C'est Anna.", pron: "ა-ლო ლე-ო სე ა-ნა", ka: "ალო, ლეო? ანა ვარ." },
+      { fr: "Ça va bien. On se voit demain ?", pron: "სა ვა ბიე(ნ) ო(ნ) სე ვუა დე-მე(ნ)", ka: "კარგად. ხვალ შევხვდეთ?" },
+      { fr: "À quelle heure ?", pron: "ა კელ ერ", ka: "რომელ საათზე?" },
+      { fr: "À dix heures, devant la gare.", pron: "ა დი-ზერ დე-ვა(ნ) ლა გარ", ka: "ათ საათზე, სადგურის წინ." },
+    ],
+    tip: "ტელეფონზე საუბარი რთულია, რადგან სახეს ვერ ხედავ. ნელა ისაუბრე და მოკლე წინადადებები თქვი.",
+  },
+  {
+    id: "a1-d-class", level: "a1",
+    title: "A1 · პირველი გაკვეთილი", place: "საკლასო ოთახი", image: "classroom",
+    lines: [
+      { speaker: "B", name: "მასწავლებელი", fr: "Bonjour ! Comment tu t'appelles ?", pron: "ბო(ნ)-ჟურ კო-მა(ნ) ტიუ ტა-პელ", ka: "გამარჯობა! რა გქვია?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Bonjour, je m'appelle Anna.", pron: "ბო(ნ)-ჟურ ჟე მა-პელ ა-ნა", ka: "გამარჯობა, მე ანა მქვია." },
+      { speaker: "B", name: "მასწავლებელი", fr: "Tu viens d'où ?", pron: "ტიუ ვიე(ნ) დუ", ka: "საიდან ხარ?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Je viens de Géorgie.", pron: "ჟე ვიე(ნ) დე ჟე-ორ-ჟი", ka: "საქართველოდან ვარ." },
+      { speaker: "B", name: "მასწავლებელი", fr: "Tu comprends le français ?", pron: "ტიუ კო(მ)-პრა(ნ) ლე ფრა(ნ)-სე", ka: "ფრანგული გესმის?" },
+      { speaker: "A", name: "მოსწავლე", fr: "Un peu. Pouvez-vous parler lentement ?", pron: "ე(ნ) პე პუ-ვე ვუ პარ-ლე ლა(ნ)ტ-მა(ნ)", ka: "ცოტა. შეგიძლიათ ნელა ისაუბროთ?" },
+      { speaker: "B", name: "მასწავლებელი", fr: "Bien sûr. Bienvenue en classe !", pron: "ბიე(ნ) სიუ(რ) ბიე(ნ)-ვე-ნიუ ა(ნ) კლას", ka: "რა თქმა უნდა. კეთილი იყოს შენი მობრძანება კლასში!" },
+      { speaker: "A", name: "მოსწავლე", fr: "Merci beaucoup !", pron: "მერ-სი ბო-კუ", ka: "დიდი მადლობა!" },
+    ],
+    keyPhrases: [
+      { fr: "Comment tu t'appelles ?", pron: "კო-მა(ნ) ტიუ ტა-პელ", ka: "რა გქვია?" },
+      { fr: "Tu comprends le français ?", pron: "ტიუ კო(მ)-პრა(ნ) ლე ფრა(ნ)-სე", ka: "ფრანგული გესმის?" },
+      { fr: "Pouvez-vous parler lentement ?", pron: "პუ-ვე ვუ პარ-ლე ლა(ნ)ტ-მა(ნ)", ka: "შეგიძლიათ ნელა ისაუბროთ?" },
+      { fr: "Bienvenue en classe !", pron: "ბიე(ნ)-ვე-ნიუ ა(ნ) კლას", ka: "კეთილი იყოს შენი მობრძანება კლასში!" },
+    ],
+    tip: "გაკვეთილზე კითხვის დასმა არ შეგეშინდეს. მასწავლებელი ამისთვის არის იქ.",
+  },
+];
+
+var A1_WORD_GROUPS = [
+ {
+  "id": "a1w-greetings",
+  "level": "a1",
+  "title": "A1 · მისალმება და თავაზიანობა",
+  "items": [
+   {
+    "fr": "bonjour",
+    "pron": "ბო(ნ)-ჟურ",
+    "ka": "გამარჯობა"
+   },
+   {
+    "fr": "bonsoir",
+    "pron": "ბო(ნ)-სუარ",
+    "ka": "საღამო მშვიდობისა"
+   },
+   {
+    "fr": "salut",
+    "pron": "სა-ლიუ",
+    "ka": "სალამი"
+   },
+   {
+    "fr": "bienvenue",
+    "pron": "ბიე(ნ)-ვე-ნიუ",
+    "ka": "კეთილი იყოს თქვენი მობრძანება"
+   },
+   {
+    "fr": "enchanté",
+    "pron": "ა(ნ)-შა(ნ)-ტე",
+    "ka": "სასიამოვნოა თქვენი გაცნობა"
+   },
+   {
+    "fr": "comment ça va",
+    "pron": "კო-მა(ნ) სა ვა",
+    "ka": "როგორ ხარ?"
+   },
+   {
+    "fr": "ça va bien",
+    "pron": "სა ვა ბიე(ნ)",
+    "ka": "კარგად ვარ"
+   },
+   {
+    "fr": "très bien",
+    "pron": "ტრე ბიე(ნ)",
+    "ka": "ძალიან კარგად"
+   },
+   {
+    "fr": "au revoir",
+    "pron": "ო რე-ვუარ",
+    "ka": "ნახვამდის"
+   },
+   {
+    "fr": "à demain",
+    "pron": "ა დე-მე(ნ)",
+    "ka": "ხვალამდე"
+   },
+   {
+    "fr": "monsieur",
+    "pron": "მე-სიე",
+    "ka": "ბატონო"
+   },
+   {
+    "fr": "madame",
+    "pron": "მა-დამ",
+    "ka": "ქალბატონო"
+   },
+   {
+    "fr": "s'il vous plaît",
+    "pron": "სილ ვუ პლე",
+    "ka": "გთხოვთ (თავაზიანად)"
+   },
+   {
+    "fr": "merci",
+    "pron": "მერ-სი",
+    "ka": "მადლობა"
+   },
+   {
+    "fr": "merci beaucoup",
+    "pron": "მერ-სი ბო-კუ",
+    "ka": "დიდი მადლობა"
+   },
+   {
+    "fr": "de rien",
+    "pron": "დე რიე(ნ)",
+    "ka": "არაფრის"
+   },
+   {
+    "fr": "pardon",
+    "pron": "პარ-დო(ნ)",
+    "ka": "უკაცრავად"
+   },
+   {
+    "fr": "excusez-moi",
+    "pron": "ექს-კიუ-ზე მუა",
+    "ka": "მაპატიეთ"
+   },
+   {
+    "fr": "désolé",
+    "pron": "დე-ზო-ლე",
+    "ka": "ბოდიში"
+   },
+   {
+    "fr": "pas de problème",
+    "pron": "პა დე პრობ-ლემ",
+    "ka": "პრობლემა არ არის"
+   },
+   {
+    "fr": "bonne journée",
+    "pron": "ბონ ჟურ-ნე",
+    "ka": "კარგ დღეს გისურვებთ"
+   },
+   {
+    "fr": "bonne chance",
+    "pron": "ბონ შა(ნ)ს",
+    "ka": "წარმატებას გისურვებთ"
+   },
+   {
+    "fr": "bon courage",
+    "pron": "ბო(ნ) კუ-რაჟ",
+    "ka": "მხნეობას გისურვებთ"
+   },
+   {
+    "fr": "bon appétit",
+    "pron": "ბო-ნა-პე-ტი",
+    "ka": "გემრიელად მიირთვით"
+   },
+   {
+    "fr": "bonne santé",
+    "pron": "ბონ სა(ნ)-ტე",
+    "ka": "ჯანმრთელობას გისურვებთ"
+   }
+  ]
+ },
+ {
+  "id": "a1w-people",
+  "level": "a1",
+  "title": "A1 · ადამიანები და ოჯახი",
+  "items": [
+   {
+    "fr": "l'homme",
+    "pron": "ლომ",
+    "ka": "მამაკაცი"
+   },
+   {
+    "fr": "la femme",
+    "pron": "ლა ფამ",
+    "ka": "ქალი, ცოლი"
+   },
+   {
+    "fr": "l'enfant",
+    "pron": "ლა(ნ)-ფა(ნ)",
+    "ka": "ბავშვი"
+   },
+   {
+    "fr": "le garçon",
+    "pron": "ლე გარ-სო(ნ)",
+    "ka": "ბიჭი"
+   },
+   {
+    "fr": "la fille",
+    "pron": "ლა ფიი",
+    "ka": "გოგო, ქალიშვილი"
+   },
+   {
+    "fr": "la famille",
+    "pron": "ლა ფა-მიი",
+    "ka": "ოჯახი"
+   },
+   {
+    "fr": "le père",
+    "pron": "ლე პერ",
+    "ka": "მამა"
+   },
+   {
+    "fr": "la mère",
+    "pron": "ლა მერ",
+    "ka": "დედა"
+   },
+   {
+    "fr": "les parents",
+    "pron": "ლე პა-რა(ნ)",
+    "ka": "მშობლები"
+   },
+   {
+    "fr": "le frère",
+    "pron": "ლე ფრერ",
+    "ka": "ძმა"
+   },
+   {
+    "fr": "la sœur",
+    "pron": "ლა სერ",
+    "ka": "და"
+   },
+   {
+    "fr": "le fils",
+    "pron": "ლე ფის",
+    "ka": "ვაჟიშვილი"
+   },
+   {
+    "fr": "l'ami",
+    "pron": "ლა-მი",
+    "ka": "მეგობარი (კაცი)"
+   },
+   {
+    "fr": "l'amie",
+    "pron": "ლა-მი",
+    "ka": "მეგობარი (ქალი)"
+   },
+   {
+    "fr": "le voisin",
+    "pron": "ლე ვუა-ზე(ნ)",
+    "ka": "მეზობელი (კაცი)"
+   },
+   {
+    "fr": "le professeur",
+    "pron": "ლე პრო-ფე-სერ",
+    "ka": "მასწავლებელი"
+   },
+   {
+    "fr": "l'élève",
+    "pron": "ლე-ლევ",
+    "ka": "მოსწავლე"
+   },
+   {
+    "fr": "l'étudiant",
+    "pron": "ლე-ტიუ-დია(ნ)",
+    "ka": "სტუდენტი"
+   },
+   {
+    "fr": "le médecin",
+    "pron": "ლე მედ-სე(ნ)",
+    "ka": "ექიმი"
+   },
+   {
+    "fr": "l'infirmière",
+    "pron": "ლე(ნ)-ფირ-მი-ერ",
+    "ka": "ექთანი"
+   },
+   {
+    "fr": "le boulanger",
+    "pron": "ლე ბუ-ლა(ნ)-ჟე",
+    "ka": "მეპურე"
+   },
+   {
+    "fr": "le vendeur",
+    "pron": "ლე ვა(ნ)-დერ",
+    "ka": "გამყიდველი"
+   },
+   {
+    "fr": "le serveur",
+    "pron": "ლე სერ-ვერ",
+    "ka": "ოფიციანტი"
+   },
+   {
+    "fr": "le chauffeur",
+    "pron": "ლე შო-ფერ",
+    "ka": "მძღოლი"
+   },
+   {
+    "fr": "le policier",
+    "pron": "ლე პო-ლი-სიე",
+    "ka": "პოლიციელი"
+   }
+  ]
+ },
+ {
+  "id": "a1w-numbers",
+  "level": "a1",
+  "title": "A1 · რიცხვები და დღეები",
+  "items": [
+   {
+    "fr": "zéro",
+    "pron": "ზე-რო",
+    "ka": "ნული"
+   },
+   {
+    "fr": "un",
+    "pron": "ე(ნ)",
+    "ka": "ერთი"
+   },
+   {
+    "fr": "deux",
+    "pron": "დე",
+    "ka": "ორი"
+   },
+   {
+    "fr": "trois",
+    "pron": "ტრუა",
+    "ka": "სამი"
+   },
+   {
+    "fr": "quatre",
+    "pron": "კატრ",
+    "ka": "ოთხი"
+   },
+   {
+    "fr": "cinq",
+    "pron": "სე(ნ)კ",
+    "ka": "ხუთი"
+   },
+   {
+    "fr": "six",
+    "pron": "სის",
+    "ka": "ექვსი"
+   },
+   {
+    "fr": "sept",
+    "pron": "სეტ",
+    "ka": "შვიდი"
+   },
+   {
+    "fr": "huit",
+    "pron": "უიტ",
+    "ka": "რვა"
+   },
+   {
+    "fr": "neuf",
+    "pron": "ნეფ",
+    "ka": "ცხრა"
+   },
+   {
+    "fr": "dix",
+    "pron": "დის",
+    "ka": "ათი"
+   },
+   {
+    "fr": "onze",
+    "pron": "ო(ნ)ზ",
+    "ka": "თერთმეტი"
+   },
+   {
+    "fr": "douze",
+    "pron": "დუზ",
+    "ka": "თორმეტი"
+   },
+   {
+    "fr": "vingt",
+    "pron": "ვე(ნ)",
+    "ka": "ოცი"
+   },
+   {
+    "fr": "trente",
+    "pron": "ტრა(ნ)ტ",
+    "ka": "ოცდაათი"
+   },
+   {
+    "fr": "cinquante",
+    "pron": "სე(ნ)-კა(ნ)ტ",
+    "ka": "ორმოცდაათი"
+   },
+   {
+    "fr": "cent",
+    "pron": "სა(ნ)",
+    "ka": "ასი"
+   },
+   {
+    "fr": "le lundi",
+    "pron": "ლე ლე(ნ)-დი",
+    "ka": "ორშაბათი"
+   },
+   {
+    "fr": "le mardi",
+    "pron": "ლე მარ-დი",
+    "ka": "სამშაბათი"
+   },
+   {
+    "fr": "le mercredi",
+    "pron": "ლე მერ-კრე-დი",
+    "ka": "ოთხშაბათი"
+   },
+   {
+    "fr": "le jeudi",
+    "pron": "ლე ჟე-დი",
+    "ka": "ხუთშაბათი"
+   },
+   {
+    "fr": "le vendredi",
+    "pron": "ლე ვა(ნ)-დრე-დი",
+    "ka": "პარასკევი"
+   },
+   {
+    "fr": "le samedi",
+    "pron": "ლე სამ-დი",
+    "ka": "შაბათი"
+   },
+   {
+    "fr": "le dimanche",
+    "pron": "ლე დი-მა(ნ)შ",
+    "ka": "კვირა დღე"
+   },
+   {
+    "fr": "aujourd'hui",
+    "pron": "ო-ჟურ-დუი",
+    "ka": "დღეს"
+   }
+  ]
+ },
+ {
+  "id": "a1w-food",
+  "level": "a1",
+  "title": "A1 · საჭმელი და სასმელი",
+  "items": [
+   {
+    "fr": "le pain",
+    "pron": "ლე პე(ნ)",
+    "ka": "პური"
+   },
+   {
+    "fr": "la baguette",
+    "pron": "ლა ბა-გეტ",
+    "ka": "ბაგეტი"
+   },
+   {
+    "fr": "le croissant",
+    "pron": "ლე კრუა-სა(ნ)",
+    "ka": "კრუასანი"
+   },
+   {
+    "fr": "le fromage",
+    "pron": "ლე ფრო-მაჟ",
+    "ka": "ყველი"
+   },
+   {
+    "fr": "la viande",
+    "pron": "ლა ვია(ნ)დ",
+    "ka": "ხორცი"
+   },
+   {
+    "fr": "le poulet",
+    "pron": "ლე პუ-ლე",
+    "ka": "ქათმის ხორცი"
+   },
+   {
+    "fr": "le poisson",
+    "pron": "ლე პუა-სო(ნ)",
+    "ka": "თევზი"
+   },
+   {
+    "fr": "l'œuf",
+    "pron": "ლეფ",
+    "ka": "კვერცხი"
+   },
+   {
+    "fr": "la soupe",
+    "pron": "ლა სუპ",
+    "ka": "წვნიანი"
+   },
+   {
+    "fr": "la salade",
+    "pron": "ლა სა-ლად",
+    "ka": "სალათი"
+   },
+   {
+    "fr": "le riz",
+    "pron": "ლე რი",
+    "ka": "ბრინჯი"
+   },
+   {
+    "fr": "les pâtes",
+    "pron": "ლე პატ",
+    "ka": "მაკარონი"
+   },
+   {
+    "fr": "le beurre",
+    "pron": "ლე ბერ",
+    "ka": "კარაქი"
+   },
+   {
+    "fr": "le lait",
+    "pron": "ლე ლე",
+    "ka": "რძე"
+   },
+   {
+    "fr": "le sucre",
+    "pron": "ლე სიუკრ",
+    "ka": "შაქარი"
+   },
+   {
+    "fr": "la pomme",
+    "pron": "ლა პომ",
+    "ka": "ვაშლი"
+   },
+   {
+    "fr": "la banane",
+    "pron": "ლა ბა-ნან",
+    "ka": "ბანანი"
+   },
+   {
+    "fr": "l'orange",
+    "pron": "ლო-რა(ნ)ჟ",
+    "ka": "ფორთოხალი"
+   },
+   {
+    "fr": "la tomate",
+    "pron": "ლა ტო-მატ",
+    "ka": "პომიდორი"
+   },
+   {
+    "fr": "l'eau",
+    "pron": "ლო",
+    "ka": "წყალი"
+   },
+   {
+    "fr": "le café",
+    "pron": "ლე კა-ფე",
+    "ka": "ყავა"
+   },
+   {
+    "fr": "le thé",
+    "pron": "ლე ტე",
+    "ka": "ჩაი"
+   },
+   {
+    "fr": "le jus",
+    "pron": "ლე ჟიუ",
+    "ka": "წვენი"
+   },
+   {
+    "fr": "le fruit",
+    "pron": "ლე ფრიუი",
+    "ka": "ხილი"
+   },
+   {
+    "fr": "le restaurant",
+    "pron": "ლე რეს-ტო-რა(ნ)",
+    "ka": "რესტორანი"
+   }
+  ]
+ },
+ {
+  "id": "a1w-home-city",
+  "level": "a1",
+  "title": "A1 · სახლი და ქალაქი",
+  "items": [
+   {
+    "fr": "la maison",
+    "pron": "ლა მე-ზო(ნ)",
+    "ka": "სახლი"
+   },
+   {
+    "fr": "l'appartement",
+    "pron": "ლა-პარ-ტე-მა(ნ)",
+    "ka": "ბინა"
+   },
+   {
+    "fr": "la pièce",
+    "pron": "ლა პიეს",
+    "ka": "ოთახი"
+   },
+   {
+    "fr": "la cuisine",
+    "pron": "ლა კუი-ზინ",
+    "ka": "სამზარეულო"
+   },
+   {
+    "fr": "le salon",
+    "pron": "ლე სა-ლო(ნ)",
+    "ka": "მისაღები ოთახი"
+   },
+   {
+    "fr": "la table",
+    "pron": "ლა ტაბლ",
+    "ka": "მაგიდა"
+   },
+   {
+    "fr": "le lit",
+    "pron": "ლე ლი",
+    "ka": "საწოლი"
+   },
+   {
+    "fr": "la porte",
+    "pron": "ლა პორტ",
+    "ka": "კარი"
+   },
+   {
+    "fr": "la fenêtre",
+    "pron": "ლა ფე-ნეტრ",
+    "ka": "ფანჯარა"
+   },
+   {
+    "fr": "la clé",
+    "pron": "ლა კლე",
+    "ka": "გასაღები"
+   },
+   {
+    "fr": "la douche",
+    "pron": "ლა დუშ",
+    "ka": "შხაპი"
+   },
+   {
+    "fr": "les toilettes",
+    "pron": "ლე ტუა-ლეტ",
+    "ka": "ტუალეტი"
+   },
+   {
+    "fr": "le téléphone",
+    "pron": "ლე ტე-ლე-ფონ",
+    "ka": "ტელეფონი"
+   },
+   {
+    "fr": "la ville",
+    "pron": "ლა ვილ",
+    "ka": "ქალაქი"
+   },
+   {
+    "fr": "la rue",
+    "pron": "ლა რიუ",
+    "ka": "ქუჩა"
+   },
+   {
+    "fr": "la place",
+    "pron": "ლა პლას",
+    "ka": "მოედანი"
+   },
+   {
+    "fr": "le magasin",
+    "pron": "ლე მა-გა-ზე(ნ)",
+    "ka": "მაღაზია"
+   },
+   {
+    "fr": "le marché",
+    "pron": "ლე მარ-შე",
+    "ka": "ბაზარი"
+   },
+   {
+    "fr": "la banque",
+    "pron": "ლა ბა(ნ)კ",
+    "ka": "ბანკი"
+   },
+   {
+    "fr": "la poste",
+    "pron": "ლა პოსტ",
+    "ka": "ფოსტა"
+   },
+   {
+    "fr": "le parc",
+    "pron": "ლე პარკ",
+    "ka": "პარკი"
+   },
+   {
+    "fr": "la gare",
+    "pron": "ლა გარ",
+    "ka": "რკინიგზის სადგური"
+   },
+   {
+    "fr": "le bus",
+    "pron": "ლე ბიუს",
+    "ka": "ავტობუსი"
+   },
+   {
+    "fr": "le train",
+    "pron": "ლე ტრე(ნ)",
+    "ka": "მატარებელი"
+   },
+   {
+    "fr": "la voiture",
+    "pron": "ლა ვუა-ტიურ",
+    "ka": "მანქანა"
+   }
+  ]
+ },
+ {
+  "id": "a1w-body-clothes",
+  "level": "a1",
+  "title": "A1 · სხეული, ტანსაცმელი, ფერები",
+  "items": [
+   {
+    "fr": "la tête",
+    "pron": "ლა ტეტ",
+    "ka": "თავი"
+   },
+   {
+    "fr": "le visage",
+    "pron": "ლე ვი-ზაჟ",
+    "ka": "სახე"
+   },
+   {
+    "fr": "les cheveux",
+    "pron": "ლე შე-ვე",
+    "ka": "თმა"
+   },
+   {
+    "fr": "l'œil",
+    "pron": "ლეი",
+    "ka": "თვალი"
+   },
+   {
+    "fr": "l'oreille",
+    "pron": "ლო-რეი",
+    "ka": "ყური"
+   },
+   {
+    "fr": "le nez",
+    "pron": "ლე ნე",
+    "ka": "ცხვირი"
+   },
+   {
+    "fr": "la bouche",
+    "pron": "ლა ბუშ",
+    "ka": "პირი"
+   },
+   {
+    "fr": "la dent",
+    "pron": "ლა და(ნ)",
+    "ka": "კბილი"
+   },
+   {
+    "fr": "la main",
+    "pron": "ლა მე(ნ)",
+    "ka": "ხელი"
+   },
+   {
+    "fr": "le bras",
+    "pron": "ლე ბრა",
+    "ka": "მკლავი"
+   },
+   {
+    "fr": "la jambe",
+    "pron": "ლა ჟა(ნ)ბ",
+    "ka": "ფეხი"
+   },
+   {
+    "fr": "le pied",
+    "pron": "ლე პიე",
+    "ka": "ტერფი"
+   },
+   {
+    "fr": "le ventre",
+    "pron": "ლე ვა(ნ)ტრ",
+    "ka": "მუცელი"
+   },
+   {
+    "fr": "le dos",
+    "pron": "ლე დო",
+    "ka": "ზურგი"
+   },
+   {
+    "fr": "le cœur",
+    "pron": "ლე კერ",
+    "ka": "გული"
+   },
+   {
+    "fr": "malade",
+    "pron": "მა-ლად",
+    "ka": "ავადმყოფი"
+   },
+   {
+    "fr": "fatigué",
+    "pron": "ფა-ტი-გე",
+    "ka": "დაღლილი"
+   },
+   {
+    "fr": "la fièvre",
+    "pron": "ლა ფიევრ",
+    "ka": "სიცხე"
+   },
+   {
+    "fr": "le médicament",
+    "pron": "ლე მე-დი-კა-მა(ნ)",
+    "ka": "წამალი"
+   },
+   {
+    "fr": "la chemise",
+    "pron": "ლა შე-მიზ",
+    "ka": "პერანგი"
+   },
+   {
+    "fr": "le pantalon",
+    "pron": "ლე პა(ნ)-ტა-ლო(ნ)",
+    "ka": "შარვალი"
+   },
+   {
+    "fr": "la robe",
+    "pron": "ლა რობ",
+    "ka": "კაბა"
+   },
+   {
+    "fr": "la veste",
+    "pron": "ლა ვესტ",
+    "ka": "ქურთუკი"
+   },
+   {
+    "fr": "le manteau",
+    "pron": "ლე მა(ნ)-ტო",
+    "ka": "პალტო"
+   },
+   {
+    "fr": "les chaussures",
+    "pron": "ლე შო-სიურ",
+    "ka": "ფეხსაცმელი"
+   }
+  ]
+ },
+ {
+  "id": "a1w-verbs",
+  "level": "a1",
+  "title": "A1 · მთავარი ზმნები",
+  "items": [
+   {
+    "fr": "être",
+    "pron": "ეტრ",
+    "ka": "ყოფნა"
+   },
+   {
+    "fr": "avoir",
+    "pron": "ა-ვუარ",
+    "ka": "ქონა / ყოლა"
+   },
+   {
+    "fr": "aller",
+    "pron": "ა-ლე",
+    "ka": "წასვლა"
+   },
+   {
+    "fr": "venir",
+    "pron": "ვე-ნირ",
+    "ka": "მოსვლა"
+   },
+   {
+    "fr": "faire",
+    "pron": "ფერ",
+    "ka": "კეთება"
+   },
+   {
+    "fr": "dire",
+    "pron": "დირ",
+    "ka": "თქმა"
+   },
+   {
+    "fr": "vouloir",
+    "pron": "ვუ-ლუარ",
+    "ka": "ნდომა / სურვილი"
+   },
+   {
+    "fr": "pouvoir",
+    "pron": "პუ-ვუარ",
+    "ka": "შეძლება"
+   },
+   {
+    "fr": "devoir",
+    "pron": "დე-ვუარ",
+    "ka": "უნდა / ვალდებულება"
+   },
+   {
+    "fr": "regarder",
+    "pron": "რე-გარ-დე",
+    "ka": "ყურება"
+   },
+   {
+    "fr": "donner",
+    "pron": "დო-ნე",
+    "ka": "მიცემა"
+   },
+   {
+    "fr": "prendre",
+    "pron": "პრა(ნ)დრ",
+    "ka": "აღება"
+   },
+   {
+    "fr": "rester",
+    "pron": "რეს-ტე",
+    "ka": "დარჩენა"
+   },
+   {
+    "fr": "vivre",
+    "pron": "ვივრ",
+    "ka": "ცხოვრება"
+   },
+   {
+    "fr": "aider",
+    "pron": "ე-დე",
+    "ka": "დახმარება"
+   },
+   {
+    "fr": "acheter",
+    "pron": "აშ-ტე",
+    "ka": "ყიდვა"
+   },
+   {
+    "fr": "payer",
+    "pron": "პე-იე",
+    "ka": "გადახდა"
+   },
+   {
+    "fr": "attendre",
+    "pron": "ა-ტა(ნ)დრ",
+    "ka": "ლოდინი"
+   },
+   {
+    "fr": "commencer",
+    "pron": "კო-მა(ნ)-სე",
+    "ka": "დაწყება"
+   },
+   {
+    "fr": "finir",
+    "pron": "ფი-ნირ",
+    "ka": "დამთავრება"
+   },
+   {
+    "fr": "appeler",
+    "pron": "ა-პლე",
+    "ka": "დარეკვა / დაძახება"
+   },
+   {
+    "fr": "habiter",
+    "pron": "ა-ბი-ტე",
+    "ka": "ცხოვრება (სადმე), ბინადრობა"
+   },
+   {
+    "fr": "entrer",
+    "pron": "ა(ნ)-ტრე",
+    "ka": "შესვლა"
+   },
+   {
+    "fr": "sortir",
+    "pron": "სორ-ტირ",
+    "ka": "გასვლა"
+   },
+   {
+    "fr": "penser",
+    "pron": "პა(ნ)-სე",
+    "ka": "ფიქრი"
+   }
+  ]
+ },
+ {
+  "id": "a1w-questions",
+  "level": "a1",
+  "title": "A1 · კითხვები და პატარა სიტყვები",
+  "items": [
+   {
+    "fr": "qui",
+    "pron": "კი",
+    "ka": "ვინ"
+   },
+   {
+    "fr": "quoi",
+    "pron": "კუა",
+    "ka": "რა"
+   },
+   {
+    "fr": "qu'est-ce que",
+    "pron": "კეს კე",
+    "ka": "რა (კითხვის დასაწყისში)"
+   },
+   {
+    "fr": "où",
+    "pron": "უ",
+    "ka": "სად"
+   },
+   {
+    "fr": "quand",
+    "pron": "კა(ნ)",
+    "ka": "როდის"
+   },
+   {
+    "fr": "pourquoi",
+    "pron": "პურ-კუა",
+    "ka": "რატომ"
+   },
+   {
+    "fr": "comment",
+    "pron": "კო-მა(ნ)",
+    "ka": "როგორ"
+   },
+   {
+    "fr": "quel / quelle",
+    "pron": "კელ",
+    "ka": "რომელი"
+   },
+   {
+    "fr": "est-ce que",
+    "pron": "ეს კე",
+    "ka": "(კითხვითი ნაწილაკი)"
+   },
+   {
+    "fr": "parce que",
+    "pron": "პარს კე",
+    "ka": "იმიტომ რომ"
+   },
+   {
+    "fr": "mais",
+    "pron": "მე",
+    "ka": "მაგრამ"
+   },
+   {
+    "fr": "et",
+    "pron": "ე",
+    "ka": "და"
+   },
+   {
+    "fr": "ou",
+    "pron": "უ",
+    "ka": "ან"
+   },
+   {
+    "fr": "avec",
+    "pron": "ა-ვეკ",
+    "ka": "-თან ერთად"
+   },
+   {
+    "fr": "sans",
+    "pron": "სა(ნ)",
+    "ka": "-ის გარეშე"
+   },
+   {
+    "fr": "pour",
+    "pron": "პურ",
+    "ka": "-თვის"
+   },
+   {
+    "fr": "chez",
+    "pron": "შე",
+    "ka": "ვინმესთან (სახლში)"
+   },
+   {
+    "fr": "ici",
+    "pron": "ი-სი",
+    "ka": "აქ"
+   },
+   {
+    "fr": "dans",
+    "pron": "და(ნ)",
+    "ka": "-ში"
+   },
+   {
+    "fr": "sur",
+    "pron": "სიურ",
+    "ka": "-ზე"
+   },
+   {
+    "fr": "très",
+    "pron": "ტრე",
+    "ka": "ძალიან"
+   },
+   {
+    "fr": "aussi",
+    "pron": "ო-სი",
+    "ka": "ასევე"
+   },
+   {
+    "fr": "peut-être",
+    "pron": "პე-ტეტრ",
+    "ka": "იქნებ / ალბათ"
+   },
+   {
+    "fr": "bien sûr",
+    "pron": "ბიე(ნ) სიურ",
+    "ka": "რა თქმა უნდა"
+   },
+   {
+    "fr": "à quelle heure",
+    "pron": "ა კელ ერ",
+    "ka": "რომელ საათზე"
+   }
+  ]
+ }
+];
+
+var A1_SENTENCE_GROUPS = [
+ {
+  "id": "a1s-hello",
+  "level": "a1",
+  "title": "A1 · მისალმება და გაცნობა",
+  "items": [
+   {
+    "fr": "Bonjour, je m'appelle Anna.",
+    "pron": "ბო(ნ)-ჟურ ჟე მა-პელ ა-ნა",
+    "ka": "გამარჯობა, მე ანა მქვია."
+   },
+   {
+    "fr": "Salut, moi c'est Léo.",
+    "pron": "სა-ლიუ მუა სე ლე-ო",
+    "ka": "სალამი, მე ლეო ვარ."
+   },
+   {
+    "fr": "Comment allez-vous ?",
+    "pron": "კო-მა(ნ)-ტა-ლე ვუ",
+    "ka": "როგორ ხართ?"
+   },
+   {
+    "fr": "Je vais très bien, merci.",
+    "pron": "ჟე ვე ტრე ბიე(ნ) მერ-სი",
+    "ka": "ძალიან კარგად ვარ, მადლობა."
+   },
+   {
+    "fr": "Et toi, ça va ?",
+    "pron": "ე ტუა სა ვა",
+    "ka": "და შენ, როგორ ხარ?"
+   },
+   {
+    "fr": "Comment tu t'appelles ?",
+    "pron": "კო-მა(ნ) ტიუ ტა-პელ",
+    "ka": "შენ რა გქვია?"
+   },
+   {
+    "fr": "Je viens de Géorgie.",
+    "pron": "ჟე ვიე(ნ) დე ჟე-ორ-ჟი",
+    "ka": "მე საქართველოდან ვარ."
+   },
+   {
+    "fr": "J'habite à Tbilissi.",
+    "pron": "ჟა-ბიტ ა ტბი-ლი-სი",
+    "ka": "თბილისში ვცხოვრობ."
+   },
+   {
+    "fr": "Tu es d'où ?",
+    "pron": "ტიუ ე დუ",
+    "ka": "საიდან ხარ?"
+   },
+   {
+    "fr": "J'ai trente ans.",
+    "pron": "ჟე ტრა(ნ)-ტა(ნ)",
+    "ka": "ოცდაათი წლის ვარ."
+   },
+   {
+    "fr": "Elle a vingt ans.",
+    "pron": "ელ ა ვე(ნ)-ტა(ნ)",
+    "ka": "ის ოცი წლისაა."
+   },
+   {
+    "fr": "Je parle géorgien et un peu français.",
+    "pron": "ჟე პარლ ჟე-ორ-ჟიე(ნ) ე ე(ნ) პე ფრა(ნ)-სე",
+    "ka": "ქართულად და ცოტა ფრანგულად ვსაუბრობ."
+   },
+   {
+    "fr": "Tu parles anglais ?",
+    "pron": "ტიუ პარლ ა(ნ)-გლე",
+    "ka": "ინგლისურად საუბრობ?"
+   },
+   {
+    "fr": "Je comprends un peu le français.",
+    "pron": "ჟე კო(ნ)-პრა(ნ) ე(ნ) პე ლე ფრა(ნ)-სე",
+    "ka": "ფრანგული ცოტა მესმის."
+   },
+   {
+    "fr": "Voici mon amie Sophie.",
+    "pron": "ვუა-სი მო(ნ)-ნა-მი სო-ფი",
+    "ka": "აი ჩემი მეგობარი სოფი."
+   },
+   {
+    "fr": "Au revoir et à bientôt !",
+    "pron": "ო რე-ვუარ ე ა ბიე(ნ)-ტო",
+    "ka": "ნახვამდის და მალე შეხვედრამდე!"
+   },
+   {
+    "fr": "Comment vous appelez-vous ?",
+    "pron": "კო-მა(ნ) ვუ-ზა-პლე ვუ",
+    "ka": "თქვენ რა გქვიათ?"
+   },
+   {
+    "fr": "Je m'appelle Nino, et toi ?",
+    "pron": "ჟე მა-პელ ნი-ნო ე ტუა",
+    "ka": "მე ნინო მქვია, შენ?"
+   },
+   {
+    "fr": "D'où venez-vous ?",
+    "pron": "დუ ვე-ნე ვუ",
+    "ka": "საიდან ხართ?"
+   },
+   {
+    "fr": "Tu habites où, toi ?",
+    "pron": "ტიუ ა-ბიტ უ ტუა",
+    "ka": "შენ სად ცხოვრობ?"
+   },
+   {
+    "fr": "Vous avez quel âge ?",
+    "pron": "ვუ-ზა-ვე კე-ლა-ჟ",
+    "ka": "რამდენი წლის ხართ?"
+   },
+   {
+    "fr": "J'ai vingt ans.",
+    "pron": "ჟე ვე(ნ)-ტა(ნ)",
+    "ka": "ოცი წლის ვარ."
+   },
+   {
+    "fr": "Quelles langues parlez-vous ?",
+    "pron": "კელ ლა(ნ)გ პარ-ლე ვუ",
+    "ka": "რა ენებზე საუბრობთ?"
+   },
+   {
+    "fr": "Tu comprends le français ?",
+    "pron": "ტიუ კო(ნ)-პრა(ნ) ლე ფრა(ნ)-სე",
+    "ka": "ფრანგული გესმის?"
+   },
+   {
+    "fr": "Je ne parle pas très bien français.",
+    "pron": "ჟე ნე პარლ პა ტრე ბიე(ნ) ფრა(ნ)-სე",
+    "ka": "ფრანგულად ძალიან კარგად არ ვსაუბრობ."
+   }
+  ]
+ },
+ {
+  "id": "a1s-family",
+  "level": "a1",
+  "title": "A1 · ოჯახი და მეგობრები",
+  "items": [
+   {
+    "fr": "J'ai un frère et une sœur.",
+    "pron": "ჟე ე(ნ) ფრერ ე იუნ სერ",
+    "ka": "ერთი ძმა და ერთი და მყავს."
+   },
+   {
+    "fr": "Ma mère habite à Paris.",
+    "pron": "მა მერ ა-ბიტ ა პა-რი",
+    "ka": "დედაჩემი პარიზში ცხოვრობს."
+   },
+   {
+    "fr": "Mon père travaille beaucoup.",
+    "pron": "მო(ნ) პერ ტრა-ვაი ბო-კუ",
+    "ka": "მამაჩემი ბევრს მუშაობს."
+   },
+   {
+    "fr": "Nous habitons avec mes parents.",
+    "pron": "ნუ-ზა-ბი-ტო(ნ) ა-ვეკ მე პა-რა(ნ)",
+    "ka": "ჩემს მშობლებთან ერთად ვცხოვრობთ."
+   },
+   {
+    "fr": "Ma famille est très importante pour moi.",
+    "pron": "მა ფა-მიი ე ტრე ე(ნ)-პორ-ტა(ნ)ტ პურ მუა",
+    "ka": "ჩემი ოჯახი ჩემთვის ძალიან მნიშვნელოვანია."
+   },
+   {
+    "fr": "J'ai beaucoup d'amis ici.",
+    "pron": "ჟე ბო-კუ და-მი ი-სი",
+    "ka": "აქ ბევრი მეგობარი მყავს."
+   },
+   {
+    "fr": "Mon meilleur ami s'appelle Paul.",
+    "pron": "მო(ნ) მე-იერ ა-მი სა-პელ პოლ",
+    "ka": "ჩემს საუკეთესო მეგობარს პოლი ჰქვია."
+   },
+   {
+    "fr": "Elle est gentille et drôle.",
+    "pron": "ელ ე ჟა(ნ)-ტიი ე დროლ",
+    "ka": "ის კეთილი და ხალისიანი გოგოა."
+   },
+   {
+    "fr": "Il est grand et sympa.",
+    "pron": "ილ ე გრა(ნ) ე სე(ნ)-პა",
+    "ka": "ის მაღალი და სიმპათიური ბიჭია."
+   },
+   {
+    "fr": "Nous allons voir mes parents dimanche.",
+    "pron": "ნუ-ზა-ლო(ნ) ვუარ მე პა-რა(ნ) დი-მა(ნ)შ",
+    "ka": "კვირას ჩემს მშობლებს ვესტუმრებით."
+   },
+   {
+    "fr": "Je vais appeler ma mère ce soir.",
+    "pron": "ჟე ვე ა-პე-ლე მა მერ სე სუარ",
+    "ka": "ამ საღამოს დედაჩემს დავურეკავ."
+   },
+   {
+    "fr": "Tu me manques beaucoup.",
+    "pron": "ტიუ მე მა(ნ)კ ბო-კუ",
+    "ka": "ძალიან მენატრები."
+   },
+   {
+    "fr": "Ma famille me manque.",
+    "pron": "მა ფა-მიი მე მა(ნ)კ",
+    "ka": "ჩემი ოჯახი მენატრება."
+   },
+   {
+    "fr": "Mes enfants sont à l'école.",
+    "pron": "მე-ზა(ნ)-ფა(ნ) სო(ნ)-ტა ლე-კოლ",
+    "ka": "ჩემი შვილები სკოლაში არიან."
+   },
+   {
+    "fr": "Ma fille a dix ans.",
+    "pron": "მა ფიი ა დი-ზა(ნ)",
+    "ka": "ჩემი ქალიშვილი ათი წლისაა."
+   },
+   {
+    "fr": "Mon fils est petit et joyeux.",
+    "pron": "მო(ნ) ფის ე პე-ტი ე ჟუა-იე",
+    "ka": "ჩემი ვაჟი პატარა და მხიარულია."
+   },
+   {
+    "fr": "Tu as des frères et sœurs ?",
+    "pron": "ტიუ ა დე ფრერ ე სერ",
+    "ka": "და-ძმა გყავს?"
+   },
+   {
+    "fr": "J'ai une sœur et deux frères.",
+    "pron": "ჟე იუნ სერ ე დე ფრერ",
+    "ka": "ერთი და და ორი ძმა მყავს."
+   },
+   {
+    "fr": "Comment s'appelle ta mère ?",
+    "pron": "კო-მა(ნ) სა-პელ ტა მერ",
+    "ka": "რა ჰქვია დედაშენს?"
+   },
+   {
+    "fr": "Vous avez des enfants ?",
+    "pron": "ვუ-ზა-ვე დე-ზა(ნ)-ფა(ნ)",
+    "ka": "შვილები გყავთ?"
+   },
+   {
+    "fr": "Je n'ai pas d'enfants.",
+    "pron": "ჟე ნე პა და(ნ)-ფა(ნ)",
+    "ka": "შვილები არ მყავს."
+   },
+   {
+    "fr": "Comment va ta famille ?",
+    "pron": "კო-მა(ნ) ვა ტა ფა-მიი",
+    "ka": "როგორ არის შენი ოჯახი?"
+   },
+   {
+    "fr": "Je vous présente mon amie Claire.",
+    "pron": "ჟე ვუ პრე-ზა(ნ)ტ მო(ნ)-ნა-მი კლერ",
+    "ka": "გაგაცნობთ ჩემს მეგობარს, კლერს."
+   },
+   {
+    "fr": "On va chez mes parents dimanche ?",
+    "pron": "ო(ნ) ვა შე მე პა-რა(ნ) დი-მა(ნ)შ",
+    "ka": "კვირას ჩემს მშობლებთან მივდივართ?"
+   },
+   {
+    "fr": "Je suis très proche de ma sœur.",
+    "pron": "ჟე სუი ტრე პროშ დე მა სერ",
+    "ka": "ჩემს დასთან ძალიან ახლო ურთიერთობა მაქვს."
+   }
+  ]
+ },
+ {
+  "id": "a1s-food",
+  "level": "a1",
+  "title": "A1 · საჭმელი და კაფე",
+  "items": [
+   {
+    "fr": "J'ai très faim.",
+    "pron": "ჟე ტრე ფე(ნ)",
+    "ka": "ძალიან მშია."
+   },
+   {
+    "fr": "Tu as soif ?",
+    "pron": "ტიუ ა სუაფ",
+    "ka": "გწყურია?"
+   },
+   {
+    "fr": "Nous avons faim et soif.",
+    "pron": "ნუ-ზა-ვო(ნ) ფე(ნ) ე სუაფ",
+    "ka": "გვშია და გვწყურია."
+   },
+   {
+    "fr": "Qu'est-ce qu'il y a au menu ?",
+    "pron": "ქეს კილ ია ო მე-ნიუ",
+    "ka": "მენიუში რა არის?"
+   },
+   {
+    "fr": "Je voudrais du poulet, s'il vous plaît.",
+    "pron": "ჟე ვუ-დრე დიუ პუ-ლე სილ ვუ პლე",
+    "ka": "ქათამი მინდა, თუ შეიძლება."
+   },
+   {
+    "fr": "Nous prenons du poisson et du riz.",
+    "pron": "ნუ პრე-ნო(ნ) დიუ პუა-სო(ნ) ე დიუ რი",
+    "ka": "თევზსა და ბრინჯს ვიღებთ."
+   },
+   {
+    "fr": "Tu veux de l'eau ou du jus ?",
+    "pron": "ტიუ ვე დე ლო უ დიუ ჟიუ",
+    "ka": "წყალი გინდა თუ წვენი?"
+   },
+   {
+    "fr": "Elle prend une salade et un yaourt.",
+    "pron": "ელ პრა(ნ) იუნ სა-ლად ე ე(ნ) ია-ურთ",
+    "ka": "ის სალათსა და იოგურტს იღებს."
+   },
+   {
+    "fr": "On voudrait du thé, s'il vous plaît.",
+    "pron": "ო(ნ) ვუ-დრე დიუ ტე სილ ვუ პლე",
+    "ka": "ჩაი გვინდა, თუ შეიძლება."
+   },
+   {
+    "fr": "Je vais boire un verre d'eau.",
+    "pron": "ჟე ვე ბუარ ე(ნ) ვერ დო",
+    "ka": "ერთ ჭიქა წყალს დავლევ."
+   },
+   {
+    "fr": "Elle veut un dessert, s'il vous plaît.",
+    "pron": "ელ ვე ე(ნ) დე-სერ სილ ვუ პლე",
+    "ka": "მას დესერტი უნდა, თუ შეიძლება."
+   },
+   {
+    "fr": "J'aimerais encore du pain.",
+    "pron": "ჟე-მე-რე ა(ნ)-კორ დიუ პე(ნ)",
+    "ka": "კიდევ პური მინდა."
+   },
+   {
+    "fr": "Je suis allergique aux noix.",
+    "pron": "ჟე სიუი ა-ლერ-ჟიკ ო ნუა",
+    "ka": "თხილზე ალერგია მაქვს."
+   },
+   {
+    "fr": "Merci beaucoup, chef, c'est délicieux !",
+    "pron": "მერ-სი ბო-კუ შეფ სე დე-ლი-სიე",
+    "ka": "დიდი მადლობა, შეფო, ძალიან გემრიელია!"
+   },
+   {
+    "fr": "J'aime beaucoup le fromage.",
+    "pron": "ჟემ ბო-კუ ლე ფრო-მაჟ",
+    "ka": "ძალიან მიყვარს ყველი."
+   },
+   {
+    "fr": "Je n'aime pas le poisson.",
+    "pron": "ჟე ნემ პა ლე პუა-სო(ნ)",
+    "ka": "თევზი არ მიყვარს."
+   },
+   {
+    "fr": "Elle adore les fruits frais.",
+    "pron": "ელ ა-დორ ლე ფრიუი ფრე",
+    "ka": "მას ძალიან უყვარს ახალი ხილი."
+   },
+   {
+    "fr": "Il déteste les oignons.",
+    "pron": "ილ დე-ტესტ ლე-ზო-ნიო(ნ)",
+    "ka": "მას ხახვი სძულს."
+   },
+   {
+    "fr": "Je ne mange jamais de viande.",
+    "pron": "ჟე ნე მა(ნ)ჟ ჟა-მე დე ვია(ნ)დ",
+    "ka": "ხორცს არასდროს ვჭამ."
+   },
+   {
+    "fr": "Nous aimons cuisiner ensemble.",
+    "pron": "ნუ-ზე-მო(ნ) კიუი-ზი-ნე ა(ნ)-სა(ნ)ბლ",
+    "ka": "ერთად საჭმლის მომზადება გვიყვარს."
+   },
+   {
+    "fr": "C'est délicieux !",
+    "pron": "სე დე-ლი-სიე",
+    "ka": "ეს ძალიან გემრიელია!"
+   },
+   {
+    "fr": "J'ai besoin de lait et d'œufs.",
+    "pron": "ჟე ბე-ზუე(ნ) დე ლე ე დე",
+    "ka": "რძე და კვერცხი მჭირდება."
+   },
+   {
+    "fr": "Nous allons au marché demain.",
+    "pron": "ნუ-ზა-ლო(ნ) ო მარ-შე დე-მე(ნ)",
+    "ka": "ხვალ ბაზარში წავალთ."
+   },
+   {
+    "fr": "Elle va acheter du pain frais.",
+    "pron": "ელ ვა ა-შე-ტე დიუ პე(ნ) ფრე",
+    "ka": "ის ახალ პურს იყიდის."
+   },
+   {
+    "fr": "Qu'est-ce que tu veux manger ?",
+    "pron": "კეს კე ტიუ ვე მა(ნ)-ჟე",
+    "ka": "რისი ჭამა გინდა?"
+   }
+  ]
+ },
+ {
+  "id": "a1s-class-help",
+  "level": "a1",
+  "title": "A1 · გაკვეთილი და დახმარება",
+  "items": [
+   {
+    "fr": "Pouvez-vous répéter, s'il vous plaît ?",
+    "pron": "პუ-ვე ვუ რე-პე-ტე სილ ვუ პლე",
+    "ka": "შეგიძლიათ გაიმეოროთ, თუ შეიძლება?"
+   },
+   {
+    "fr": "Vous pouvez parler plus lentement ?",
+    "pron": "ვუ პუ-ვე პარ-ლე პლიუ ლა(ნ)ტ-მა(ნ)",
+    "ka": "შეგიძლიათ უფრო ნელა ისაუბროთ?"
+   },
+   {
+    "fr": "Je ne comprends pas.",
+    "pron": "ჟე ნე კო(ნ)-პრა(ნ) პა",
+    "ka": "ვერ ვიგებ."
+   },
+   {
+    "fr": "Je suis perdu.",
+    "pron": "ჟე სუი პერ-დიუ",
+    "ka": "დავიბენი."
+   },
+   {
+    "fr": "Comment dit-on ce mot en français ?",
+    "pron": "კო-მა(ნ) დი-ტო(ნ) სე მო ა(ნ) ფრა(ნ)-სე",
+    "ka": "ეს სიტყვა ფრანგულად როგორ ითქმის?"
+   },
+   {
+    "fr": "Comment ça s'écrit ?",
+    "pron": "კო-მა(ნ) სა სე-კრი",
+    "ka": "ეს როგორ იწერება?"
+   },
+   {
+    "fr": "Je vais faire mes devoirs ce soir.",
+    "pron": "ჟე ვე ფერ მე დე-ვუარ სე სუარ",
+    "ka": "ამ საღამოს საშინაო დავალებას გავაკეთებ."
+   },
+   {
+    "fr": "Nous avons des devoirs pour demain.",
+    "pron": "ნუ-ზა-ვო(ნ) დე დე-ვუარ პურ დე-მე(ნ)",
+    "ka": "ხვალისთვის საშინაო დავალება გვაქვს."
+   },
+   {
+    "fr": "Je peux aller aux toilettes ?",
+    "pron": "ჟე პე ა-ლე ო ტუა-ლეტ",
+    "ka": "შეიძლება ტუალეტში წავიდე?"
+   },
+   {
+    "fr": "Je voudrais poser une question.",
+    "pron": "ჟე ვუ-დრე პო-ზე იუნ კეს-ტიო(ნ)",
+    "ka": "ერთი კითხვის დასმა მინდა."
+   },
+   {
+    "fr": "Pardon, je n'ai pas compris.",
+    "pron": "პარ-დო(ნ) ჟე ნე პა კო(ნ)-პრი",
+    "ka": "ბოდიში, ვერ გავიგე."
+   },
+   {
+    "fr": "Qu'est-ce que ça veut dire ?",
+    "pron": "კეს კე სა ვე დირ",
+    "ka": "რას ნიშნავს ეს?"
+   },
+   {
+    "fr": "Je ne sais pas la réponse.",
+    "pron": "ჟე ნე სე პა ლა რე-პო(ნ)ს",
+    "ka": "პასუხი არ ვიცი."
+   },
+   {
+    "fr": "Pouvez-vous m'aider, s'il vous plaît ?",
+    "pron": "პუ-ვე ვუ მე-დე სილ ვუ პლე",
+    "ka": "შეგიძლიათ დამეხმაროთ, თუ შეიძლება?"
+   },
+   {
+    "fr": "Excusez-moi, je suis en retard.",
+    "pron": "ექს-კიუ-ზე მუა ჟე სიუი ა(ნ) რე-ტარ",
+    "ka": "ბოდიში, დავაგვიანე."
+   },
+   {
+    "fr": "Excusez-moi, vous pouvez m'aider, s'il vous plaît ?",
+    "pron": "ექს-კიუ-ზე-მუა ვუ პუ-ვე მე-დე სილ ვუ პლე",
+    "ka": "უკაცრავად, შეგიძლიათ დამეხმაროთ, თუ შეიძლება?"
+   },
+   {
+    "fr": "On a besoin d'aide, s'il vous plaît.",
+    "pron": "ო(ნ)-ნა ბე-ზუე(ნ) დედ სილ ვუ პლე",
+    "ka": "დახმარება გვჭირდება, თუ შეიძლება."
+   },
+   {
+    "fr": "Tu peux m'aider, s'il te plaît ?",
+    "pron": "ტიუ პე მე-დე სილ ტე პლე",
+    "ka": "შეგიძლია დამეხმარო, თუ შეიძლება?"
+   },
+   {
+    "fr": "Je peux vous aider ?",
+    "pron": "ჟე პე ვუ-ზე-დე",
+    "ka": "შემიძლია, დაგეხმაროთ?"
+   },
+   {
+    "fr": "Merci beaucoup pour votre aide.",
+    "pron": "მერ-სი ბო-კუ პურ ვოტრ ედ",
+    "ka": "დიდი მადლობა თქვენი დახმარებისთვის."
+   },
+   {
+    "fr": "Pardon, je cherche la sortie.",
+    "pron": "პარ-დო(ნ) ჟე შერშ ლა სორ-ტი",
+    "ka": "უკაცრავად, გასასვლელს ვეძებ."
+   },
+   {
+    "fr": "De rien, avec plaisir.",
+    "pron": "დე რიე(ნ) ა-ვეკ პლე-ზირ",
+    "ka": "არაფრის, სიამოვნებით."
+   },
+   {
+    "fr": "J'ai besoin d'aide, s'il vous plaît.",
+    "pron": "ჟე ბე-ზუე(ნ) დედ სილ ვუ პლე",
+    "ka": "დახმარება მჭირდება, თუ შეიძლება."
+   },
+   {
+    "fr": "Je voudrais de l'eau, s'il vous plaît.",
+    "pron": "ჟე ვუ-დრე დე ლო სილ ვუ პლე",
+    "ka": "წყალი მინდა, თუ შეიძლება."
+   },
+   {
+    "fr": "Excuse-moi, où sont les toilettes, s'il te plaît ?",
+    "pron": "ექ-სკიუზ-მუა უ სო(ნ) ლე ტუა-ლეტ სილ ტე პლე",
+    "ka": "უკაცრავად, სად არის ტუალეტი, გთხოვ?"
+   }
+  ]
+ },
+ {
+  "id": "a1s-city",
+  "level": "a1",
+  "title": "A1 · ქალაქი და ტრანსპორტი",
+  "items": [
+   {
+    "fr": "Où est la gare, s'il vous plaît ?",
+    "pron": "უ ე ლა გარ სილ ვუ პლე",
+    "ka": "სად არის სადგური, თუ შეიძლება?"
+   },
+   {
+    "fr": "Où sont les toilettes ?",
+    "pron": "უ სო(ნ) ლე ტუა-ლეტ",
+    "ka": "საპირფარეშო სად არის?"
+   },
+   {
+    "fr": "Je cherche la poste.",
+    "pron": "ჟე შერშ ლა პოსტ",
+    "ka": "ფოსტას ვეძებ."
+   },
+   {
+    "fr": "Nous cherchons une pharmacie près d'ici.",
+    "pron": "ნუ შერ-შო(ნ) იუნ ფარ-მა-სი პრე დი-სი",
+    "ka": "აქ ახლოს აფთიაქს ვეძებთ."
+   },
+   {
+    "fr": "Je voudrais aller au centre-ville.",
+    "pron": "ჟე ვუ-დრე ა-ლე ო სა(ნ)ტრ-ვილ",
+    "ka": "ქალაქის ცენტრში წასვლა მინდა."
+   },
+   {
+    "fr": "C'est près d'ici ?",
+    "pron": "სე პრე დი-სი",
+    "ka": "აქედან ახლოსაა?"
+   },
+   {
+    "fr": "Ce n'est pas loin.",
+    "pron": "სე ნე პა ლუე(ნ)",
+    "ka": "შორს არ არის."
+   },
+   {
+    "fr": "C'est à cinq minutes d'ici.",
+    "pron": "სე-ტა სე(ნ)კ მი-ნიუტ დი-სი",
+    "ka": "აქედან ხუთი წუთის გზაა."
+   },
+   {
+    "fr": "Le musée est à côté de la gare.",
+    "pron": "ლე მიუ-ზე ე-ტა კო-ტე დე ლა გარ",
+    "ka": "მუზეუმი სადგურის გვერდითაა."
+   },
+   {
+    "fr": "La poste est devant l'école.",
+    "pron": "ლა პოსტ ე დე-ვა(ნ) ლე-კოლ",
+    "ka": "ფოსტა სკოლის წინ არის."
+   },
+   {
+    "fr": "Le magasin est en face de la banque.",
+    "pron": "ლე მა-გა-ზე(ნ) ე-თა(ნ) ფას დე ლა ბა(ნ)კ",
+    "ka": "მაღაზია ბანკის მოპირდაპირე მხარეს არის."
+   },
+   {
+    "fr": "Tu tournes à gauche au carrefour.",
+    "pron": "ტიუ ტურნ ა გოშ ო კარ-ფურ",
+    "ka": "გზაჯვარედინზე მარცხნივ უხვევ."
+   },
+   {
+    "fr": "Il tourne à droite après le pont.",
+    "pron": "ილ ტურნ ა დრუატ აპ-რე ლე პო(ნ)",
+    "ka": "ის ხიდის შემდეგ მარჯვნივ უხვევს."
+   },
+   {
+    "fr": "Nous allons tout droit.",
+    "pron": "ნუ-ზა-ლო(ნ) ტუ დრუა",
+    "ka": "პირდაპირ მივდივართ."
+   },
+   {
+    "fr": "Allez tout droit jusqu'à la place.",
+    "pron": "ა-ლე ტუ დრუა ჟიუს-კა ლა პლას",
+    "ka": "პირდაპირ იარეთ მოედნამდე."
+   },
+   {
+    "fr": "Tournez à droite après le pont.",
+    "pron": "ტურ-ნე ა დრუატ ა-პრე ლე პო(ნ)",
+    "ka": "ხიდის შემდეგ მარჯვნივ მოუხვიეთ."
+   },
+   {
+    "fr": "Je voudrais un billet pour Paris, s'il vous plaît.",
+    "pron": "ჟე ვუ-დრე ე(ნ) ბი-იე პურ პა-რი სილ ვუ პლე",
+    "ka": "პარიზის ბილეთი მინდა, თუ შეიძლება."
+   },
+   {
+    "fr": "On prend le bus à huit heures.",
+    "pron": "ო(ნ) პრა(ნ) ლე ბიუს ა უი-ტერ",
+    "ka": "რვა საათზე ავტობუსით მივდივართ."
+   },
+   {
+    "fr": "Je vais prendre le train demain matin.",
+    "pron": "ჟე ვე პრა(ნ)დრ ლე ტრე(ნ) დე-მე(ნ) მა-ტე(ნ)",
+    "ka": "ხვალ დილით მატარებლით წავალ."
+   },
+   {
+    "fr": "Le train part à quelle heure ?",
+    "pron": "ლე ტრე(ნ) პარ ა კე-ლერ",
+    "ka": "რომელ საათზე გადის მატარებელი?"
+   },
+   {
+    "fr": "Je descends à la prochaine station.",
+    "pron": "ჟე დე-სა(ნ) ა ლა პრო-შენ სტა-სიო(ნ)",
+    "ka": "მომდევნო სადგურზე ჩამოვდივარ."
+   },
+   {
+    "fr": "Le train a dix minutes de retard.",
+    "pron": "ლე ტრე(ნ) ა დი მი-ნიუტ დე რე-ტარ",
+    "ka": "მატარებელი ათი წუთით აგვიანებს."
+   },
+   {
+    "fr": "Combien coûte un aller simple pour Lyon ?",
+    "pron": "კო(ნ)-ბიე(ნ) კუტ ე-ნა-ლე სე(ნ)პლ პურ ლიო(ნ)",
+    "ka": "რამდენი ღირს ლიონამდე მხოლოდ წასვლის ბილეთი?"
+   },
+   {
+    "fr": "On peut payer par carte ?",
+    "pron": "ო(ნ) პე პე-იე პარ კარტ",
+    "ka": "ბარათით გადახდა შეიძლება?"
+   },
+   {
+    "fr": "Est-ce que cette place est libre ?",
+    "pron": "ეს-კე სეტ პლას ე ლიბრ",
+    "ka": "ეს ადგილი თავისუფალია?"
+   }
+  ]
+ },
+ {
+  "id": "a1s-shopping",
+  "level": "a1",
+  "title": "A1 · მაღაზია და ფასი",
+  "items": [
+   {
+    "fr": "Je cherche un pantalon noir.",
+    "pron": "ჟე შერშ ე(ნ) პა(ნ)-ტა-ლო(ნ) ნუარ",
+    "ka": "შავ შარვალს ვეძებ."
+   },
+   {
+    "fr": "Nous cherchons des chaussures pour elle.",
+    "pron": "ნუ შერ-შო(ნ) დე შო-სიურ პურ ელ",
+    "ka": "მისთვის ფეხსაცმელს ვეძებთ."
+   },
+   {
+    "fr": "Il cherche une chemise bleue.",
+    "pron": "ილ შერშ იუნ შე-მიზ ბლე",
+    "ka": "ის ლურჯ პერანგს ეძებს."
+   },
+   {
+    "fr": "Elle veut des chaussures rouges.",
+    "pron": "ელ ვე დე შო-სიურ რუჟ",
+    "ka": "მას წითელი ფეხსაცმელი უნდა."
+   },
+   {
+    "fr": "Combien coûte cette veste ?",
+    "pron": "კო(ნ)-ბიე(ნ) კუტ სეტ ვესტ",
+    "ka": "რა ღირს ეს ქურთუკი?"
+   },
+   {
+    "fr": "Quel est le prix de ce sac ?",
+    "pron": "კელ ე ლე პრი დე სე საკ",
+    "ka": "რა ღირს ეს ჩანთა?"
+   },
+   {
+    "fr": "C'est trop cher pour moi.",
+    "pron": "სე ტრო შერ პურ მუა",
+    "ka": "ეს ჩემთვის ძალიან ძვირია."
+   },
+   {
+    "fr": "Je voudrais quelque chose de moins cher.",
+    "pron": "ჟე ვუ-დრე კელ-კე შოზ დე მუე(ნ) შერ",
+    "ka": "უფრო იაფი რამე მინდა."
+   },
+   {
+    "fr": "Cette taille est trop petite.",
+    "pron": "სეტ ტაი ე ტრო პე-ტიტ",
+    "ka": "ეს ზომა ძალიან პატარაა."
+   },
+   {
+    "fr": "Je ne trouve pas ma taille.",
+    "pron": "ჟე ნე ტრუვ პა მა ტაი",
+    "ka": "ჩემს ზომას ვერ ვპოულობ."
+   },
+   {
+    "fr": "Je voudrais essayer cette robe.",
+    "pron": "ჟე ვუ-დრე ე-სე-იე სეტ რობ",
+    "ka": "ამ კაბის მოსინჯვა მინდა."
+   },
+   {
+    "fr": "Elle essaie le manteau gris.",
+    "pron": "ელ ე-სე ლე მა(ნ)-ტო გრი",
+    "ka": "ის ნაცრისფერ პალტოს ისინჯავს."
+   },
+   {
+    "fr": "Je préfère la couleur verte.",
+    "pron": "ჟე პრე-ფერ ლა კუ-ლერ ვერტ",
+    "ka": "მწვანე ფერს ვამჯობინებ."
+   },
+   {
+    "fr": "On a besoin d'un sac plus grand.",
+    "pron": "ო(ნ)-ნა ბე-ზუე(ნ) დე(ნ) საკ პლიუ გრა(ნ)",
+    "ka": "უფრო დიდი ჩანთა გვჭირდება."
+   },
+   {
+    "fr": "Nous voulons voir les soldes.",
+    "pron": "ნუ ვუ-ლო(ნ) ვუარ ლე სოლდ",
+    "ka": "ფასდაკლებების ნახვა გვინდა."
+   },
+   {
+    "fr": "Je vais prendre la robe rouge.",
+    "pron": "ჟე ვე პრა(ნ)დრ ლა რობ რუჟ",
+    "ka": "წითელ კაბას ავიღებ."
+   },
+   {
+    "fr": "Il va acheter une veste noire.",
+    "pron": "ილ ვა აშ-ტე იუნ ვესტ ნუარ",
+    "ka": "ის შავ ქურთუკს იყიდის."
+   },
+   {
+    "fr": "Nous allons payer par carte.",
+    "pron": "ნუ-ზა-ლო(ნ) პე-იე პარ კარტ",
+    "ka": "ბარათით გადავიხდით."
+   },
+   {
+    "fr": "Je vais payer en espèces.",
+    "pron": "ჟე ვე პე-იე ა(ნ)-ნეს-პეს",
+    "ka": "ნაღდი ფულით გადავიხდი."
+   },
+   {
+    "fr": "On va payer à la caisse.",
+    "pron": "ო(ნ) ვა პე-იე ა ლა კეს",
+    "ka": "სალაროსთან გადავიხდით."
+   },
+   {
+    "fr": "Excusez-moi, combien coûte ce pantalon ?",
+    "pron": "ექს-კიუ-ზე-მუა კო(ნ)-ბიე(ნ) კუტ სე პა(ნ)-ტა-ლო(ნ)",
+    "ka": "უკაცრავად, რა ღირს ეს შარვალი?"
+   },
+   {
+    "fr": "Vous avez ce modèle en taille M ?",
+    "pron": "ვუ-ზა-ვე სე მო-დელ ა(ნ) ტაი ემ",
+    "ka": "ეს მოდელი M ზომაში გაქვთ?"
+   },
+   {
+    "fr": "Quelle couleur préférez-vous ?",
+    "pron": "კელ კუ-ლერ პრე-ფე-რე-ვუ",
+    "ka": "რომელ ფერს ამჯობინებთ?"
+   },
+   {
+    "fr": "Je voudrais la même chose en noir.",
+    "pron": "ჟე ვუ-დრე ლა მემ შოზ ა(ნ) ნუარ",
+    "ka": "იგივე მინდა შავ ფერში."
+   },
+   {
+    "fr": "Où sont les cabines d'essayage ?",
+    "pron": "უ სო(ნ) ლე კა-ბინ დე-სე-იაჟ",
+    "ka": "მოსაზომი კაბინები სად არის?"
+   }
+  ]
+ },
+ {
+  "id": "a1s-health",
+  "level": "a1",
+  "title": "A1 · ჯანმრთელობა",
+  "items": [
+   {
+    "fr": "Je me sens mal aujourd'hui.",
+    "pron": "ჟე მე სა(ნ) მალ ო-ჟურ-დუი",
+    "ka": "დღეს თავს ცუდად ვგრძნობ."
+   },
+   {
+    "fr": "Elle a de la fièvre.",
+    "pron": "ელ ა დე ლა ფიევრ",
+    "ka": "მას სიცხე აქვს."
+   },
+   {
+    "fr": "J'ai mal à la tête.",
+    "pron": "ჟე მალ ა ლა ტეტ",
+    "ka": "თავი მტკივა."
+   },
+   {
+    "fr": "Tu as l'air malade.",
+    "pron": "ტიუ ა ლერ მა-ლად",
+    "ka": "ცუდად გამოიყურები."
+   },
+   {
+    "fr": "J'ai mal au ventre.",
+    "pron": "ჟე მალ ო ვა(ნ)ტრ",
+    "ka": "მუცელი მტკივა."
+   },
+   {
+    "fr": "Il a un rhume.",
+    "pron": "ილ ა ე(ნ) რიუმ",
+    "ka": "მას სურდო აქვს."
+   },
+   {
+    "fr": "Je suis fatigué et malade.",
+    "pron": "ჟე სუი ფა-ტი-გე ე მა-ლად",
+    "ka": "დაღლილი და ავად ვარ."
+   },
+   {
+    "fr": "Il tousse beaucoup.",
+    "pron": "ილ ტუს ბო-კუ",
+    "ka": "ის ბევრს ახველებს."
+   },
+   {
+    "fr": "Je vais voir le médecin.",
+    "pron": "ჟე ვე ვუარ ლე მედ-სე(ნ)",
+    "ka": "ექიმთან წავალ."
+   },
+   {
+    "fr": "On va appeler l'infirmière.",
+    "pron": "ო(ნ) ვა ა-პლე ლე(ნ)-ფირ-მიერ",
+    "ka": "ექთანს დავურეკავთ."
+   },
+   {
+    "fr": "Nous allons à la pharmacie.",
+    "pron": "ნუ-ზა-ლო(ნ) ა ლა ფარ-მა-სი",
+    "ka": "აფთიაქში მივდივართ."
+   },
+   {
+    "fr": "On a besoin d'un médicament.",
+    "pron": "ო(ნ)-ნა ბე-ზუე(ნ) დე(ნ) მე-დი-კა-მა(ნ)",
+    "ka": "წამალი გვჭირდება."
+   },
+   {
+    "fr": "Elle doit prendre un médicament.",
+    "pron": "ელ დუა პრა(ნ)დრ ე(ნ) მე-დი-კა-მა(ნ)",
+    "ka": "მან წამალი უნდა მიიღოს."
+   },
+   {
+    "fr": "Je vais rester au lit.",
+    "pron": "ჟე ვე რეს-ტე ო ლი",
+    "ka": "ლოგინში დავრჩები."
+   },
+   {
+    "fr": "On va se reposer à la maison.",
+    "pron": "ო(ნ) ვა სე რე-პო-ზე ა ლა მე-ზო(ნ)",
+    "ka": "სახლში დავისვენებთ."
+   },
+   {
+    "fr": "Tu dois boire beaucoup d'eau.",
+    "pron": "ტიუ დუა ბუარ ბო-კუ დო",
+    "ka": "ბევრი წყალი უნდა დალიო."
+   },
+   {
+    "fr": "Je vais mieux aujourd'hui.",
+    "pron": "ჟე ვე მიე ო-ჟურ-დუი",
+    "ka": "დღეს უკეთ ვარ."
+   },
+   {
+    "fr": "Comment tu te sens ?",
+    "pron": "კო-მა(ნ) ტიუ ტე სა(ნ)",
+    "ka": "როგორ გრძნობ თავს?"
+   },
+   {
+    "fr": "Je ne me sens pas bien.",
+    "pron": "ჟე ნე მე სა(ნ) პა ბიე(ნ)",
+    "ka": "თავს კარგად ვერ ვგრძნობ."
+   },
+   {
+    "fr": "Avez-vous de la fièvre ?",
+    "pron": "ა-ვე ვუ დე ლა ფი-ევრ",
+    "ka": "სიცხე გაქვთ?"
+   },
+   {
+    "fr": "On doit voir un médecin.",
+    "pron": "ო(ნ) დუა ვუარ ე(ნ) მედ-სე(ნ)",
+    "ka": "ექიმთან უნდა მივიდეთ."
+   },
+   {
+    "fr": "Pouvez-vous appeler un médecin, s'il vous plaît ?",
+    "pron": "პუ-ვე ვუ-ზა-პლე ე(ნ) მედ-სე(ნ) სილ ვუ პლე",
+    "ka": "შეგიძლიათ ექიმს დაურეკოთ, თუ შეიძლება?"
+   },
+   {
+    "fr": "Je voudrais un rendez-vous avec le médecin.",
+    "pron": "ჟე ვუ-დრე ე(ნ) რა(ნ)-დე-ვუ ა-ვეკ ლე მედ-სე(ნ)",
+    "ka": "ექიმთან ვიზიტის დაჯავშნა მინდა."
+   },
+   {
+    "fr": "Où est la pharmacie, s'il vous plaît ?",
+    "pron": "უ ე ლა ფარ-მა-სი სილ ვუ პლე",
+    "ka": "სად არის აფთიაქი, თუ შეიძლება?"
+   },
+   {
+    "fr": "Je n'ai pas d'ordonnance.",
+    "pron": "ჟე ნე პა დორ-დო-ნა(ნ)ს",
+    "ka": "რეცეპტი არ მაქვს."
+   }
+  ]
+ },
+ {
+  "id": "a1s-time",
+  "level": "a1",
+  "title": "A1 · დრო და ჩემი დღე",
+  "items": [
+   {
+    "fr": "Quelle heure est-il ?",
+    "pron": "ქელ ერ ეს-ტილ",
+    "ka": "ახლა რომელი საათია?"
+   },
+   {
+    "fr": "Il est sept heures.",
+    "pron": "ილ ე სე-ტერ",
+    "ka": "შვიდი საათია."
+   },
+   {
+    "fr": "À quelle heure commence le cours ?",
+    "pron": "ა ქელ ერ კო-მა(ნ)ს ლე კურ",
+    "ka": "გაკვეთილი რომელ საათზე იწყება?"
+   },
+   {
+    "fr": "Aujourd'hui, je suis libre.",
+    "pron": "ო-ჟურ-დიუი ჟე სიუი ლიბრ",
+    "ka": "დღეს თავისუფალი ვარ."
+   },
+   {
+    "fr": "Demain, nous allons à Paris.",
+    "pron": "დე-მე(ნ) ნუ-ზა-ლო(ნ) ა პა-რი",
+    "ka": "ხვალ პარიზში მივდივართ."
+   },
+   {
+    "fr": "J'ai un rendez-vous demain.",
+    "pron": "ჟე ე(ნ) რა(ნ)-დე-ვუ დე-მე(ნ)",
+    "ka": "ხვალ შეხვედრა მაქვს."
+   },
+   {
+    "fr": "Mon rendez-vous est à dix heures.",
+    "pron": "მო(ნ) რა(ნ)-დე-ვუ ეს-ტა დი-ზერ",
+    "ka": "ჩემი შეხვედრა ათ საათზეა."
+   },
+   {
+    "fr": "Tu es en retard.",
+    "pron": "ტიუ ე ა(ნ) რე-ტარ",
+    "ka": "აგვიანებ."
+   },
+   {
+    "fr": "Nous sommes en avance.",
+    "pron": "ნუ სომ ა(ნ) ა-ვა(ნ)ს",
+    "ka": "დროზე ადრე ვართ."
+   },
+   {
+    "fr": "Elle est toujours à l'heure.",
+    "pron": "ელ ე ტუ-ჟურ ა ლერ",
+    "ka": "ის ყოველთვის ზუსტად დროზე მოდის."
+   },
+   {
+    "fr": "Il est tard, je vais dormir.",
+    "pron": "ილ ე ტარ ჟე ვე დორ-მირ",
+    "ka": "გვიანია, დასაძინებლად მივდივარ."
+   },
+   {
+    "fr": "Je vais partir tôt demain matin.",
+    "pron": "ჟე ვე პარ-ტირ ტო დე-მე(ნ) მა-ტე(ნ)",
+    "ka": "ხვალ დილით ადრე წავალ."
+   },
+   {
+    "fr": "Nous devons partir maintenant.",
+    "pron": "ნუ დე-ვო(ნ) პარ-ტირ მე(ნ)-ტე-ნა(ნ)",
+    "ka": "ახლავე უნდა წავიდეთ."
+   },
+   {
+    "fr": "Elle arrive dans dix minutes.",
+    "pron": "ელ ა-რივ და(ნ) დი მი-ნიუიტ",
+    "ka": "ის ათ წუთში მოვა."
+   },
+   {
+    "fr": "Je me lève à six heures.",
+    "pron": "ჟე მე ლევ ა სი-ზერ",
+    "ka": "დილით ექვს საათზე ვდგები."
+   },
+   {
+    "fr": "On prend le petit déjeuner à sept heures.",
+    "pron": "ო(ნ) პრა(ნ) ლე პე-ტი დე-ჟე-ნე ა სე-ტერ",
+    "ka": "შვიდ საათზე ვსაუზმობთ."
+   },
+   {
+    "fr": "Nous avons cours de français le matin.",
+    "pron": "ნუ-ზა-ვო(ნ) კურ დე ფრა(ნ)-სე ლე მა-ტე(ნ)",
+    "ka": "დილით ფრანგული ენის გაკვეთილი გვაქვს."
+   },
+   {
+    "fr": "Nous mangeons à la cantine à midi.",
+    "pron": "ნუ მა(ნ)-ჟო(ნ) ა ლა კა(ნ)-ტინ ა მი-დი",
+    "ka": "თორმეტ საათზე სასადილოში ვსადილობთ."
+   },
+   {
+    "fr": "Je suis fatigué, je vais me reposer.",
+    "pron": "ჟე სუი ფა-ტი-გე ჟე ვე მე რე-პო-ზე",
+    "ka": "დავიღალე, დავისვენებ."
+   },
+   {
+    "fr": "On va se coucher tôt ce soir.",
+    "pron": "ო(ნ) ვა სე კუ-შე ტო სე სუარ",
+    "ka": "ამ საღამოს ადრე დავწვებით დასაძინებლად."
+   },
+   {
+    "fr": "Tu as bien dormi ?",
+    "pron": "ტიუ ა ბიე(ნ) დორ-მი",
+    "ka": "კარგად გეძინა?"
+   },
+   {
+    "fr": "Le petit déjeuner est à quelle heure ?",
+    "pron": "ლე პე-ტი დე-ჟე-ნე ე-ტა კელ ერ",
+    "ka": "საუზმე რომელ საათზეა?"
+   },
+   {
+    "fr": "On déjeune ensemble à la cantine.",
+    "pron": "ო(ნ) დე-ჟენ ა(ნ)-სა(ნ)ბლ ა ლა კა(ნ)-ტინ",
+    "ka": "სასადილოში ერთად ვსადილობთ."
+   },
+   {
+    "fr": "Je suis en retard, excusez-moi.",
+    "pron": "ჟე სიუი-ზა(ნ) რე-ტარ ეკს-კიუ-ზე მუა",
+    "ka": "დამაგვიანდა, მაპატიეთ."
+   },
+   {
+    "fr": "On se voit ce week-end ?",
+    "pron": "ო(ნ) სე ვუა სე უი-კენდ",
+    "ka": "ამ შაბათ-კვირას ვხვდებით?"
+   }
+  ]
+ }
+];
+
 var AUDIO_PACKS = {
+  "a1-l-hello": "assets/audio/a1-l-hello.m4a",
+  "a1-l-numbers": "assets/audio/a1-l-numbers.m4a",
+  "a1-l-family": "assets/audio/a1-l-family.m4a",
+  "a1-l-home": "assets/audio/a1-l-home.m4a",
+  "a1-l-food": "assets/audio/a1-l-food.m4a",
+  "a1-d-hello": "assets/audio/a1-d-hello.m4a",
+  "a1-d-cafe": "assets/audio/a1-d-cafe.m4a",
+  "a1-d-bakery": "assets/audio/a1-d-bakery.m4a",
+  "a1-d-directions": "assets/audio/a1-d-directions.m4a",
+  "a1-d-shop": "assets/audio/a1-d-shop.m4a",
+  "a1-d-doctor": "assets/audio/a1-d-doctor.m4a",
+  "a1-d-phone": "assets/audio/a1-d-phone.m4a",
+  "a1-d-class": "assets/audio/a1-d-class.m4a",
+  "generic-names": "assets/audio/generic-names.m4a",
   "d-admin": "assets/audio/d-admin.m4a",
   "d-bus": "assets/audio/d-bus.m4a",
   "d-canteen": "assets/audio/d-canteen.m4a",
@@ -11861,11 +14789,97 @@ var AUDIO_PACKS = {
 
 /** French text -> [pack id, start seconds, end seconds] */
 var AUDIO_SEGMENTS = {
+  "Merci beaucoup !": ["a1-l-hello", 0.0, 0.84],
+  "Mon numéro est le zéro six, douze, trente-quatre.": ["a1-l-numbers", 0.0, 3.16],
+  "Voici mon frère.": ["a1-l-family", 0.0, 1.28],
+  "Voici ma sœur.": ["a1-l-family", 1.72, 3.08],
+  "Voici mes parents.": ["a1-l-family", 3.52, 4.84],
+  "C'est ma famille.": ["a1-l-family", 5.28, 6.8],
+  "Il y a une cuisine.": ["a1-l-home", 0.0, 1.4],
+  "La chambre est petite.": ["a1-l-home", 1.84, 3.68],
+  "Le livre est sur la table.": ["a1-l-home", 4.12, 5.84],
+  "Le sac est sous la chaise.": ["a1-l-home", 6.28, 8.24],
+  "Le chat est dans la cuisine.": ["a1-l-home", 8.68, 10.48],
+  "La clé est dans mon sac.": ["a1-l-home", 10.92, 12.92],
+  "Un thé, s'il vous plaît.": ["a1-l-food", 0.0, 1.4],
+  "L'addition, s'il vous plaît.": ["a1-l-food", 1.84, 3.36],
+  "Bonjour Anna, moi c'est Léo.": ["a1-d-hello", 0.0, 2.0],
+  "Enchantée, Léo. Tu viens d'où ?": ["a1-d-hello", 2.44, 4.2],
+  "Je viens de France. Et toi ?": ["a1-d-hello", 4.64, 6.68],
+  "Je viens de Géorgie. J'habite à Tbilissi.": ["a1-d-hello", 7.12, 9.72],
+  "Tu parles français ?": ["a1-d-hello", 10.16, 11.6],
+  "Un peu. J'apprends le français.": ["a1-d-hello", 12.04, 14.0],
+  "Très bien ! Bonne journée !": ["a1-d-hello", 14.44, 15.92],
+  "Tu viens d'où ?": ["a1-d-hello", 16.36, 17.28],
+  "J'apprends le français.": ["a1-d-hello", 17.72, 19.04],
+  "Bonjour, vous désirez ?": ["a1-d-cafe", 0.0, 1.6],
+  "Bonjour, je voudrais un café, s'il vous plaît.": ["a1-d-cafe", 2.04, 4.76],
+  "Avec du lait ?": ["a1-d-cafe", 5.2, 6.28],
+  "Non, merci. Un café sans lait.": ["a1-d-cafe", 6.72, 9.12],
+  "Vous voulez un croissant ?": ["a1-d-cafe", 9.56, 11.0],
+  "Oui, un croissant, s'il vous plaît.": ["a1-d-cafe", 11.44, 13.28],
+  "Voilà. Ça fait quatre euros.": ["a1-d-cafe", 13.72, 15.4],
+  "Merci beaucoup. Voici ma carte.": ["a1-d-cafe", 15.84, 17.88],
+  "Un café sans lait.": ["a1-d-cafe", 18.32, 19.72],
+  "Ça fait quatre euros.": ["a1-d-cafe", 20.16, 21.6],
+  "Voici ma carte.": ["a1-d-cafe", 22.04, 23.2],
+  "Bonjour, je voudrais une baguette, s'il vous plaît.": ["a1-d-bakery", 0.0, 2.88],
+  "Voilà. Autre chose ?": ["a1-d-bakery", 3.32, 4.76],
+  "Oui, deux croissants.": ["a1-d-bakery", 5.2, 6.68],
+  "Ça fait trois euros cinquante.": ["a1-d-bakery", 7.12, 9.04],
+  "Je peux payer par carte ?": ["a1-d-bakery", 9.48, 11.44],
+  "Bien sûr.": ["a1-d-bakery", 11.88, 12.48],
+  "Merci, bonne journée !": ["a1-d-bakery", 12.92, 14.0],
+  "Au revoir !": ["a1-d-bakery", 14.44, 15.12],
+  "Je voudrais une baguette, s'il vous plaît.": ["a1-d-bakery", 15.56, 17.76],
+  "Autre chose ?": ["a1-d-bakery", 18.2, 18.96],
+  "La gare est près d'ici.": ["a1-d-directions", 0.0, 1.88],
+  "C'est loin ?": ["a1-d-directions", 2.32, 3.36],
+  "Non, à cinq minutes. Allez tout droit.": ["a1-d-directions", 3.8, 6.28],
+  "Et après ?": ["a1-d-directions", 6.72, 7.8],
+  "Tournez à gauche après la banque.": ["a1-d-directions", 8.24, 10.32],
+  "Allez tout droit.": ["a1-d-directions", 10.76, 11.76],
+  "Bonjour, je cherche un pantalon noir.": ["a1-d-shop", 0.0, 2.68],
+  "Quelle taille ?": ["a1-d-shop", 3.12, 4.04],
+  "Taille M, s'il vous plaît.": ["a1-d-shop", 4.48, 6.04],
+  "Voilà. Vous voulez essayer ?": ["a1-d-shop", 6.48, 8.12],
+  "Oui, où sont les cabines d'essayage ?": ["a1-d-shop", 8.56, 10.76],
+  "Là-bas, à droite.": ["a1-d-shop", 11.2, 12.76],
+  "Il est parfait. Combien coûte-t-il ?": ["a1-d-shop", 13.2, 15.48],
+  "Trente euros.": ["a1-d-shop", 15.92, 16.64],
+  "Combien coûte-t-il ?": ["a1-d-shop", 17.08, 18.4],
+  "Vous avez de la fièvre ?": ["a1-d-doctor", 0.0, 1.48],
+  "Oui, un peu. J'ai mal à la tête.": ["a1-d-doctor", 1.92, 4.4],
+  "Vous toussez ?": ["a1-d-doctor", 4.84, 5.96],
+  "Oui, je tousse beaucoup.": ["a1-d-doctor", 6.4, 8.0],
+  "Reposez-vous et buvez beaucoup d'eau.": ["a1-d-doctor", 8.44, 10.56],
+  "Merci, docteur.": ["a1-d-doctor", 11.0, 11.88],
+  "Je tousse beaucoup.": ["a1-d-doctor", 12.32, 13.8],
+  "Allô, Léo ? C'est Anna.": ["a1-d-phone", 0.0, 1.64],
+  "Salut Anna ! Ça va ?": ["a1-d-phone", 2.08, 3.24],
+  "Ça va bien. On se voit demain ?": ["a1-d-phone", 3.68, 5.68],
+  "Oui, à quelle heure ?": ["a1-d-phone", 6.12, 7.76],
+  "À dix heures, devant la gare.": ["a1-d-phone", 8.2, 10.0],
+  "D'accord. À demain !": ["a1-d-phone", 10.44, 11.6],
+  "À demain, Léo !": ["a1-d-phone", 12.04, 12.76],
+  "À quelle heure ?": ["a1-d-phone", 13.2, 14.52],
+  "Bonjour ! Comment tu t'appelles ?": ["a1-d-class", 0.0, 2.0],
+  "Un peu. Pouvez-vous parler lentement ?": ["a1-d-class", 2.44, 6.32],
+  "Bien sûr. Bienvenue en classe !": ["a1-d-class", 6.76, 8.72],
+  "Pouvez-vous parler lentement ?": ["a1-d-class", 9.16, 11.4],
+  "Bienvenue en classe !": ["a1-d-class", 11.84, 13.48],
+  "Bonjour, je m'appelle Léo.": ["generic-names", 0.0, 1.8],
+  "Bonjour, je m'appelle Léo. Je viens de Géorgie.": ["generic-names", 2.24, 5.2],
+  "Enchantée, Léo. Voici votre chambre et votre emploi du temps.": ["generic-names", 5.64, 8.68],
+  "Salut Léo ! Ça va ? Qu'est-ce que tu fais ce week-end ?": ["generic-names", 9.12, 12.16],
+  "Voici ma carte. Je m'appelle Léo Martin.": ["generic-names", 12.6, 14.92],
+  "Allô, Léo ? C'est Karim. Tu m'entends ?": ["generic-names", 15.36, 17.6],
+  "Bonjour. Je m'appelle Léo, je viens de Géorgie et j'habite à Paris.": ["generic-names", 18.04, 22.2],
   "Aller simple ou aller-retour ?": ["d-bus", 3.184, 5.384],
   "Aller-retour, s'il vous plaît. C'est combien ?": ["d-bus", 5.484, 8.213],
   "Allez tout droit jusqu'à la place.": ["s-directions", 74.847, 76.93],
-  "Allô ! Oui, je t'entends, mais pas très bien.": ["d-phone", 2.764, 6.145],
-  "Allô, Nicolas ? C'est Karim. Tu m'entends ?": ["d-phone", 0.0, 2.664],
+  "Allô ! Oui, je t'entends, mais pas très bien.": ["d-phone", 0.0, 3.381],
+  "Allô, Léo ? C'est Karim. Tu m'entends ?": ["d-phone", 0.0, 2.664],
   "Allô, qui est à l'appareil ?": ["s-phone", 110.238, 112.135],
   "Attention, bois de l'eau et ne force pas trop.": ["d-sport", 14.095, 17.016],
   "Au printemps, il ne fait pas très froid.": ["s-weather", 78.423, 81.336],
@@ -11873,14 +14887,14 @@ var AUDIO_SEGMENTS = {
   "Au revoir, à bientôt !": ["s-greetings", 108.37, 109.929],
   "Aujourd'hui, il fait moins froid qu'hier.": ["l-adjectives", 13.076, 15.892],
   "Aujourd'hui, je suis libre.": ["s-time-plans", 5.246, 7.33],
-  "Avec plaisir !": ["d-friends-plans", 23.811, 24.876],
+  "Avec plaisir !": ["d-friends-plans", 22.642, 23.707],
   "Avez-vous de la fièvre ?": ["s-health", 63.179, 64.967],
   "Avez-vous déjà travaillé dans une entreprise ?": ["s-work", 73.195, 76.246],
   "Avez-vous rempli le formulaire ?": ["s-admin", 96.217, 98.656],
   "Avez-vous votre carte d'identité ?": ["s-admin", 78.798, 81.03],
   "Avez-vous vu la météo à la télé ?": ["s-weather", 128.236, 130.458],
   "Bien sûr ! Bon appétit !": ["d-canteen", 20.453, 22.252],
-  "Bienvenue !": ["d-first-day", 28.056, 28.856],
+  "Bienvenue !": ["d-first-day", 22.052, 22.852],
   "Bon appétit !": ["d-canteen", 27.197, 28.053],
   "Bon voyage !": ["d-bus", 25.059, 26.325],
   "Bonjour ! Bienvenue au centre. Comment vous appelez-vous ?": ["d-first-day", 0.0, 3.089],
@@ -11893,15 +14907,15 @@ var AUDIO_SEGMENTS = {
   "Bonjour, excusez-moi. Je ne me sens pas bien.": ["d-nurse", 0.0, 3.491],
   "Bonjour, j'ai un rendez-vous à dix heures.": ["d-admin", 0.0, 3.089],
   "Bonjour, je m'appelle Anna.": ["s-greetings", 0.0, 2.241],
-  "Bonjour, je m'appelle Nicolas.": ["l-intro", 0.0, 2.198],
-  "Bonjour, je m'appelle Nicolas. Je viens de Géorgie.": ["d-first-day", 3.189, 6.56],
+  "Bonjour, je m'appelle Léo.": ["l-intro", 0.0, 2.198],
+  "Bonjour, je m'appelle Léo. Je viens de Géorgie.": ["d-first-day", 3.189, 6.56],
   "Bonjour, un billet pour Alès, s'il vous plaît.": ["d-bus", 0.0, 3.084],
   "Bonjour. Je cherche un t-shirt, s'il vous plaît.": ["d-shop", 2.245, 5.455],
-  "Bonjour. Je m'appelle Nicolas, je viens de Géorgie et j'habite à Montpellier.": ["d-job-interview", 3.249, 8.616],
+  "Bonjour. Je m'appelle Léo, je viens de Géorgie et j'habite à Paris.": ["d-job-interview", 3.249, 8.616],
   "Bonjour. Qu'est-ce qu'il y a au menu, s'il vous plaît ?": ["d-canteen", 2.372, 5.363],
   "Bonjour. Qu'est-ce qui ne va pas ?": ["d-nurse", 3.591, 6.163],
-  "Bonjour. Votre nom, s'il vous plaît ? Et votre carte d'identité.": ["d-admin", 3.189, 7.377],
-  "Bonne idée ! On se voit dimanche alors.": ["d-friends-plans", 18.17, 20.878],
+  "Bonjour. Votre nom, s'il vous plaît ? Et votre carte d'identité.": ["d-admin", 3.489, 7.677],
+  "Bonne idée ! On se voit dimanche alors.": ["d-friends-plans", 16.401, 19.109],
   "Bonsoir, enchanté de vous rencontrer.": ["s-greetings", 4.097, 6.604],
   "C'est délicieux !": ["s-food-prefs", 22.256, 23.875],
   "C'est délicieux, merci beaucoup !": ["s-food-prefs", 76.298, 78.633],
@@ -11947,9 +14961,9 @@ var AUDIO_SEGMENTS = {
   "D'abord, je me lève à six heures et demie.": ["l-routine", 5.32, 8.453],
   "D'accord, à demain matin !": ["d-weather-talk", 18.283, 20.083],
   "D'accord. Est-ce que je peux m'entraîner aussi le soir ?": ["d-sport", 17.116, 20.548],
-  "D'accord. Et je signe ici ?": ["d-admin", 20.278, 22.534],
-  "D'accord. Ou envoie-moi un message.": ["d-phone", 8.657, 11.24],
-  "D'accord. Où se trouve la cantine, s'il vous plaît ?": ["d-first-day", 19.155, 22.135],
+  "D'accord. Et je signe ici ?": ["d-admin", 18.269, 20.525],
+  "D'accord. Ou envoie-moi un message.": ["d-phone", 6.493, 9.076],
+  "D'accord. Où se trouve la cantine, s'il vous plaît ?": ["d-first-day", 12.251, 15.231],
   "D'accord. Prenez ce médicament et reposez-vous aujourd'hui.": ["d-nurse", 15.673, 20.072],
   "D'où venez-vous ?": ["s-greetings", 63.481, 64.778],
   "De l'eau, merci. Est-ce que je peux avoir un peu plus de riz ?": ["d-canteen", 16.218, 20.353],
@@ -12061,14 +15075,14 @@ var AUDIO_SEGMENTS = {
   "Elle écoute de la musique tous les soirs.": ["s-sport", 67.33, 69.962],
   "Elle écrit un message à son frère.": ["s-phone", 45.221, 47.699],
   "En automne, les arbres sont jaunes.": ["s-weather", 54.637, 57.642],
-  "Enchanté !": ["l-intro", 4.116, 4.846],
+  "Enchanté !": ["l-intro", 2.118, 2.848],
   "Enchantée de faire votre connaissance.": ["s-greetings", 61.103, 63.381],
-  "Enchantée, Nicolas. Voici votre chambre et votre emploi du temps.": ["d-first-day", 6.66, 10.893],
+  "Enchantée, Léo. Voici votre chambre et votre emploi du temps.": ["d-first-day", 6.66, 10.893],
   "Encore un peu de riz, s'il vous plaît.": ["s-canteen", 95.22, 97.415],
   "Enfin, je me couche à vingt-deux heures.": ["l-routine", 19.615, 22.251],
   "Ensuite, je prends le petit-déjeuner à la cantine.": ["l-routine", 8.553, 11.94],
   "Environ une heure. Vous arrivez à quinze heures dix.": ["d-bus", 19.306, 22.383],
-  "Envoie-moi un message.": ["d-phone", 24.706, 26.224],
+  "Envoie-moi un message.": ["d-phone", 24.642, 26.16],
   "Est-ce qu'il va pleuvoir demain ?": ["s-weather", 68.072, 69.895],
   "Est-ce qu'il y a un train ce soir ?": ["s-transport", 75.285, 77.439],
   "Est-ce que cette place est libre ?": ["s-transport", 121.456, 123.83],
@@ -12083,7 +15097,7 @@ var AUDIO_SEGMENTS = {
   "Excusez-moi, ce bus va au centre-ville ?": ["s-transport", 103.792, 106.681],
   "Excusez-moi, combien coûte ce pantalon ?": ["s-shopping", 60.138, 63.312],
   "Excusez-moi, je n'ai pas de livre. Je suis nouveau.": ["d-classroom", 3.41, 6.778],
-  "Excusez-moi, je ne comprends pas cette question.": ["d-admin", 13.771, 16.523],
+  "Excusez-moi, je ne comprends pas cette question.": ["d-admin", 11.162, 13.914],
   "Excusez-moi, je suis en retard.": ["s-classroom", 95.073, 97.02],
   "Excusez-moi, où est la gare, s'il vous plaît ?": ["s-directions", 54.325, 57.466],
   "Excusez-moi, où se trouve la gare, s'il vous plaît ?": ["d-directions", 0.0, 3.007],
@@ -12095,7 +15109,7 @@ var AUDIO_SEGMENTS = {
   "Hier, j'ai appelé mes parents.": ["s-family", 99.371, 101.928],
   "Hier, j'ai travaillé toute la journée.": ["s-time-plans", 9.632, 11.97],
   "Hier, nous avons visité un musée.": ["s-time-plans", 97.146, 100.12],
-  "Ici, écrivez votre adresse et votre numéro de téléphone.": ["d-admin", 16.623, 20.178],
+  "Ici, écrivez votre adresse et votre numéro de téléphone.": ["d-admin", 14.314, 17.869],
   "Il a aidé une dame dans la rue.": ["s-help", 109.132, 111.439],
   "Il a besoin d'une photo d'identité.": ["s-admin", 19.507, 21.802],
   "Il a demandé le chemin à un policier.": ["s-directions", 95.844, 98.481],
@@ -12225,11 +15239,11 @@ var AUDIO_SEGMENTS = {
   "J'ai très faim.": ["s-canteen", 0.0, 1.419],
   "J'ai un frère et une sœur.": ["s-family", 0.0, 2.703],
   "J'ai un rendez-vous demain.": ["s-time-plans", 12.07, 14.125],
-  "J'ai un rendez-vous à dix heures.": ["d-admin", 25.943, 28.328],
+  "J'ai un rendez-vous à dix heures.": ["d-admin", 24.534, 26.919],
   "J'ai une question.": ["l-articles", 4.534, 6.132],
   "J'ai une sœur et deux frères.": ["s-family", 61.477, 63.987],
   "J'ai vingt ans.": ["s-greetings", 71.549, 72.812],
-  "J'ai vingt-cinq ans.": ["l-intro", 10.702, 12.205],
+  "J'ai vingt-cinq ans.": ["l-intro", 10.204, 11.707],
   "J'ai été malade hier.": ["s-feelings", 89.641, 92.233],
   "J'aime beaucoup ce restaurant.": ["s-feelings", 43.246, 45.184],
   "J'aime beaucoup la musique.": ["s-feelings", 79.55, 81.452],
@@ -12238,7 +15252,7 @@ var AUDIO_SEGMENTS = {
   "J'aime les carottes crues.": ["s-food-prefs", 115.726, 117.712],
   "J'aimerais encore du pain.": ["s-canteen", 39.561, 41.49],
   "J'espère réussir mon examen.": ["l-future", 14.957, 17.331],
-  "J'habite à Montpellier.": ["l-intro", 2.298, 4.016],
+  "J'habite à Montpellier.": ["l-intro", 0.0, 1.718],
   "J'habite à Tbilissi.": ["s-greetings", 14.415, 16.15],
   "J'écoute de la musique tous les soirs.": ["s-sport", 7.51, 9.985],
   "J'écris mon nom et mon prénom.": ["s-admin", 45.328, 47.674],
@@ -12329,7 +15343,7 @@ var AUDIO_SEGMENTS = {
   "Je ne comprends pas ce document.": ["s-admin", 101.418, 103.915],
   "Je ne comprends pas ce mot.": ["s-classroom", 68.427, 70.82],
   "Je ne comprends pas cet exercice.": ["s-epide-day", 88.025, 90.776],
-  "Je ne comprends pas cette question.": ["d-admin", 30.674, 32.875],
+  "Je ne comprends pas cette question.": ["d-admin", 29.865, 32.066],
   "Je ne comprends pas, pouvez-vous m'aider ?": ["s-greetings", 90.869, 93.52],
   "Je ne comprends pas, pouvez-vous m'expliquer ?": ["s-help", 84.765, 87.596],
   "Je ne comprends pas, pouvez-vous répéter, s'il vous plaît ?": ["s-help", 52.577, 55.879],
@@ -12388,7 +15402,7 @@ var AUDIO_SEGMENTS = {
   "Je suis d'accord avec toi.": ["s-feelings", 28.945, 30.945],
   "Je suis d'accord avec vous.": ["s-feelings", 70.257, 72.212],
   "Je suis devant le cinéma.": ["s-directions", 36.956, 38.876],
-  "Je suis disponible le week-end.": ["d-job-interview", 30.188, 32.503],
+  "Je suis disponible le week-end.": ["d-job-interview", 27.121, 29.436],
   "Je suis déçu par ce résultat.": ["s-feelings", 109.71, 112.452],
   "Je suis en retard pour la réunion.": ["s-work", 120.02, 122.543],
   "Je suis en retard, excusez-moi.": ["s-epide-day", 104.009, 106.274],
@@ -12402,21 +15416,21 @@ var AUDIO_SEGMENTS = {
   "Je suis perdu et je ne sais pas où aller.": ["s-help", 2.753, 5.331],
   "Je suis perdu, je ne sais pas où je suis.": ["s-help", 68.905, 71.711],
   "Je suis perdu.": ["s-classroom", 14.141, 15.907],
-  "Je suis sérieux et motivé.": ["d-job-interview", 27.806, 30.088],
+  "Je suis sérieux et motivé.": ["d-job-interview", 24.439, 26.721],
   "Je suis très content aujourd'hui.": ["s-feelings", 0.0, 2.029],
   "Je suis très fatigué.": ["l-adjectives", 20.144, 21.969],
   "Je suis très heureux.": ["s-feelings", 56.701, 58.439],
   "Je suis très proche de ma sœur.": ["s-family", 118.37, 120.45],
   "Je suis un peu inquiet pour demain.": ["s-feelings", 104.671, 107.383],
   "Je t'envoie un message.": ["s-phone", 2.1, 4.277],
-  "Je te rappelle dans cinq minutes, d'accord ?": ["d-phone", 6.245, 8.557],
-  "Je te rappelle dans cinq minutes.": ["d-phone", 22.38, 24.606],
+  "Je te rappelle dans cinq minutes, d'accord ?": ["d-phone", 3.781, 6.093],
+  "Je te rappelle dans cinq minutes.": ["d-phone", 22.016, 24.242],
   "Je travaille huit heures par jour.": ["s-work", 42.654, 44.853],
   "Je vais acheter ce médicament à la pharmacie.": ["s-health", 45.99, 49.075],
   "Je vais acheter un nouveau ballon.": ["s-sport", 55.496, 57.801],
   "Je vais annuler notre réunion de jeudi.": ["s-time-plans", 119.764, 122.881],
   "Je vais appeler ma mère ce soir.": ["s-family", 27.564, 30.155],
-  "Je vais bien, merci. Et vous ?": ["l-intro", 4.946, 6.994],
+  "Je vais bien, merci. Et vous ?": ["l-intro", 3.248, 5.296],
   "Je vais boire un verre d'eau.": ["s-canteen", 34.993, 36.966],
   "Je vais charger mon téléphone.": ["s-phone", 8.529, 10.458],
   "Je vais demander de l'aide à la formatrice.": ["s-epide-day", 28.149, 31.238],
@@ -12461,7 +15475,7 @@ var AUDIO_SEGMENTS = {
   "Je veux apprendre le français.": ["s-future", 0.0, 2.474],
   "Je veux ce poste.": ["s-work", 4.608, 6.206],
   "Je veux passer du temps avec mes amis.": ["s-family", 56.996, 59.751],
-  "Je viens avec Karim. Après le match, on mange ensemble ?": ["d-friends-plans", 14.978, 18.07],
+  "Je viens avec Karim. Après le match, on mange ensemble ?": ["d-friends-plans", 12.909, 16.001],
   "Je viens de Géorgie, mais j'habite à Paris.": ["s-greetings", 64.878, 67.79],
   "Je viens de Géorgie.": ["s-greetings", 12.517, 14.315],
   "Je voudrais aller au centre-ville.": ["s-directions", 14.053, 16.613],
@@ -12500,7 +15514,7 @@ var AUDIO_SEGMENTS = {
   "L'été dernier, nous sommes allés à la mer.": ["s-weather", 113.665, 116.803],
   "La banque est loin d'ici.": ["s-directions", 22.075, 24.03],
   "La boulangerie se trouve au coin de la rue.": ["s-directions", 124.236, 127.008],
-  "La cantine est à côté de la salle de sport, à gauche.": ["d-first-day", 22.235, 25.808],
+  "La cantine est à côté de la salle de sport, à gauche.": ["d-first-day", 15.631, 19.204],
   "La cantine est à côté de la salle de sport.": ["l-places-time", 6.367, 9.345],
   "La clé de la chambre est ici.": ["l-places-time", 4.039, 6.267],
   "La douche est libre maintenant.": ["s-room", 51.08, 53.274],
@@ -12518,7 +15532,7 @@ var AUDIO_SEGMENTS = {
   "Le café est devant le cinéma.": ["s-directions", 82.35, 85.007],
   "Le contrat commence le premier mai.": ["s-work", 23.798, 26.087],
   "Le cours commence à huit heures.": ["l-routine", 12.04, 14.267],
-  "Le cours commence à huit heures. Le petit-déjeuner est à sept heures.": ["d-first-day", 14.717, 19.055],
+  "Le cours commence à huit heures. Le petit-déjeuner est à sept heures.": ["d-first-day", 7.513, 11.851],
   "Le français est plus difficile que l'anglais.": ["l-adjectives", 10.151, 12.976],
   "Le magasin est en face de la banque.": ["s-directions", 34.124, 36.856],
   "Le magasin est à côté de la banque.": ["s-directions", 79.474, 82.25],
@@ -12546,18 +15560,18 @@ var AUDIO_SEGMENTS = {
   "Ma mère habite à Paris.": ["s-family", 2.803, 5.0],
   "Merci beaucoup pour votre aide !": ["d-directions", 16.867, 18.776],
   "Merci beaucoup pour votre aide.": ["s-help", 29.557, 31.448],
-  "Merci beaucoup pour votre temps. Au revoir !": ["d-job-interview", 25.222, 27.706],
+  "Merci beaucoup pour votre temps. Au revoir !": ["d-job-interview", 21.555, 24.039],
   "Merci beaucoup, c'est délicieux !": ["d-canteen", 22.352, 24.588],
   "Merci beaucoup, c'était très bon !": ["s-canteen", 82.328, 84.474],
   "Merci beaucoup, chef, c'est délicieux !": ["s-canteen", 51.678, 54.171],
-  "Merci beaucoup. À quelle heure commence le cours demain ?": ["d-first-day", 10.993, 14.617],
-  "Merci pour votre aide. Bonne journée !": ["d-first-day", 25.908, 27.956],
-  "Merci pour votre temps.": ["d-job-interview", 32.603, 33.931],
+  "Merci beaucoup. À quelle heure commence le cours demain ?": ["d-first-day", 3.489, 7.113],
+  "Merci pour votre aide. Bonne journée !": ["d-first-day", 19.604, 21.652],
+  "Merci pour votre temps.": ["d-job-interview", 29.836, 31.164],
   "Merci, vous m'avez aidé.": ["s-help", 118.511, 120.285],
   "Merci. Est-ce que je dois rester dans ma chambre ?": ["d-nurse", 20.172, 23.342],
   "Merci. Excusez-moi, je ne comprends pas ce mot.": ["d-classroom", 9.75, 13.239],
   "Merci. Le trajet dure combien de temps ?": ["d-bus", 16.617, 19.206],
-  "Merci. Vous devez remplir ce formulaire.": ["d-admin", 10.986, 13.671],
+  "Merci. Vous devez remplir ce formulaire.": ["d-admin", 8.077, 10.762],
   "Mes collègues sont très gentils.": ["s-work", 47.478, 49.796],
   "Mes enfants sont à l'école.": ["s-family", 47.422, 49.656],
   "Mes parents habitent à la campagne.": ["s-family", 65.943, 68.494],
@@ -12710,7 +15724,7 @@ var AUDIO_SEGMENTS = {
   "Nous voulons progresser ensemble.": ["s-future", 10.14, 12.483],
   "Nous voulons visiter Paris.": ["s-future", 17.29, 19.584],
   "Nous voulons voir les soldes.": ["s-shopping", 44.998, 47.179],
-  "OK. Au fait, tu as vu mon message hier ?": ["d-phone", 11.34, 14.72],
+  "OK. Au fait, tu as vu mon message hier ?": ["d-phone", 9.476, 12.856],
   "On a besoin d'aide, s'il vous plaît.": ["s-help", 11.747, 14.159],
   "On a besoin d'un médicament.": ["s-health", 27.692, 29.964],
   "On a besoin d'un sac plus grand.": ["s-shopping", 42.483, 44.898],
@@ -12738,7 +15752,7 @@ var AUDIO_SEGMENTS = {
   "On doit voir un médecin.": ["s-health", 69.487, 71.39],
   "On déjeune ensemble à la cantine.": ["s-epide-day", 93.283, 95.74],
   "On déteste la pluie.": ["s-feelings", 87.825, 89.541],
-  "On joue au foot ensemble dimanche ?": ["d-friends-plans", 6.445, 8.774],
+  "On joue au foot ensemble dimanche ?": ["d-friends-plans", 3.476, 5.805],
   "On joue aux cartes chez Léa.": ["s-sport", 27.771, 30.058],
   "On mange ensemble ?": ["l-present", 13.317, 14.954],
   "On n'est pas d'accord avec lui.": ["s-feelings", 72.312, 74.323],
@@ -12778,7 +15792,7 @@ var AUDIO_SEGMENTS = {
   "On se sent bien ici.": ["s-feelings", 66.031, 67.852],
   "On se voit ce week-end ?": ["s-time-plans", 77.475, 79.255],
   "On se voit demain.": ["l-present", 15.054, 16.195],
-  "On se voit dimanche.": ["d-friends-plans", 24.976, 26.651],
+  "On se voit dimanche.": ["d-friends-plans", 24.107, 25.782],
   "On travaille bien ensemble.": ["s-work", 49.896, 51.918],
   "On trouve ce livre intéressant.": ["s-feelings", 54.272, 56.601],
   "On va aller au bureau à midi.": ["s-admin", 10.137, 12.572],
@@ -12813,19 +15827,19 @@ var AUDIO_SEGMENTS = {
   "On y va !": ["l-present", 12.68, 13.217],
   "On éteint la lumière à vingt-deux heures.": ["s-epide-day", 133.399, 136.18],
   "On éteint les lumières à vingt-deux heures.": ["s-epide-day", 54.828, 57.387],
-  "Oui, avec plaisir ! À quelle heure ?": ["d-friends-plans", 8.874, 11.78],
+  "Oui, avec plaisir ! À quelle heure ?": ["d-friends-plans", 6.205, 9.111],
   "Oui, c'est parfait. Je le prends. Je paie par carte.": ["d-shop", 20.145, 23.051],
   "Oui, c'est ça. Vous ne pouvez pas le manquer.": ["d-directions", 14.243, 16.767],
   "Oui, et il faisait froid. Aujourd'hui, c'est mieux.": ["d-weather-talk", 6.144, 9.486],
   "Oui, il fait soleil et il fait chaud. J'adore !": ["d-weather-talk", 2.616, 6.044],
-  "Oui, j'ai travaillé comme serveur. Je suis sérieux et motivé.": ["d-job-interview", 11.913, 15.659],
-  "Oui, je l'ai vu. Je te réponds ce soir.": ["d-phone", 14.82, 17.413],
-  "Oui, je suis disponible le soir et le week-end.": ["d-job-interview", 18.64, 21.984],
+  "Oui, j'ai travaillé comme serveur. Je suis sérieux et motivé.": ["d-job-interview", 7.046, 10.792],
+  "Oui, je l'ai vu. Je te réponds ce soir.": ["d-phone", 13.256, 15.849],
+  "Oui, je suis disponible le soir et le week-end.": ["d-job-interview", 14.373, 17.717],
   "Oui, la salle est ouverte jusqu'à vingt heures.": ["d-sport", 20.648, 23.485],
   "Oui, merci beaucoup. C'est clair maintenant.": ["d-classroom", 21.92, 24.352],
   "Oui, reposez-vous. Revenez demain si ça ne va pas mieux.": ["d-nurse", 23.442, 26.683],
   "Oui, s'il vous plaît. Où sont les cabines ?": ["d-shop", 15.334, 17.857],
-  "Oui, signez ici, s'il vous plaît. Merci, c'est terminé.": ["d-admin", 22.634, 25.843],
+  "Oui, signez ici, s'il vous plaît. Merci, c'est terminé.": ["d-admin", 20.925, 24.134],
   "Où est la cantine ?": ["l-articles", 2.807, 4.434],
   "Où est la gare, s'il vous plaît ?": ["s-directions", 0.0, 2.147],
   "Où est la machine à laver ?": ["s-room", 117.48, 119.368],
@@ -12849,8 +15863,8 @@ var AUDIO_SEGMENTS = {
   "Pardon, pouvez-vous me montrer le chemin ?": ["s-directions", 57.566, 60.18],
   "Parfait pour courir le matin. Tu viens avec moi ?": ["d-weather-talk", 12.275, 15.081],
   "Parfait, merci ! Je vais m'entraîner tous les soirs.": ["d-sport", 23.585, 26.858],
-  "Parfait. À dimanche, passe une bonne soirée !": ["d-friends-plans", 20.978, 23.711],
-  "Parfait. À plus tard alors !": ["d-phone", 17.513, 19.489],
+  "Parfait. À dimanche, passe une bonne soirée !": ["d-friends-plans", 19.509, 22.242],
+  "Parfait. À plus tard alors !": ["d-phone", 16.249, 18.225],
   "Pas de problème. Voici un livre pour vous.": ["d-classroom", 6.878, 9.65],
   "Pourquoi es-tu en retard ?": ["s-classroom", 100.027, 102.282],
   "Pourquoi pas !": ["d-weather-talk", 22.131, 22.808],
@@ -12904,7 +15918,7 @@ var AUDIO_SEGMENTS = {
   "Quel est votre numéro de téléphone ?": ["s-phone", 68.717, 71.201],
   "Quel mot ? Je vais expliquer lentement.": ["d-classroom", 13.339, 16.354],
   "Quel temps fait-il aujourd'hui ?": ["s-weather", 63.242, 65.413],
-  "Quel âge avez-vous ?": ["l-intro", 8.778, 10.602],
+  "Quel âge avez-vous ?": ["l-intro", 7.98, 9.804],
   "Quelle couleur préférez-vous ?": ["s-shopping", 73.734, 75.586],
   "Quelle est votre adresse ?": ["s-admin", 115.133, 116.806],
   "Quelle heure est-il ?": ["s-time-plans", 0.0, 1.571],
@@ -12914,8 +15928,8 @@ var AUDIO_SEGMENTS = {
   "Quels sont vos horaires de travail ?": ["s-work", 110.081, 112.214],
   "Ravi de faire votre connaissance.": ["s-greetings", 42.046, 44.209],
   "Salut ! Il fait beau aujourd'hui, non ?": ["d-weather-talk", 0.0, 2.516],
-  "Salut ! Ça va bien. Samedi, je vais faire du sport.": ["d-friends-plans", 3.269, 6.345],
-  "Salut Nicolas ! Ça va ? Qu'est-ce que tu fais ce week-end ?": ["d-friends-plans", 0.0, 3.169],
+  "Salut ! Ça va bien. Samedi, je vais faire du sport.": ["d-friends-plans", 0.0, 3.076],
+  "Salut Léo ! Ça va ? Qu'est-ce que tu fais ce week-end ?": ["d-friends-plans", 0.0, 3.169],
   "Salut, moi c'est Léo.": ["s-greetings", 2.341, 3.997],
   "Salut, ça va ?": ["s-greetings", 55.406, 56.391],
   "Samedi, nous avons gagné le match de football.": ["s-sport", 82.457, 85.512],
@@ -12927,7 +15941,7 @@ var AUDIO_SEGMENTS = {
   "Tout droit, puis à gauche.": ["d-directions", 22.412, 24.366],
   "Tout droit, puis à gauche. C'est ça ?": ["d-directions", 11.734, 14.143],
   "Très bien ! Tu cours combien de temps ?": ["d-sport", 8.121, 10.454],
-  "Très bien. Nous allons vous appeler la semaine prochaine.": ["d-job-interview", 22.084, 25.122],
+  "Très bien. Nous allons vous appeler la semaine prochaine.": ["d-job-interview", 18.117, 21.155],
   "Tu aimes le poisson ?": ["s-food-prefs", 56.123, 57.804],
   "Tu apportes ton passeport demain.": ["s-admin", 37.263, 39.695],
   "Tu as acheté du lait et des œufs ?": ["s-food-prefs", 108.578, 111.01],
@@ -12980,7 +15994,7 @@ var AUDIO_SEGMENTS = {
   "Tu es en colère ?": ["s-feelings", 62.856, 64.44],
   "Tu es en retard.": ["s-time-plans", 19.984, 21.515],
   "Tu habites où, toi ?": ["s-greetings", 67.89, 69.626],
-  "Tu m'entends ?": ["d-phone", 21.232, 22.28],
+  "Tu m'entends ?": ["d-phone", 20.568, 21.616],
   "Tu m'entends bien ?": ["s-phone", 33.031, 34.174],
   "Tu me manques beaucoup.": ["s-family", 34.892, 36.874],
   "Tu n'as pas mis de sel ?": ["s-food-prefs", 94.324, 96.195],
@@ -13033,17 +16047,17 @@ var AUDIO_SEGMENTS = {
   "Tu viens avec nous ?": ["l-negation-questions", 11.024, 12.276],
   "Tu écoutes quelle musique ?": ["s-sport", 40.129, 42.111],
   "Un billet pour Alès, s'il vous plaît.": ["d-bus", 22.483, 24.959],
-  "Voici ma carte d'identité.": ["d-admin", 28.428, 30.574],
-  "Voici ma carte. Je m'appelle Nicolas Meltauri.": ["d-admin", 7.477, 10.886],
+  "Voici ma carte d'identité.": ["d-admin", 27.319, 29.465],
+  "Voici ma carte. Je m'appelle Léo Martin.": ["d-admin", 7.477, 10.886],
   "Voici ma nouvelle adresse.": ["s-admin", 24.301, 26.086],
   "Voici mes papiers.": ["s-admin", 5.569, 7.158],
   "Voici mon amie Sophie.": ["s-greetings", 40.008, 41.946],
-  "Voici votre emploi du temps.": ["d-first-day", 28.956, 30.722],
+  "Voici votre emploi du temps.": ["d-first-day", 23.252, 25.018],
   "Voulez-vous danser avec moi ?": ["s-sport", 107.413, 109.377],
   "Vous aimez la cuisine épicée ?": ["s-food-prefs", 100.703, 103.685],
   "Vous aimez voyager ?": ["s-feelings", 83.352, 85.364],
   "Vous avez ce modèle en taille M ?": ["s-shopping", 70.992, 73.634],
-  "Vous avez de l'expérience dans la restauration ?": ["d-job-interview", 8.716, 11.813],
+  "Vous avez de l'expérience dans la restauration ?": ["d-job-interview", 3.549, 6.646],
   "Vous avez des enfants ?": ["s-family", 68.594, 70.343],
   "Vous avez du fromage ou un yaourt ?": ["s-canteen", 97.515, 100.185],
   "Vous avez fermé la porte à clé ?": ["s-room", 106.656, 108.674],
@@ -13065,7 +16079,7 @@ var AUDIO_SEGMENTS = {
   "Vous pouvez me prêter votre serviette ?": ["s-room", 99.641, 102.304],
   "Vous pouvez parler plus lentement ?": ["s-classroom", 2.437, 7.094],
   "Vous pouvez répéter, s'il vous plaît ?": ["s-epide-day", 90.876, 93.183],
-  "Vous pouvez travailler le soir et le week-end ?": ["d-job-interview", 15.759, 18.54],
+  "Vous pouvez travailler le soir et le week-end ?": ["d-job-interview", 11.192, 13.973],
   "Vous pouvez venir demain matin ?": ["s-time-plans", 62.975, 65.045],
   "Vous proposez un contrat à temps plein ?": ["s-work", 93.813, 96.698],
   "Vous êtes en retard.": ["l-etre-avoir", 4.578, 6.416],
@@ -14065,17 +17079,17 @@ var AUDIO_SEGMENTS = {
   "vrai": ["w-adjectives", 17.763, 18.402],
   "zéro": ["w-numbers", 0.0, 0.673],
   "À mon avis, ce film est excellent.": ["s-feelings", 23.838, 26.094],
-  "À plus tard ! Bonne soirée.": ["d-phone", 19.589, 21.132],
+  "À plus tard ! Bonne soirée.": ["d-phone", 18.625, 20.168],
   "À quelle heure commence le cours ?": ["s-time-plans", 3.224, 5.146],
   "À quelle heure est mon rendez-vous ?": ["s-admin", 66.308, 68.568],
   "À quelle heure est-ce qu'on se lève ?": ["s-epide-day", 70.514, 72.767],
   "À quelle heure part le prochain train ?": ["s-transport", 70.175, 72.647],
-  "À quinze heures, sur le terrain. Tu viens avec qui ?": ["d-friends-plans", 11.88, 14.878],
+  "À quinze heures, sur le terrain. Tu viens avec qui ?": ["d-friends-plans", 9.511, 12.509],
   "Ça fait combien au total ?": ["s-shopping", 106.187, 108.36],
   "Ça me fait plaisir de te voir.": ["s-feelings", 107.483, 109.61],
   "Ça prend combien de temps pour aller à la gare ?": ["s-transport", 90.614, 93.365],
-  "Ça va ?": ["l-intro", 7.094, 7.544],
-  "Ça va bien !": ["l-intro", 7.644, 8.678],
+  "Ça va ?": ["l-intro", 5.696, 6.146],
+  "Ça va bien !": ["l-intro", 6.546, 7.58],
   "à bientôt": ["w-greetings", 11.985, 13.064],
   "à côté de": ["w-city", 44.614, 46.022],
   "à demain": ["w-greetings", 13.164, 14.211],
@@ -14101,6 +17115,17 @@ var AUDIO_SEGMENTS = {
   "être à l'heure": ["w-epide", 34.509, 35.889],
 };
 
+
+
+/* ===== Levels: A1 first, then the existing A2 ===== */
+LESSONS.forEach(function(l){ l.level='a2'; });
+DIALOGUES.forEach(function(d){ d.level='a2'; });
+WORD_GROUPS.forEach(function(g){ g.level='a2'; });
+SENTENCE_GROUPS.forEach(function(g){ g.level='a2'; });
+LESSONS = A1_LESSONS.concat(LESSONS);
+DIALOGUES = A1_DIALOGUES.concat(DIALOGUES);
+WORD_GROUPS = A1_WORD_GROUPS.concat(WORD_GROUPS);
+SENTENCE_GROUPS = A1_SENTENCE_GROUPS.concat(SENTENCE_GROUPS);
 
 /* ===== Icons (inline SVG, stroke style) ===== */
 var ICONS = {
@@ -14138,7 +17163,7 @@ function esc(s){
   return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-/* ===== State (this visit only) ===== */
+/* ===== State (progress saved on this device/browser) ===== */
 var TABS = [
   {id:'today',label:'დღეს',short:'დღეს',icon:'home'},
   {id:'lessons',label:'გაკვეთილები',short:'გაკვეთილი',icon:'book'},
@@ -14149,8 +17174,15 @@ var TABS = [
 ];
 var state = {
   route:{tab:'today'},
+  level:'a1',
   status:{},            /* "kind:key" -> done|known|learning */
-  xp:0,
+  xp:0,                 /* total XP, all days */
+  xpByDate:{},          /* "YYYY-MM-DD" -> XP that day */
+  streak:0,
+  lastActive:null,      /* "YYYY-MM-DD" of last day with XP */
+  dailyGoal:20,
+  speakByDate:{},       /* speaking practice count per day */
+  confirmReset:false,
   rate:0.75,
   repeatTwice:false,
   speaking:null,
@@ -14160,12 +17192,97 @@ var state = {
   dialogue:{rolePlay:false,revealed:{},playingAll:false},
   speak:null
 };
-var DAILY_GOAL = 20;
+
+var STORAGE_KEY='french-a1-a2-georgian-progress-v1';
+function dateKey(d){
+  d=d||new Date();
+  var m=('0'+(d.getMonth()+1)).slice(-2), day=('0'+d.getDate()).slice(-2);
+  return d.getFullYear()+'-'+m+'-'+day;
+}
+function todayKey(){ return dateKey(new Date()); }
+function yesterdayKey(){ var d=new Date(); d.setDate(d.getDate()-1); return dateKey(d); }
+function xpToday(){ return state.xpByDate[todayKey()]||0; }
+function effectiveStreak(){
+  return (state.lastActive===todayKey()||state.lastActive===yesterdayKey())?state.streak:0;
+}
+function progressSnapshot(){
+  return {version:1,savedAt:new Date().toISOString(),level:state.level,status:state.status,
+    xp:state.xp,xpByDate:state.xpByDate,streak:state.streak,lastActive:state.lastActive,
+    dailyGoal:state.dailyGoal,speakByDate:state.speakByDate,quiz:state.quiz,
+    rate:state.rate,repeatTwice:state.repeatTwice};
+}
+function applyProgress(data){
+  if(!data||typeof data!=='object')return false;
+  if(data.level==='a1'||data.level==='a2')state.level=data.level;
+  if(data.status&&typeof data.status==='object')state.status=data.status;
+  if(typeof data.xp==='number')state.xp=data.xp;
+  if(data.xpByDate&&typeof data.xpByDate==='object')state.xpByDate=data.xpByDate;
+  if(typeof data.streak==='number')state.streak=data.streak;
+  if(typeof data.lastActive==='string')state.lastActive=data.lastActive;
+  if([10,20,30].indexOf(data.dailyGoal)>-1)state.dailyGoal=data.dailyGoal;
+  if(data.speakByDate&&typeof data.speakByDate==='object')state.speakByDate=data.speakByDate;
+  if(data.quiz&&typeof data.quiz==='object')state.quiz=data.quiz;
+  if(typeof data.rate==='number')state.rate=data.rate;
+  if(typeof data.repeatTwice==='boolean')state.repeatTwice=data.repeatTwice;
+  return true;
+}
+function saveProgress(){
+  try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(progressSnapshot())); }catch(e){}
+}
+function loadProgress(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(raw)applyProgress(JSON.parse(raw));
+  }catch(e){}
+}
+loadProgress();
+
+/* ===== Level helpers ===== */
+function lessonsFor(level){ return LESSONS.filter(function(l){return l.level===level;}); }
+function dialoguesFor(level){ return DIALOGUES.filter(function(d){return d.level===level;}); }
+function groupsFor(groups,level){ return groups.filter(function(g){return g.level===level;}); }
+function levelName(level){ return level==='a1'?'A1':'A2'; }
+function countsFor(level){
+  var ls=lessonsFor(level), ds=dialoguesFor(level),
+      wg=groupsFor(WORD_GROUPS,level), sg=groupsFor(SENTENCE_GROUPS,level);
+  function known(groups,kind){
+    var n=0;
+    groups.forEach(function(g){ n+=knownInGroup(kind,g); });
+    return n;
+  }
+  return {
+    lessons:ls.filter(function(l){return statusOf('lesson',l.id)==='done';}).length,
+    lessonsTotal:ls.length,
+    dialogues:ds.filter(function(d){return statusOf('dialogue',d.id)==='done';}).length,
+    dialoguesTotal:ds.length,
+    words:known(wg,'word'),
+    wordsTotal:wg.reduce(function(a,g){return a+g.items.length;},0),
+    sentences:known(sg,'sentence'),
+    sentencesTotal:sg.reduce(function(a,g){return a+g.items.length;},0)
+  };
+}
+function levelSwitcherHtml(){
+  function card(level,title,sub){
+    var c=countsFor(level);
+    var total=c.lessonsTotal+c.dialoguesTotal;
+    var done=c.lessons+c.dialogues;
+    return '<button type="button" class="levelcard" data-action="set-level" data-level="'+level+'" aria-pressed="'+(state.level===level)+'">'
+      +'<span class="lv">'+levelName(level)+'</span><span class="lvsub">'+title+'</span>'
+      +'<span class="lvsub">'+sub+'</span>'
+      +progressBar(done,total,level==='a1'?'mint':'coral')
+      +'<span class="lvprog">'+c.lessons+'/'+c.lessonsTotal+' გაკვეთილი · '+c.dialogues+'/'+c.dialoguesTotal+' დიალოგი</span></button>';
+  }
+  return '<div class="levelgrid" role="group" aria-label="დონის არჩევა">'
+    +card('a1','ნულიდან დაწყება','10 გაკვეთილი · 200 სიტყვა')
+    +card('a2','გაგრძელება','12 გაკვეთილი · 1000 სიტყვა')
+    +'</div>';
+}
 
 function statusOf(kind,key){ return state.status[kind+':'+key]; }
 function mark(kind,key,st){
   if(st==='none') delete state.status[kind+':'+key];
   else state.status[kind+':'+key]=st;
+  saveProgress();
 }
 function counts(){
   var c={lessons:0,dialogues:0,words:0,sentences:0};
@@ -14181,6 +17298,13 @@ function counts(){
 var toastTimer=null;
 function awardXp(xp,label){
   state.xp+=xp;
+  var today=todayKey();
+  state.xpByDate[today]=(state.xpByDate[today]||0)+xp;
+  if(state.lastActive!==today){
+    state.streak=(state.lastActive===yesterdayKey())?state.streak+1:1;
+    state.lastActive=today;
+  }
+  saveProgress();
   var t=document.getElementById('toast');
   t.textContent='+'+xp+' XP — '+label;
   t.style.display='block'; t.classList.remove('pop-in'); void t.offsetWidth; t.classList.add('pop-in');
@@ -14188,7 +17312,7 @@ function awardXp(xp,label){
   toastTimer=setTimeout(function(){t.style.display='none';},2600);
 }
 function levelFor(xp){
-  var titles=['დამწყები','მოსწავლე','გამბედავი მოსწავლე','მოლაპარაკე','თავდაჯერებული მოლაპარაკე','ფრანგულის მეგობარი','A2 ოსტატი'];
+  var titles=['დამწყები','მოსწავლე','გამბედავი მოსწავლე','მოლაპარაკე','თავდაჯერებული მოლაპარაკე','ფრანგულის მეგობარი','ფრანგულის ოსტატი'];
   var level=1,prevAt=0,nextAt=60;
   while(xp>=nextAt&&level<30){level++;prevAt=nextAt;nextAt=prevAt+60+(level-1)*40;}
   return {level:level,title:titles[Math.min(level-1,titles.length-1)],nextAt:nextAt,prevAt:prevAt};
@@ -14301,27 +17425,38 @@ function dayIndex(){
   return Math.floor((now-start)/86400000);
 }
 function viewToday(){
-  var c=counts(), lvl=levelFor(state.xp), idx=dayIndex();
-  var all=[]; SENTENCE_GROUPS.forEach(function(g){all=all.concat(g.items);});
+  var level=state.level, c=countsFor(level), lvl=levelFor(state.xp), idx=dayIndex();
+  var todayXp=xpToday(), streak=effectiveStreak();
+  var all=[]; groupsFor(SENTENCE_GROUPS,level).forEach(function(g){all=all.concat(g.items);});
   var sod=all[idx%Math.max(1,all.length)];
-  var nextLesson=null;
-  for(var i=0;i<LESSONS.length;i++) if(statusOf('lesson',LESSONS[i].id)!=='done'){nextLesson=LESSONS[i];break;}
-  if(!nextLesson)nextLesson=LESSONS[0];
-  var goalPct=Math.min(100,Math.round(state.xp/DAILY_GOAL*100));
+  var levelLessons=lessonsFor(level), nextLesson=null;
+  for(var i=0;i<levelLessons.length;i++) if(statusOf('lesson',levelLessons[i].id)!=='done'){nextLesson=levelLessons[i];break;}
+  var goalPct=Math.min(100,Math.round(todayXp/state.dailyGoal*100));
   var h='<div class="stack">';
-  h+=heroImg('assets/hero.webp','ახალგაზრდა მიდის ფრანგულ სასწავლო ცენტრში, მეგობრები ესალმებიან',
-    'გამარჯობა!','Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — დღესაც ვსწავლობთ ფრანგულს.');
+  if(level==='a1'){
+    h+=heroImg('assets/a1-hero.webp','მოსწავლე პარიზის კაფეში ფრანგულს სწავლობს, მეგობარი ესალმება',
+      'A1 · დაიწყე ნულიდან','Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — პირველი ფრანგული წინადადებები ქართულად.');
+  }else{
+    h+=heroImg('assets/hero.webp','ახალგაზრდა მიდის ფრანგულ სასწავლო ცენტრში, მეგობრები ესალმებიან',
+      'A2 · გააგრძელე','Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — დღესაც ვსწავლობთ ფრანგულს.');
+  }
+  h+=levelSwitcherHtml();
   h+='<div class="grid3">';
-  h+='<section class="card stat"><span style="color:var(--coral)">'+icon('flame',28)+'</span><p class="num">'+state.xp+'</p><p class="lab">XP დღეს</p></section>';
-  h+='<section class="card stat"><span style="color:var(--amber)">'+icon('star',28)+'</span><p class="num">'+state.xp+'</p><p class="lab">XP სულ</p></section>';
-  h+='<section class="card stat"><span style="color:var(--mint)">'+icon('trophy',28)+'</span><p class="num">'+lvl.level+'</p><p class="lab">დონე · '+esc(lvl.title)+'</p></section>';
+  h+='<section class="card stat"><span style="color:var(--amber)">'+icon('star',28)+'</span><p class="num">'+todayXp+'</p><p class="lab">XP დღეს</p></section>';
+  h+='<section class="card stat"><span style="color:var(--coral)">'+icon('flame',28)+'</span><p class="num">'+streak+'</p><p class="lab">სერია · დღე</p></section>';
+  h+='<section class="card stat"><span style="color:var(--mint)">'+icon('trophy',28)+'</span><p class="num">'+lvl.level+'</p><p class="lab">დონე</p></section>';
   h+='</div>';
-  h+='<section class="card"><div class="row-between"><h2 class="sec">დღევანდელი მიზანი</h2><span class="dim" style="font-weight:700">'+state.xp+' / '+DAILY_GOAL+' XP</span></div>';
-  h+='<div style="margin-top:8px">'+progressBar(state.xp,DAILY_GOAL,goalPct>=100?'mint':'amber')+'</div>';
+  h+='<section class="card"><div class="row-between"><h2 class="sec">დღევანდელი მიზანი</h2><span class="dim" style="font-weight:700">'+todayXp+' / '+state.dailyGoal+' XP</span></div>';
+  h+='<div style="margin-top:8px">'+progressBar(todayXp,state.dailyGoal,goalPct>=100?'mint':'amber')+'</div>';
   h+='<p class="dim" style="margin-top:8px">'+(goalPct>=100?'მიზანი შესრულებულია! ყოჩაღ!':'ერთი გაკვეთილი ან 10 სიტყვა — და მიზანი შესრულებულია.')+'</p>';
+  h+='<div class="goalrow"><span class="lbl">დღიური მიზანი:</span>';
+  [10,20,30].forEach(function(g){
+    h+='<button type="button" class="pill '+(state.dailyGoal===g?'solid':'ghost')+'" style="padding:8px 16px" data-action="daily-goal" data-goal="'+g+'" aria-pressed="'+(state.dailyGoal===g)+'">'+g+' XP</button>';
+  });
+  h+='</div>';
   h+='<p class="motiv"><span style="color:var(--amber);margin-top:2px">'+icon('sparkles',20)+'</span>'+esc(MOTIVATION[idx%MOTIVATION.length])+'</p></section>';
   if(sod){
-    h+='<section class="card"><h2 class="sec">დღის წინადადება</h2><p class="dim" style="margin:4px 0 12px">მოუსმინე ნელა, მერე ხმამაღლა გაიმეორე 3-ჯერ.</p>';
+    h+='<section class="card"><h2 class="sec">დღის წინადადება · '+levelName(level)+'</h2><p class="dim" style="margin:4px 0 12px">მოუსმინე ნელა, მერე ხმამაღლა გაიმეორე 3-ჯერ.</p>';
     h+='<div style="display:flex;align-items:center;gap:16px">'+speakBtn(sod.fr,'lg','მოუსმინე დღის წინადადებას ნელა');
     h+='<div style="min-width:0"><p style="font-size:24px;font-weight:900;line-height:1.3">'+esc(sod.fr)+'</p>';
     h+='<p style="font-size:18px;font-weight:700;color:var(--coral)">'+esc(sod.pron)+'</p>';
@@ -14329,21 +17464,51 @@ function viewToday(){
   }
   if(nextLesson){
     h+='<button type="button" class="cta" data-action="open-lesson" data-id="'+nextLesson.id+'">';
-    h+='<span class="kick">'+icon('book',18)+' გააგრძელე სწავლა</span>';
+    h+='<span class="kick">'+icon('book',18)+' გააგრძელე სწავლა · '+levelName(level)+'</span>';
     h+='<span class="ttl">'+esc(nextLesson.title)+'</span><span class="goal">'+esc(nextLesson.goal)+'</span>';
     h+='<span class="go">დაიწყე გაკვეთილი →</span></button>';
+  }else if(level==='a1'){
+    h+='<button type="button" class="cta" data-action="set-level" data-level="a2">';
+    h+='<span class="kick">'+icon('trophy',18)+' A1 დასრულებულია!</span>';
+    h+='<span class="ttl">გადადი A2 დონეზე</span><span class="goal">შენ უკვე შეგიძლია გაცნობა, შეკვეთა, გზის კითხვა და დახმარების თხოვნა. ახლა A2 გელოდება.</span>';
+    h+='<span class="go">დაიწყე A2 →</span></button>';
   }
   h+='<div class="grid2">';
-  h+='<button type="button" class="tile" data-action="tab" data-tab="speak"><span style="color:var(--coral)">'+icon('mic',30)+'</span><span class="ttl">ლაპარაკის ვარჯიში</span><span class="sub">მოუსმინე, გაიმეორე, ჩაწერე შენი ხმა</span></button>';
-  h+='<button type="button" class="tile" data-action="tab" data-tab="dialogues"><span style="color:var(--mint)">'+icon('messages',30)+'</span><span class="ttl">დიალოგები</span><span class="sub">სასადილო, გაკვეთილი, ექთანი და სხვა</span></button>';
+  h+='<button type="button" class="tile" data-action="tab" data-tab="speak"><span style="color:var(--coral)">'+icon('mic',30)+'</span><span class="ttl">ლაპარაკის ვარჯიში · '+levelName(level)+'</span><span class="sub">მოუსმინე, გაიმეორე, ჩაწერე შენი ხმა</span></button>';
+  h+='<button type="button" class="tile" data-action="tab" data-tab="dialogues"><span style="color:var(--mint)">'+icon('messages',30)+'</span><span class="ttl">დიალოგები · '+levelName(level)+'</span><span class="sub">'+(level==='a1'?'კაფე, მაღაზია, ექიმი, გაკვეთილი':'სასადილო, გაკვეთილი, ექთანი და სხვა')+'</span></button>';
   h+='</div>';
-  h+='<section class="card"><h2 class="sec">შენი პროგრესი</h2>';
-  h+=progLine('გაკვეთილები',c.lessons,LESSONS.length,'navy');
-  h+=progLine('დიალოგები',c.dialogues,DIALOGUES.length,'mint');
-  h+=progLine('სიტყვები',c.words,1000,'coral');
-  h+=progLine('წინადადებები',c.sentences,1000,'amber');
-  h+='<p class="dim" style="margin-top:12px;font-size:14px">პროგრესი ამ ვიზიტის განმავლობაში ითვლება.</p></section>';
+  h+='<section class="card"><h2 class="sec">შენი პროგრესი · '+levelName(level)+'</h2>';
+  h+=progLine('გაკვეთილები',c.lessons,c.lessonsTotal,'navy');
+  h+=progLine('დიალოგები',c.dialogues,c.dialoguesTotal,'mint');
+  h+=progLine('სიტყვები',c.words,c.wordsTotal,'coral');
+  h+=progLine('წინადადებები',c.sentences,c.sentencesTotal,'amber');
+  var other=countsFor(level==='a1'?'a2':'a1');
+  h+='<p class="dim" style="margin-top:12px;font-weight:600">'+levelName(level==='a1'?'a2':'a1')+' დონე: გაკვეთილები '+other.lessons+' / '+other.lessonsTotal+' · სიტყვები '+other.words+' / '+other.wordsTotal+' · წინადადებები '+other.sentences+' / '+other.sentencesTotal+'</p>';
+  h+='<p class="save-note">პროგრესი ავტომატურად ინახება <b>ამ მოწყობილობაზე, ამ ბრაუზერში</b> — გაკვეთილები, სიტყვები, წინადადებები, XP, დღიური მიზანი და დღეების სერია. თუ ტელეფონს ან ბრაუზერს შეცვლი, პროგრესი იქ თავისით არ გადავა. ამიტომ შეგიძლია სარეზერვო ფაილი გადმოწერო და სხვა მოწყობილობაზე ატვირთო.</p>';
+  h+='<div class="btnrow" style="margin-top:12px">';
+  h+='<button type="button" class="pill ghost" data-action="export-progress">სარეზერვო ფაილის გადმოწერა</button>';
+  h+='<label class="filelbl">სარეზერვო ფაილის ატვირთვა<input type="file" accept="application/json,.json" id="progress-import" aria-label="ატვირთე პროგრესის სარეზერვო ფაილი"></label>';
+  h+='<button type="button" class="pill '+(state.confirmReset?'coral':'ghost')+'" data-action="reset-progress">'+(state.confirmReset?'ნამდვილად წავშალო პროგრესი?':'პროგრესის წაშლა')+'</button>';
+  h+='</div></section>';
+  h+=pricingHtml();
   return h+'</div>';
+}
+function pricingHtml(){
+  var h='<section class="card price"><div class="row-between" style="align-items:flex-start"><div>';
+  h+='<h2 class="sec" style="font-size:22px">სრული პაკეტი A1 + A2</h2>';
+  h+='<p class="dim" style="margin-top:4px;font-weight:600">ერთჯერადი გადახდა Gumroad-ით. არა ყოველთვიური გამოწერა.</p></div>';
+  h+='<p class="amount">4,99&nbsp;€</p></div>';
+  h+='<ul>';
+  h+='<li><b>A1 სრული დონე</b> — 10 გაკვეთილი, 8 დიალოგი, 200 სიტყვა, 200 წინადადება</li>';
+  h+='<li><b>A2 სრული დონე</b> — 12 გაკვეთილი, 13 დიალოგი, 1000 სიტყვა, 1000 წინადადება</li>';
+  h+='<li>ყველა ფრაზა <b>ტიტუანის ნელი ხმით</b>, ქართული ასოებით გამოთქმით</li>';
+  h+='<li>ქართული ახსნები, ტესტები და მოტივაცია ყოველ გაკვეთილში</li>';
+  h+='<li>ლაპარაკის ვარჯიში — ჩაწერე შენი ხმა და შეადარე</li>';
+  h+='<li>პროგრესი, XP, დღიური მიზანი და დღეების სერია ამ მოწყობილობაზე</li>';
+  h+='</ul>';
+  h+='<a class="bigbtn" href="https://kvercxi.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;background:var(--accent);color:var(--on-accent);margin-top:16px">Gumroad-ით ყიდვა — 4,99 €</a>';
+  h+='<p class="dim" style="margin-top:10px;font-weight:600">გადახდა ხდება Gumroad-ის უსაფრთხო გვერდზე. გადახდის შემდეგ დადასტურებას ელფოსტაზე მიიღებ.</p>';
+  return h+'</section>';
 }
 function progLine(label,value,max,color){
   return '<div class="progline"><div class="lab"><span>'+label+'</span><span class="dim">'+value+' / '+max+'</span></div>'+progressBar(value,max,color)+'</div>';
@@ -14356,12 +17521,15 @@ function viewLessons(){
   return lesson?lessonDetail(lesson):lessonList();
 }
 function lessonList(){
-  var c=counts();
+  var level=state.level, c=countsFor(level), list=lessonsFor(level);
   var h='<div class="stack">';
-  h+=heroImg('assets/classroom.webp','ფრანგული ენის საკლასო ოთახი','გაკვეთილები',
-    'გრამატიკა მარტივად, ქართულად. დასრულებულია '+c.lessons+' / '+LESSONS.length);
+  h+=heroImg(level==='a1'?'assets/a1-hero.webp':'assets/classroom.webp',
+    level==='a1'?'მოსწავლე პარიზის კაფეში ფრანგულს სწავლობს':'ფრანგული ენის საკლასო ოთახი',
+    'გაკვეთილები · '+levelName(level),
+    (level==='a1'?'ნულიდან, ნაბიჯ-ნაბიჯ, ქართულად.':'გრამატიკა მარტივად, ქართულად.')+' დასრულებულია '+c.lessons+' / '+c.lessonsTotal);
+  h+=levelSwitcherHtml();
   h+='<ol class="lessons">';
-  LESSONS.forEach(function(lesson,i){
+  list.forEach(function(lesson,i){
     var done=statusOf('lesson',lesson.id)==='done';
     h+='<li><button type="button" class="lessonrow" data-action="open-lesson" data-id="'+lesson.id+'">';
     h+='<span class="n '+(done?'bg-mint':'bg-'+lesson.color)+'">'+(done?icon('checkCircle',26):(i+1))+'</span>';
@@ -14374,10 +17542,11 @@ function lessonList(){
 }
 function lessonDetail(lesson){
   var done=statusOf('lesson',lesson.id)==='done';
-  var index=LESSONS.indexOf(lesson), next=LESSONS[index+1];
+  var levelList=lessonsFor(lesson.level);
+  var index=levelList.indexOf(lesson), next=levelList[index+1];
   var h='<div class="stack">';
   h+=backBtn('tab-lessons','ყველა გაკვეთილი');
-  h+='<header class="lessonhead bg-'+lesson.color+'"><p class="kick">გაკვეთილი '+(index+1)+' · '+esc(lesson.frTitle)+' · '+lesson.minutes+' წუთი</p>';
+  h+='<header class="lessonhead bg-'+lesson.color+'"><p class="kick">'+levelName(lesson.level)+' · გაკვეთილი '+(index+1)+' / '+levelList.length+' · '+esc(lesson.frTitle)+' · '+lesson.minutes+' წუთი</p>';
   h+='<h1>'+esc(lesson.title)+'</h1><p class="goal">'+esc(lesson.goal)+'</p></header>';
   lesson.sections.forEach(function(section){
     h+='<section class="card"><h2 style="font-size:20px;font-weight:800;margin-bottom:8px">'+esc(section.heading)+'</h2>';
@@ -14413,6 +17582,7 @@ function lessonDetail(lesson){
   if(!done) h+='<button type="button" class="bigbtn bg-mint" data-action="done-lesson" data-id="'+lesson.id+'">გაკვეთილი დასრულებულია ✓ (+20 XP)</button>';
   else h+='<p class="done-note">ეს გაკვეთილი დასრულებულია. ყოჩაღ!</p>';
   if(next) h+='<button type="button" class="bigbtn" style="background:var(--accent);color:var(--on-accent)" data-action="open-lesson" data-id="'+next.id+'">შემდეგი გაკვეთილი: '+esc(next.title)+' →</button>';
+  else if(lesson.level==='a1') h+='<button type="button" class="bigbtn" style="background:var(--accent);color:var(--on-accent)" data-action="set-level" data-level="a2">A1 დასრულდა — გადადი A2 დონეზე →</button>';
   return h+'</div></div>';
 }
 function quizState(lesson){
@@ -14447,20 +17617,23 @@ function quizHtml(lesson){
 }
 
 /* ===== Dialogues ===== */
-var DIALOGUE_IMAGES={cantine:'assets/cantine.webp',classroom:'assets/classroom.webp',sport:'assets/sport.webp',hero:'assets/hero.webp'};
+var DIALOGUE_IMAGES={cantine:'assets/cantine.webp',classroom:'assets/classroom.webp',sport:'assets/sport.webp',hero:'assets/hero.webp',a1:'assets/a1-hero.webp'};
 function viewDialogues(){
   var d=null;
   for(var i=0;i<DIALOGUES.length;i++) if(DIALOGUES[i].id===state.route.dialogueId)d=DIALOGUES[i];
   return d?dialogueDetail(d):dialogueList();
 }
 function dialogueList(){
-  var c=counts();
+  var level=state.level, c=countsFor(level);
   var h='<div class="stack">';
-  h+=heroImg('assets/cantine.webp','მეგობრები სასადილოში საუბრობენ','დიალოგები',
-    'ნამდვილი საუბრები EPIDE-დან. დასრულებულია '+c.dialogues+' / '+DIALOGUES.length);
+  h+=heroImg(level==='a1'?'assets/a1-hero.webp':'assets/cantine.webp',
+    level==='a1'?'მოსწავლე პარიზის კაფეში ფრანგულს სწავლობს':'მეგობრები სასადილოში საუბრობენ',
+    'დიალოგები · '+levelName(level),
+    (level==='a1'?'ყოველდღიური საუბრები: კაფე, მაღაზია, ექიმი, გაკვეთილი.':'ნამდვილი საუბრები EPIDE-დან.')+' დასრულებულია '+c.dialogues+' / '+c.dialoguesTotal);
+  h+=levelSwitcherHtml();
   h+='<p style="font-size:17px;line-height:1.6">როგორ ივარჯიშო: ჯერ მოუსმინე მთელ დიალოგს. მერე ჩართე „შენი როლი“ — შენი წინადადებები დაიმალება და თავად უნდა თქვა ხმამაღლა.</p>';
   h+='<div class="grid2">';
-  DIALOGUES.forEach(function(d){
+  dialoguesFor(level).forEach(function(d){
     var done=statusOf('dialogue',d.id)==='done';
     h+='<button type="button" class="tile" style="padding:0;overflow:hidden" data-action="open-dialogue" data-id="'+d.id+'">';
     if(d.image)h+='<img src="'+DIALOGUE_IMAGES[d.image]+'" alt="" style="height:112px;width:100%;object-fit:cover">';
@@ -14527,11 +17700,15 @@ function playAllDialogue(d){
 
 /* ===== Words & sentences bank ===== */
 function bankConfig(tab){
+  var level=state.level;
+  var wordGroups=groupsFor(WORD_GROUPS,level), sentGroups=groupsFor(SENTENCE_GROUPS,level);
+  var wordTotal=wordGroups.reduce(function(a,g){return a+g.items.length;},0);
+  var sentTotal=sentGroups.reduce(function(a,g){return a+g.items.length;},0);
   return tab==='words'
-    ? {groups:WORD_GROUPS,kind:'word',title:'1000 ყველაზე მნიშვნელოვანი სიტყვა',
+    ? {groups:wordGroups,kind:'word',title:levelName(level)+' · '+wordTotal+' ყველაზე მნიშვნელოვანი სიტყვა',
        intro:'ყოველი სიტყვა ქართული ასოებით უწერია, როგორ უნდა თქვა. დააჭირე სიტყვას — გაიგონებ ნელა და გაიმეორე ხმამაღლა.',
        searchLabel:'სიტყვის ძებნა',placeholder:'მოძებნე სიტყვა ქართულად ან ფრანგულად…',noun:'სიტყვას'}
-    : {groups:SENTENCE_GROUPS,kind:'sentence',title:'1000 ყოველდღიური წინადადება',
+    : {groups:sentGroups,kind:'sentence',title:levelName(level)+' · '+sentTotal+' ყოველდღიური წინადადება',
        intro:'წინადადებები, რომლებიც ყოველ დღე დაგჭირდება ცენტრში და ქალაქში. დააჭირე, მოუსმინე ნელა, გაიმეორე ხმამაღლა.',
        searchLabel:'წინადადების ძებნა',placeholder:'მოძებნე წინადადება…',noun:'წინადადებას'};
 }
@@ -14600,10 +17777,10 @@ function bankResultsHtml(tab,cfg){
   return h+'</div>';
 }
 function bankHome(tab,cfg){
-  var c=counts();
   var total=cfg.groups.reduce(function(s,g){return s+g.items.length;},0);
-  var knownTotal=cfg.kind==='word'?c.words:c.sentences;
+  var knownTotal=cfg.groups.reduce(function(s,g){return s+knownInGroup(cfg.kind,g);},0);
   var h='<div class="stack">';
+  h+=levelSwitcherHtml();
   h+='<header><h1 class="page">'+esc(cfg.title)+'</h1><p class="intro">'+esc(cfg.intro)+'</p>';
   h+='<p style="font-size:18px;font-weight:800;margin-top:8px">ნასწავლია '+knownTotal+' / '+total+'</p>';
   h+='<div style="margin-top:8px">'+progressBar(knownTotal,total,'coral')+'</div></header>';
@@ -14648,14 +17825,14 @@ function flashcardsView(group){
 /* ===== Speaking practice ===== */
 function speakPool(){
   var pool=[];
-  SENTENCE_GROUPS.forEach(function(g){g.items.forEach(function(item){pool.push({group:g,item:item});});});
+  groupsFor(SENTENCE_GROUPS,state.level).forEach(function(g){g.items.forEach(function(item){pool.push({group:g,item:item});});});
   return pool;
 }
 function initSpeak(){
   if(!state.speak){
     var pool=speakPool();
     state.speak={pool:pool,index:Math.floor(Math.random()*pool.length),showKa:false,
-      practiced:0,repeats:0,recording:false,audioUrl:null,micError:null,
+      practiced:state.speakByDate[todayKey()]||0,repeats:0,recording:false,audioUrl:null,micError:null,
       listening:false,heard:null,recogError:null};
   }
   return state.speak;
@@ -14676,8 +17853,11 @@ function viewSpeak(){
   var canRecord=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&typeof MediaRecorder!=='undefined';
   var hasRecognition=('SpeechRecognition' in window)||('webkitSpeechRecognition' in window);
   var h='<div class="stack">';
-  h+=heroImg('assets/sport.webp','ახალგაზრდები სპორტით ვარჯიშობენ','ლაპარაკის ვარჯიში',
+  h+=heroImg(state.level==='a1'?'assets/a1-hero.webp':'assets/sport.webp',
+    state.level==='a1'?'მოსწავლე პარიზის კაფეში ფრანგულს სწავლობს':'ახალგაზრდები სპორტით ვარჯიშობენ',
+    'ლაპარაკის ვარჯიში · '+levelName(state.level),
     'მოუსმინე ნელა → გაიმეორე ხმამაღლა → ჩაწერე და შეადარე'+(s.practiced>0?' · დღეს ნავარჯიშევია '+s.practiced:''));
+  h+=levelSwitcherHtml();
   h+='<section class="card speak-card">';
   h+='<p class="kick-sm" style="margin:0">'+esc(current.group.title)+'</p>';
   h+='<p class="fr">'+esc(current.item.fr)+'</p><p class="pron">'+esc(current.item.pron)+'</p>';
@@ -14740,6 +17920,8 @@ function speakNext(knew){
   else if(knew)awardXp(3,'კიდევ ერთი წინადადება!');
   else mark('sentence',key,'learning');
   s.practiced++;
+  state.speakByDate[todayKey()]=s.practiced;
+  saveProgress();
   s.index=Math.floor(Math.random()*s.pool.length);
   s.showKa=false;s.heard=null;s.recogError=null;s.micError=null;s.repeats=0;
   if(s.audioUrl){URL.revokeObjectURL(s.audioUrl);s.audioUrl=null;}
@@ -14838,6 +18020,28 @@ function render(){
       document.getElementById('bank-results').innerHTML=bankResultsHtml(t,bankConfig(t));
     });
   }
+  var progressImport=document.getElementById('progress-import');
+  if(progressImport){
+    progressImport.addEventListener('change',function(){
+      var file=progressImport.files&&progressImport.files[0];
+      if(!file)return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{
+          var data=JSON.parse(String(reader.result||''));
+          if(applyProgress(data)){
+            state.speak=null; state.flash=null; state.confirmReset=false;
+            saveProgress(); render();
+            var t=document.getElementById('toast');
+            t.textContent='პროგრესი აღდგენილია ამ მოწყობილობაზე.';
+            t.style.display='block';
+            setTimeout(function(){t.style.display='none';},2600);
+          }
+        }catch(e){}
+      };
+      reader.readAsText(file);
+    });
+  }
   var upload=document.getElementById('upload-audio');
   if(upload){
     upload.addEventListener('change',function(){
@@ -14863,19 +18067,53 @@ document.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('[data-action]'):null;
   if(!el)return;
   var action=el.getAttribute('data-action');
-  if(action==='speak'){ speak(el.getAttribute('data-speak')); }
+  if(action==='set-level'){
+    var newLevel=el.getAttribute('data-level');
+    if(newLevel==='a1'||newLevel==='a2'){
+      state.level=newLevel; state.speak=null; state.flash=null; state.confirmReset=false;
+      saveProgress();
+      navigate({tab:state.route.tab==='today'?'today':state.route.tab});
+    }
+  }
+  else if(action==='daily-goal'){
+    var goal=parseInt(el.getAttribute('data-goal'),10);
+    if([10,20,30].indexOf(goal)>-1){ state.dailyGoal=goal; saveProgress(); render(); }
+  }
+  else if(action==='export-progress'){
+    var blob=new Blob([JSON.stringify(progressSnapshot(),null,2)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='french-a1-a2-progress.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+  else if(action==='reset-progress'){
+    if(!state.confirmReset){ state.confirmReset=true; render(); }
+    else{
+      state.status={}; state.xp=0; state.xpByDate={}; state.streak=0; state.lastActive=null;
+      state.speakByDate={}; state.quiz={}; state.speak=null; state.flash=null; state.confirmReset=false;
+      saveProgress(); render();
+    }
+  }
+  else if(action==='speak'){ speak(el.getAttribute('data-speak')); }
   else if(action==='speak-normal'){ speak(el.getAttribute('data-speak'),{rate:1,repeat:false}); }
-  else if(action==='rate'){ state.rate=parseFloat(el.getAttribute('data-rate')); renderSpeed(); }
-  else if(action==='repeat'){ state.repeatTwice=!state.repeatTwice; renderSpeed(); }
+  else if(action==='rate'){ state.rate=parseFloat(el.getAttribute('data-rate')); saveProgress(); renderSpeed(); }
+  else if(action==='repeat'){ state.repeatTwice=!state.repeatTwice; saveProgress(); renderSpeed(); }
   else if(action==='tab'){ navigate({tab:el.getAttribute('data-tab')}); }
   else if(action==='tab-lessons'){ navigate({tab:'lessons'}); }
   else if(action==='tab-dialogues'){ navigate({tab:'dialogues'}); }
   else if(action==='tab-words'){ navigate({tab:'words'}); }
   else if(action==='tab-sentences'){ navigate({tab:'sentences'}); }
-  else if(action==='open-lesson'){ navigate({tab:'lessons',lessonId:el.getAttribute('data-id')}); }
+  else if(action==='open-lesson'){
+    var lid=el.getAttribute('data-id');
+    LESSONS.forEach(function(l){ if(l.id===lid&&l.level!==state.level){ state.level=l.level; state.speak=null; saveProgress(); } });
+    navigate({tab:'lessons',lessonId:lid});
+  }
   else if(action==='open-dialogue'){
+    var did=el.getAttribute('data-id');
+    DIALOGUES.forEach(function(d){ if(d.id===did&&d.level!==state.level){ state.level=d.level; state.speak=null; saveProgress(); } });
     state.dialogue={rolePlay:false,revealed:{},playingAll:false};
-    navigate({tab:'dialogues',dialogueId:el.getAttribute('data-id')});
+    navigate({tab:'dialogues',dialogueId:did});
   }
   else if(action==='open-cat'){
     var tab=el.getAttribute('data-tab');
@@ -14902,6 +18140,7 @@ document.addEventListener('click',function(e){
     var qs=quizState(lesson), qi=+el.getAttribute('data-q'), oi=+el.getAttribute('data-o');
     if(qs.answers[qi]!==null)return;
     qs.answers[qi]=oi;
+    saveProgress();
     if(qs.answers.every(function(a){return a!==null;})&&!qs.rewarded){
       qs.rewarded=true;
       var score=qs.answers.filter(function(a,i){return a===lesson.quiz[i].answer;}).length;
