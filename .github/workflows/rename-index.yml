@@ -1,0 +1,20 @@
+name: Rename index
+on:
+  push:
+    branches: [keyboard-fix-index]
+    paths: [.github/workflows/rename-index.yml]
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: keyboard-fix-index
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv french-a2-keyboard-index.html index.html
+          git commit -m "Replace index.html with keyboard-fix version"
+          git push
