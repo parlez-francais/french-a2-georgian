@@ -365,3 +365,19 @@ document.addEventListener("click",e=>{
   document.getElementById("pf-build-msg").textContent=pfBuildPicked.join(" ")===target?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");
  }
 });
+/* Match + missing word */
+const PF_MATCH=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
+let pfMatchSel=null,pfMatchDone=new Set();
+function pfGamesHtml(){
+ const ka=[...PF_MATCH].sort((a,b)=>a[1].localeCompare(b[1]));
+ return `<section class="card" id="pf-games" style="margin:16px 0;padding:20px"><h2>${tx("დააკავშირე სიტყვები","Match the words")}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:grid;gap:8px">${PF_MATCH.map(([fr])=>`<button type="button" class="pill ${pfMatchSel===fr?"solid":""}" data-pf-match-fr="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${fr}</button>`).join("")}</div><div style="display:grid;gap:8px">${ka.map(([fr,k])=>`<button type="button" class="pill" data-pf-match-ka="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${k}</button>`).join("")}</div></div><p id="pf-match-msg" style="font-weight:800">${pfMatchDone.size}/${PF_MATCH.length}</p>
+ <h2 style="margin-top:24px">${tx("შეავსე გამოტოვებული სიტყვა","Missing word")}</h2><p style="font-size:20px;font-weight:700">Je ___ apprendre le français.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${["veux","est","merci"].map(w=>`<button type="button" class="pill" data-pf-missing="${w}">${w}</button>`).join("")}</div><p id="pf-missing-msg" style="font-weight:800"></p></section>`;
+}
+function pfMountGames(){if(document.getElementById("pf-games"))return;const b=document.getElementById("pf-builder");if(b)b.insertAdjacentHTML("afterend",pfGamesHtml());}
+new MutationObserver(pfMountGames).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{
+ const fr=e.target.closest?.("[data-pf-match-fr]"),ka=e.target.closest?.("[data-pf-match-ka]"),miss=e.target.closest?.("[data-pf-missing]");
+ if(fr){pfMatchSel=fr.dataset.pfMatchFr;document.getElementById("pf-games").outerHTML=pfGamesHtml();}
+ if(ka&&pfMatchSel){if(ka.dataset.pfMatchKa===pfMatchSel)pfMatchDone.add(pfMatchSel);pfMatchSel=null;document.getElementById("pf-games").outerHTML=pfGamesHtml();}
+ if(miss)document.getElementById("pf-missing-msg").textContent=miss.dataset.pfMissing==="veux"?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");
+});
