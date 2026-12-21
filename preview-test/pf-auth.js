@@ -148,6 +148,7 @@ function ensureModal() {
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
 const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 42px rgba(255,255,255,.9),0 24px 70px rgba(10,16,36,.45)!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
 function openAuthModal(reason = "buy") {
+  const settings=document.getElementById("settings-overlay"); if(settings){settings.classList.remove("open"); settings.setAttribute("aria-hidden","true");}
   ensureModal();
   const overlay = document.getElementById("pf-auth-overlay");
   overlay.dataset.reason = reason;
