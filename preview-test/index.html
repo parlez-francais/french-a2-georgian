@@ -1482,6 +1482,16 @@ nav.bottom button[aria-current="page"]{background:transparent}
 :root[data-theme="dark"] .pill.mint,:root[data-theme="dark"] .checkbtn.on,
 :root[data-theme="dark"] .case-card.done .case-num,
 :root[data-theme="dark"] .plan-task.done .plan-check{color:#06302a}
+
+/* Interactive buttons: hover lift + click press */
+button,a.buy-btn,.pill,.bigbtn,.buybar-btn,.levelcard,.tile,.cat,.lessonrow{transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s ease,filter .16s ease}
+@media(hover:hover){
+ button:hover,a.buy-btn:hover,.pill:hover,.bigbtn:hover,.buybar-btn:hover{transform:translateY(-2px) scale(1.015);filter:brightness(1.06);box-shadow:0 10px 24px rgba(16,25,54,.20)}
+ .levelcard:hover,.tile:hover,.cat:hover,.lessonrow:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,25,54,.16)}
+}
+button:active,a.buy-btn:active,.pill:active,.bigbtn:active,.buybar-btn:active,.levelcard:active,.tile:active,.cat:active,.lessonrow:active{transform:scale(.96)!important;filter:brightness(.96);box-shadow:0 3px 10px rgba(16,25,54,.18)}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(47,102,198,.55);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){button,a.buy-btn,.pill,.bigbtn,.buybar-btn,.levelcard,.tile,.cat,.lessonrow{transition:none}}
 </style>
 </head>
 <body>
