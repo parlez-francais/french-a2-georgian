@@ -351,6 +351,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
   }
   try { await refreshEntitlement(); } catch (e) { console.warn("PF entitlement check failed", e); }
   if (user && !entitled && (wantBuy || localStorage.getItem("pf_pending_purchase"))) openAuthModal("pay");
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")){if(entitled)closeAuthModal(); else renderModal();} window.render?.();});
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
       try { await refreshEntitlement(); } catch {}
