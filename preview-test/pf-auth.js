@@ -145,6 +145,15 @@ function ensureModal() {
   el.addEventListener("click", (e) => { if (e.target === el) closeAuthModal(); });
   el.addEventListener("click", onModalClick);
 }
+
+function showSuccessToast(msg){
+  document.getElementById("pf-success-toast")?.remove();
+  const t=document.createElement("div");t.id="pf-success-toast";
+  t.innerHTML=`<div class="pf-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div><div>${msg}</div>`;
+  const st=document.createElement("style");st.textContent=`#pf-success-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#fff;color:#14213d;border-radius:24px;padding:28px 34px;text-align:center;font-weight:700;font-size:18px;box-shadow:0 24px 70px rgba(10,16,36,.35);animation:pfToastIn .45s cubic-bezier(.22,1,.36,1)}#pf-success-toast.out{opacity:0;transform:translate(-50%,-46%) scale(.96);transition:.4s}.pf-check svg{width:72px;height:72px;fill:none;stroke:#22c55e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.pf-check circle{stroke-dasharray:151;stroke-dashoffset:151;animation:pfDraw .6s ease forwards}.pf-check path{stroke-dasharray:36;stroke-dashoffset:36;animation:pfDraw .45s .45s ease forwards}@keyframes pfDraw{to{stroke-dashoffset:0}}@keyframes pfToastIn{from{opacity:0;transform:translate(-50%,-42%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%)}}`;
+  document.head.appendChild(st);document.body.appendChild(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),450)},2200);
+}
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
 const pfGameStyle=document.createElement("style");pfGameStyle.id="pf-auth-size-fix";pfGameStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 42px rgba(255,255,255,.9),0 24px 70px rgba(10,16,36,.45)!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfGameStyle);
 function openAuthModal(reason = "buy") {
@@ -252,7 +261,7 @@ async function onModalClick(e) {
       if(password.length<8)throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.","Password must be at least 8 characters."));
       try{await invoke("password-reset",{action:"confirm",email:window.__pfResetEmail,code,password});}catch(e){throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));}
       const {error}=await supabase.auth.signInWithPassword({email:window.__pfResetEmail,password}); if(error)throw error;
-      await refreshEntitlement(); closeAuthModal(); window.render?.();
+      await refreshEntitlement(); closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი წარმატებით შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
@@ -267,7 +276,7 @@ async function onModalClick(e) {
       const { error } = await supabase.auth.updateUser({ password, data: { pf_password_set: true } });
       if (error) throw error;
       await refreshEntitlement();
-      window.__pfRecovery=false; closeAuthModal(); window.render?.();
+      window.__pfRecovery=false; closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი წარმატებით შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "save-username") {
       const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე სახელი.","Enter a username."));
       const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("სახელი შენახულია.","Username saved."));
