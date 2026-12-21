@@ -29269,7 +29269,7 @@ function renderSettings(){
     h+='<button type="button" class="pill '+(state.rate===o.value?'solid':'ghost')+'" data-action="rate" data-rate="'+o.value+'" aria-pressed="'+(state.rate===o.value)+'" style="'+(state.rate===o.value?'background:#172554;color:#fff':'background:#fff;color:#101828')+'">'+o.label+'</button>';
   });
   h+='</div>';
-  h+='<button type="button" class="repeat" data-action="repeat" aria-pressed="'+state.repeatTwice+'">'+t('repeatTwice')+'</button>';
+  h+='<button type="button" class="pill "+(state.repeatTwice?"solid":"ghost")+" repeat" data-action="repeat" style="background:"+(state.repeatTwice?"#172554":"#fff")+";color:"+(state.repeatTwice?"#fff":"#c62828")+";border:1px solid "+(state.repeatTwice?"#172554":"#c62828") aria-pressed="'+state.repeatTwice+'">'+t('repeatTwice')+'</button>';
   h+='</div><p class="dim" style="margin-top:10px;font-size:14px;line-height:1.5">'+tx('ხმა თუ არ ისმის, ტელეფონის უხმო რეჟიმი გამორთე და ხმის ღილაკით აუწიე, მერე ისევ დააჭირე სიტყვას.','If you hear no sound, turn off the phone silent mode, raise the volume, then tap the word again.')+'</p></section>';
   h+='<section class="setsec"><h3>'+t('dailyGoal')+'</h3><div class="btnrow" role="group" aria-label="'+t('dailyGoal')+'">';
   [10,20,30].forEach(function(g){
