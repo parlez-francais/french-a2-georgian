@@ -349,13 +349,25 @@ const PF_BUILD=[
 ["Je veux apprendre le français.","ფრანგულის სწავლა მინდა."],
 ["Pouvez-vous m'aider, s'il vous plaît ?","შეგიძლიათ დამეხმაროთ, გეთაყვა?"],
 ["Je suis fatigué aujourd'hui.","დღეს დაღლილი ვარ."],
-["Nous allons au marché demain.","ხვალ ბაზარში მივდივართ."]];
+["Nous allons au marché demain.","ხვალ ბაზარში მივდივართ."],
+["J'habite à Montpellier.","მონპელიეში ვცხოვრობ."],
+["Elle travaille dans un hôtel.","ის სასტუმროში მუშაობს."],
+["Nous avons deux enfants.","ორი შვილი გვყავს."],
+["Tu parles français ?","ფრანგულად ლაპარაკობ?"],
+["Je cherche un travail.","სამსახურს ვეძებ."],
+["Le train arrive à midi.","მატარებელი შუადღეს ჩამოდის."],
+["Je voudrais payer, s'il vous plaît.","გადახდა მსურს, გეთაყვა."],
+["Où sont les toilettes ?","სად არის ტუალეტი?"],
+["Je ne comprends pas.","არ მესმის."],
+["Pouvez-vous répéter lentement ?","შეგიძლიათ ნელა გაიმეოროთ?"],
+["Je vais chez le médecin.","ექიმთან მივდივარ."],
+["Nous mangeons à la maison.","სახლში ვჭამთ."]];
 let pfBuildI=0,pfBuildPicked=[];
 function pfBuildHtml(){
  const [fr,ka]=PF_BUILD[pfBuildI%PF_BUILD.length];
  const words=fr.replace(/[.,?]/g,"").split(" ");
  const shuffled=[...words].sort((a,b)=>(a.length*7+b.charCodeAt(0))-(b.length*7+a.charCodeAt(0)));
- return `<section class="card" id="pf-builder" style="margin:16px 0;padding:20px"><h2>${tx("ააწყვე წინადადება","Build the sentence")}</h2><p class="dim">${ka}</p><div style="min-height:52px;border:2px dashed var(--border,#ccc);border-radius:14px;padding:12px;font-size:20px;font-weight:700">${pfBuildPicked.join(" ")||"…"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${shuffled.map(w=>`<button type="button" class="pill" data-pf-build="${w}" ${pfBuildPicked.filter(x=>x===w).length>=words.filter(x=>x===w).length?"disabled":""}>${w}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="pill" data-pf-build-clear="1">${tx("თავიდან","Reset")}</button><button type="button" class="pill solid" data-pf-build-check="1">${tx("შემოწმება","Check")}</button><button type="button" class="pill" data-pf-build-next="1">${tx("შემდეგი","Next")}</button></div><p id="pf-build-msg" style="font-weight:800"></p></section>`;
+ return `<section class="card" id="pf-builder" style="margin:16px 0;padding:20px"><h2>${tx("ააწყვე წინადადება","Build the sentence")}</h2><p class="dim">${ka}</p><div style="min-height:52px;border:2px dashed var(--border,#ccc);border-radius:14px;padding:12px;font-size:20px;font-weight:700">${pfBuildPicked.join(" ")||"…"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${shuffled.map(w=>`<button type="button" class="pill" data-pf-build="${w}" ${pfBuildPicked.filter(x=>x===w).length>=words.filter(x=>x===w).length?"disabled":""}>${w}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="pill" data-pf-build-clear="1">${tx("თავიდან","Reset")}</button><button type="button" class="pill solid" data-pf-build-check="1">${tx("შემოწმება","Check")}</button><button type="button" class="pill" data-pf-build-next="1">${tx("შემდეგი წინადადება →","Next sentence →")}</button></div><p id="pf-build-msg" style="font-weight:800"></p></section>`;
 }
 function pfMountBuilder(){
  if(!entitled)return;
@@ -374,19 +386,24 @@ document.addEventListener("click",e=>{
   document.getElementById("pf-build-msg").textContent=pfBuildPicked.join(" ")===target?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");
  }
 });
-/* Match + missing word */
-const PF_MATCH=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
-let pfMatchSel=null,pfMatchDone=new Set();
+/* Match + missing word: changeable rounds */
+const PF_MATCH_ALL=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"],["école","სკოლა"],["travail","სამსახური"],["ami","მეგობარი"],["ville","ქალაქი"],["rue","ქუჩა"],["magasin","მაღაზია"],["fromage","ყველი"],["pomme","ვაშლი"],["chien","ძაღლი"],["chat","კატა"],["livre","წიგნი"],["porte","კარი"],["fenêtre","ფანჯარა"],["voiture","მანქანა"],["train","მატარებელი"],["bus","ავტობუსი"],["soleil","მზე"],["pluie","წვიმა"]];
+const PF_MISSING=[["Je ___ apprendre le français.",["veux","est","merci"],"veux"],["Elle ___ à la maison.",["est","veux","pain"],"est"],["Nous ___ au marché.",["allons","est","merci"],"allons"],["Tu ___ un café ?",["veux","sont","gare"],"veux"],["Ils ___ fatigués.",["sont","est","veux"],"sont"],["Je ___ en France.",["habite","mange","bois"],"habite"],["Vous ___ français ?",["parlez","parle","parlons"],"parlez"],["Il ___ du pain.",["mange","boit","va"],"mange"],["Je ___ de l'eau.",["bois","mange","suis"],"bois"],["Où ___ la gare ?",["est","sont","veux"],"est"],["Nous ___ des amis.",["sommes","est","suis"],"sommes"],["Elle ___ demain.",["arrive","arrives","arrivons"],"arrive"]];
+let pfMatchSel=null,pfMatchDone=new Set(),pfMatchRound=0,pfMissI=0,pfMissMsg="";
+function pfMatchSet(){const s=(pfMatchRound*6)%PF_MATCH_ALL.length;return Array.from({length:6},(_,i)=>PF_MATCH_ALL[(s+i)%PF_MATCH_ALL.length]);}
 function pfGamesHtml(){
- const ka=[...PF_MATCH].sort((a,b)=>a[1].localeCompare(b[1]));
- return `<section class="card" id="pf-games" style="margin:16px 0;padding:20px"><h2>${tx("დააკავშირე სიტყვები","Match the words")}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:grid;gap:8px">${PF_MATCH.map(([fr])=>`<button type="button" class="pill ${pfMatchSel===fr?"solid":""}" data-pf-match-fr="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${fr}</button>`).join("")}</div><div style="display:grid;gap:8px">${ka.map(([fr,k])=>`<button type="button" class="pill" data-pf-match-ka="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${k}</button>`).join("")}</div></div><p id="pf-match-msg" style="font-weight:800">${pfMatchDone.size}/${PF_MATCH.length}</p>
- <h2 style="margin-top:24px">${tx("შეავსე გამოტოვებული სიტყვა","Missing word")}</h2><p style="font-size:20px;font-weight:700">Je ___ apprendre le français.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${["veux","est","merci"].map(w=>`<button type="button" class="pill" data-pf-missing="${w}">${w}</button>`).join("")}</div><p id="pf-missing-msg" style="font-weight:800"></p></section>`;
+ const set=pfMatchSet();const ka=[...set].sort((a,b)=>a[1].localeCompare(b[1]));const [sentence,options]=PF_MISSING[pfMissI%PF_MISSING.length];
+ return `<section class="card" id="pf-games" style="margin:16px 0;padding:20px"><h2>${tx("დააკავშირე სიტყვები","Match the words")}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:grid;gap:8px">${set.map(([fr])=>`<button type="button" class="pill ${pfMatchSel===fr?"solid":""}" data-pf-match-fr="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${fr}</button>`).join("")}</div><div style="display:grid;gap:8px">${ka.map(([fr,k])=>`<button type="button" class="pill" data-pf-match-ka="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${k}</button>`).join("")}</div></div><p id="pf-match-msg" style="font-weight:800">${pfMatchDone.size}/6</p><button type="button" class="pill solid" data-pf-match-next="1">${tx("შემდეგი სიტყვები →","Next words →")}</button>
+ <h2 style="margin-top:24px">${tx("შეავსე გამოტოვებული სიტყვა","Missing word")}</h2><p style="font-size:20px;font-weight:700">${sentence}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${options.map(w=>`<button type="button" class="pill" data-pf-missing="${w}">${w}</button>`).join("")}</div><p id="pf-missing-msg" style="font-weight:800">${pfMissMsg}</p><button type="button" class="pill solid" data-pf-missing-next="1">${tx("შემდეგი წინადადება →","Next sentence →")}</button></section>`;
 }
 function pfMountGames(){if(!entitled)return;if(document.getElementById("pf-games"))return;const b=document.getElementById("pf-builder");if(b)b.insertAdjacentHTML("afterend",pfGamesHtml());}
 new MutationObserver(pfMountGames).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{
+ const g=document.getElementById("pf-games");if(!g)return;
  const fr=e.target.closest?.("[data-pf-match-fr]"),ka=e.target.closest?.("[data-pf-match-ka]"),miss=e.target.closest?.("[data-pf-missing]");
- if(fr){pfMatchSel=fr.dataset.pfMatchFr;document.getElementById("pf-games").outerHTML=pfGamesHtml();}
- if(ka&&pfMatchSel){if(ka.dataset.pfMatchKa===pfMatchSel)pfMatchDone.add(pfMatchSel);pfMatchSel=null;document.getElementById("pf-games").outerHTML=pfGamesHtml();}
- if(miss)document.getElementById("pf-missing-msg").textContent=miss.dataset.pfMissing==="veux"?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");
+ if(e.target.closest?.("[data-pf-match-next]")){pfMatchRound++;pfMatchSel=null;pfMatchDone=new Set();g.outerHTML=pfGamesHtml();}
+ else if(e.target.closest?.("[data-pf-missing-next]")){pfMissI++;pfMissMsg="";g.outerHTML=pfGamesHtml();}
+ else if(fr){pfMatchSel=fr.dataset.pfMatchFr;g.outerHTML=pfGamesHtml();}
+ else if(ka&&pfMatchSel){if(ka.dataset.pfMatchKa===pfMatchSel)pfMatchDone.add(pfMatchSel);pfMatchSel=null;g.outerHTML=pfGamesHtml();}
+ else if(miss){pfMissMsg=miss.dataset.pfMissing===PF_MISSING[pfMissI%PF_MISSING.length][2]?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");g.outerHTML=pfGamesHtml();}
 });
