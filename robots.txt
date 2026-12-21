@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parlez-francais.github.io/french-a2-georgian/sitemap.xml
