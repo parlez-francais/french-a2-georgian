@@ -172,7 +172,7 @@ function renderModal(msg = "", isErr = false) {
   let h = msg ? `<p class="pf-auth-status${isErr ? " err" : ""}">${esc(msg)}</p>` : "";
   if (!user) {
     h += `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
-      <label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
+      <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
       <button type="button" class="pf-auth-primary" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>
       <button type="button" class="pf-auth-ghost" data-pf="email-login">${tx("უკვე გაქვს ანგარიში? შესვლა", "Already have an account? Sign in")}</button>
@@ -222,7 +222,7 @@ async function onModalClick(e) {
       const email = document.getElementById("pf-email").value.trim();
       const password = document.getElementById("pf-login-password").value;
       if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "" }, emailRedirectTo: location.origin + location.pathname } });
       if (error) throw error;
       if (data.session) { await refreshEntitlement(); renderModal(tx("ანგარიში შეიქმნა.", "Account created.")); }
       else renderModal(tx("შეამოწმე ელფოსტა და დაადასტურე ანგარიში.", "Check your email and confirm your account."));
