@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parlez français — ფრანგული A1–A2 ქართულად</title>
+<meta name="description" content="ფრანგული ენის A1–A2 კურსი ქართულად: 24 გაკვეთილი, 3 000 სიტყვა, 1 020 წინადადება და 480 დიალოგური სიტუაცია.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://parlez-francais.github.io/french-a2-georgian/">
+<link rel="icon" href="assets/logo-pf.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Georgian",sans-serif;background:#f6f7fb;color:#101936}
+.wrap{max-width:1080px;margin:auto;padding:20px}.top{display:flex;align-items:center;gap:12px;background:#0a1024;color:#fff;border-radius:22px;padding:14px 18px}
+.top img{width:48px;height:48px;border-radius:50%;object-fit:cover}.brand{font-size:24px;font-weight:900}.brand span{color:#ff5a4e}.badge{margin-left:auto;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;font-weight:800}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding:42px 6px}.hero img{width:100%;border-radius:28px;box-shadow:0 20px 50px #10193622}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;margin:0 0 16px}.lead{font-size:20px;line-height:1.55;color:#46506f}.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.stats b{background:#fff;border:1px solid #dfe3f2;border-radius:999px;padding:9px 13px}
+.card{background:#fff;border:1px solid #dfe3f2;border-radius:26px;padding:24px;box-shadow:0 16px 40px #10193614}.card h2{margin-top:0}.steps{line-height:1.7;color:#46506f}
+button,a.btn{appearance:none;border:0;border-radius:16px;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none;display:flex;justify-content:center;align-items:center;gap:10px;width:100%}
+.google{background:#fff;color:#17203c;border:1px solid #cfd6ea}.buy{background:#17265c;color:#fff}.claim{background:#159947;color:#fff}.signout{background:#eef1f8;color:#17203c}
+button:disabled{opacity:.45;cursor:not-allowed}input{width:100%;padding:15px;border:1px solid #cfd6ea;border-radius:16px;font:inherit;margin:8px 0 12px;text-transform:uppercase}
+.status{border-radius:16px;padding:13px 15px;background:#eef3ff;color:#24366f;line-height:1.45;margin:14px 0}.status.err{background:#fff0ef;color:#8c2119}.status.ok{background:#e9f8ee;color:#116b32}
+.hidden{display:none!important}.small{font-size:14px;color:#687391;line-height:1.5}.price{font-size:34px;font-weight:950}.g{font-weight:950;font-size:22px}
+iframe{width:100%;height:calc(100dvh - 24px);border:0;border-radius:24px;background:#fff}.coursebar{display:flex;gap:12px;align-items:center;margin:16px 0}.coursebar button{width:auto}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:26px}.wrap{padding:12px}.brand{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="shell">
+  <header class="top"><img src="assets/logo-pf.png" alt="PF"><div class="brand">Parlez <span>français</span></div><div class="badge">A1–A2</div></header>
+  <section class="hero">
+    <div>
+      <h1>ფრანგულის სწავლა ქართულად</h1>
+      <p class="lead">A1 და A2 ერთად — გაკვეთილები, სიტყვები, წინადადებები, დიალოგები, გრამატიკა და საუბრის ვარჯიში.</p>
+      <div class="stats"><b>24 გაკვეთილი</b><b>3 000 სიტყვა</b><b>1 020 წინადადება</b><b>480 სიტუაცია</b></div>
+      <p class="small">სრული კურსი იხსნება მხოლოდ შეძენის შემდეგ. შესვლა Google-ით ინახავს შენს წვდომასა და პროგრესს ტელეფონსა და კომპიუტერზე.</p>
+    </div>
+    <img src="assets/hero.webp" alt="პარიზი">
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>კურსში შესვლა</h2>
+    <ol class="steps">
+      <li>შედი Google-ით.</li>
+      <li>თუ კურსი ნაყიდი გაქვს, ერთხელ ჩაწერე ელფოსტით მიღებული გასაღები.</li>
+      <li>შემდეგ კურსი ავტომატურად გაიხსნება ამ Google ანგარიშზე.</li>
+    </ol>
+    <div id="status" class="status">მოწმდება შესვლის მდგომარეობა…</div>
+
+    <div id="signedOut">
+      <button id="googleBtn" class="google"><span class="g">G</span> Google-ით შესვლა</button>
+      <p class="small">ჯერ არ გაქვს კურსი?</p>
+      <a class="btn buy" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener">ყიდვა — <span class="price">4,99&nbsp;€</span></a>
+      <p class="small">ერთჯერადი გადახდა Gumroad-ის უსაფრთხო გვერდზე. გასაღები მოვა ელფოსტით.</p>
+    </div>
+
+    <div id="signedIn" class="hidden">
+      <p id="userLine" class="small"></p>
+      <label for="license"><b>ლიცენზიის გასაღები</b></label>
+      <input id="license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <button id="claimBtn" class="claim">გილოცავთ! გაააქტიურე გასაღები</button>
+      <p class="small">გასაღები მხოლოდ ერთ Google ანგარიშს დაუკავშირდება. შეინახე ელფოსტა.</p>
+      <button id="signOutBtn" class="signout">გამოსვლა</button>
+    </div>
+  </section>
+  <p class="small"><a href="https://parlez-francais.github.io/french-a2-georgian/privacy.html">კონფიდენციალურობა</a></p>
+</main>
+
+<section class="wrap hidden" id="courseWrap">
+  <div class="coursebar"><strong>Parlez français</strong><span id="courseUser" class="small"></span><button id="courseSignOut" class="signout">გამოსვლა</button></div>
+  <iframe id="courseFrame" title="Parlez français კურსი" allow="microphone; autoplay"></iframe>
+</section>
+
+<script src="config.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const status = (msg, kind="") => { $("status").textContent = msg; $("status").className = "status " + kind; };
+const purchased = new URLSearchParams(location.search).get("purchased") === "1";
+if (purchased) {
+  localStorage.setItem("pf_pending_purchase", "1");
+  history.replaceState({}, "", location.pathname);
+}
+if (!window.PF_SUPABASE?.publishableKey) {
+  status("Preview მზადაა, მაგრამ Supabase publishable key ჯერ არ არის ჩასმული config.js-ში.", "err");
+  $("googleBtn").disabled = true;
+} else {
+  const pf = await import("./pf-protected-client.js");
+  async function openCourse(user) {
+    status("კურსი იხსნება…", "ok");
+    await pf.openProtectedCourse($("courseFrame"));
+    localStorage.removeItem("pf_pending_purchase");
+    $("shell").classList.add("hidden");
+    $("courseWrap").classList.remove("hidden");
+    $("courseUser").textContent = user?.email || "";
+  }
+  async function refresh() {
+    const user = await pf.currentUser();
+    if (!user) {
+      $("signedOut").classList.remove("hidden"); $("signedIn").classList.add("hidden");
+      status(localStorage.getItem("pf_pending_purchase") ? "გილოცავთ! ჯერ შედი Google-ით, შემდეგ გაააქტიურე გასაღები." : "შედი Google-ით კურსის გასახსნელად.");
+      return;
+    }
+    $("signedOut").classList.add("hidden"); $("signedIn").classList.remove("hidden");
+    $("userLine").textContent = "შესული ხარ: " + (user.email || "Google ანგარიში");
+    try { await openCourse(user); }
+    catch (e) {
+      status(e.message === "license_required" || e.message === "course_locked"
+        ? "Google შესვლა მუშაობს. ახლა ჩაწერე Gumroad-ის გასაღები."
+        : "კურსი ჯერ ვერ გაიხსნა: " + e.message, e.message === "license_required" ? "" : "err");
+    }
+  }
+  $("googleBtn").onclick = async () => { $("googleBtn").disabled = true; status("Google-ზე გადამისამართება…"); try { await pf.signInWithGoogle(); } catch(e){ status(e.message,"err"); $("googleBtn").disabled=false; } };
+  $("claimBtn").onclick = async () => {
+    const key = $("license").value.trim(); if (!key) return status("ჩაწერე გასაღები.", "err");
+    $("claimBtn").disabled = true; status("გასაღები მოწმდება სერვერზე…");
+    try { await pf.claimLicense(key); await refresh(); }
+    catch(e){ status("გასაღები ვერ გააქტიურდა: " + e.message, "err"); }
+    finally { $("claimBtn").disabled = false; }
+  };
+  const out = async () => { await pf.signOut(); location.reload(); };
+  $("signOutBtn").onclick = out; $("courseSignOut").onclick = out;
+  pf.supabase.auth.onAuthStateChange(() => setTimeout(refresh, 0));
+  await refresh();
+}
+</script>
+</body>
+</html>
