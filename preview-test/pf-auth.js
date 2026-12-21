@@ -407,7 +407,7 @@ html[data-theme=dark] .pf-box{background:#141b2e;color:#eef2ff}`;
 document.head.appendChild(pfGamesCss);
 function pfPool(groups){try{return (groups||[]).flatMap(g=>g.items||[]).filter(x=>x.fr&&x.ka);}catch(e){return[];}}
 function pfDeck(items){let d=[],i=0;return()=>{if(i>=d.length){d=[...items].sort(()=>Math.random()-.5);i=0;}return d[i++];};}
-const pfWordPool=(()=>{const seen=new Set(),out=[];for(const w of pfPool(window.WORD_GROUPS)){const k=w.fr+"|"+w.ka;if(!seen.has(k)){seen.add(k);out.push([w.fr,w.ka]);}}return out.length?out:PF_MATCH_FALLBACK;})();
+const pfWordPool=(()=>{const seen=new Set(),out=[];for(const w of pfPool(window.WORD_GROUPS)){if(w.fr.split(/\s+/).length>2||w.ka.split(/\s+/).length>3)continue;const k=w.fr+"|"+w.ka;if(!seen.has(k)){seen.add(k);out.push([w.fr,w.ka]);}}return out.length?out:PF_MATCH_FALLBACK;})();
 const pfSentPool=(()=>{const seen=new Set(),out=[];for(const s of pfPool(window.SENTENCE_GROUPS)){const n=s.fr.replace(/[.,?!]/g,"").split(/\s+/).length;if(n>=3&&n<=10&&!seen.has(s.fr)){seen.add(s.fr);out.push([s.fr,s.ka]);}}return out;})();
 const pfNextWord=pfDeck(pfWordPool),pfNextSent=pfDeck(pfSentPool);
 /* Sentence builder */
