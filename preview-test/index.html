@@ -29264,7 +29264,7 @@ function renderSettings(){
   h+='<section class="setsec"><h3>'+icon('turtle',18)+' '+t('voiceSpeed')+'</h3>';
   h+='<div class="speed"><div class="seg" role="group" aria-label="'+tx('ხმის სიჩქარე','Voice speed')+'">';
   options.forEach(function(o){
-    h+='<button type="button" data-action="rate" data-rate="'+o.value+'" aria-pressed="'+(state.rate===o.value)+'">'+o.label+'</button>';
+    h+='<button type="button" data-action="rate" data-rate="'+o.value+'" aria-pressed="'+(state.rate===o.value)+'" style="'+(state.rate===o.value?'background:#172554;color:#fff':'background:#fff;color:#101828')+'">'+o.label+'</button>';
   });
   h+='</div>';
   h+='<button type="button" class="repeat" data-action="repeat" aria-pressed="'+state.repeatTwice+'">'+t('repeatTwice')+'</button>';
