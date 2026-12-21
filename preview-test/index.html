@@ -27466,7 +27466,7 @@ function lockedPreviewHtml(tab){
   }else if(tab==='dialogues'){
     h+='<h2 class="sec" style="margin-bottom:12px">'+(en?'Dialogue topics':'დიალოგების თემები')+' · '+levelName(level)+'</h2>';
     h+='<div class="dialogue-grid">';
-    dialoguesFor(level).slice(0,6).forEach(function(d){
+    dialoguesFor(level).forEach(function(d){
       var v=dialogueVisual(d);
       h+='<div class="card dialogue-card"><span class="dialogue-visual '+v.cls+'">'+icon(v.icon,34)+'</span>';
       h+='<span class="dialogue-copy"><span class="dialogue-title">'+esc(tt(d.title))+'</span>';

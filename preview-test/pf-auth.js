@@ -174,9 +174,9 @@ function renderModal(msg = "", isErr = false) {
     h += `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შედი Google-ით. კურსი და პროგრესი ამ Google ანგარიშზე შეინახება.", "Sign in with Google before buying. The course and your progress will be saved to this Google account.")}</p>
       <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>
       <div class="pf-auth-or">${tx("ან ელფოსტითა და პაროლით", "or with email and password")}</div>
-      <label class="pf-auth-label">Email<input id="pf-email" type="email" autocomplete="email"></label>
+      <label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
-      <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button>`;
+      <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button><button type="button" class="pf-auth-ghost" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>`;
   } else if (entitled) {
     h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
       <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ Google-ით შესვლა გახსნის კურსს.", "Full access is active. From now on, Google sign-in alone opens the course.")}</p>
@@ -217,6 +217,14 @@ async function onModalClick(e) {
       if (error) throw error;
       await refreshEntitlement(); renderModal();
       if (!entitled) sessionStorage.setItem(PENDING_BUY, "1");
+    } else if (action === "email-signup") {
+      const email = document.getElementById("pf-email").value.trim();
+      const password = document.getElementById("pf-login-password").value;
+      if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+      if (error) throw error;
+      if (data.session) { await refreshEntitlement(); renderModal(tx("ანგარიში შეიქმნა.", "Account created.")); }
+      else renderModal(tx("შეამოწმე ელფოსტა და დაადასტურე ანგარიში.", "Check your email and confirm your account."));
     } else if (action === "set-password") {
       const password = document.getElementById("pf-password").value;
       if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
@@ -285,12 +293,14 @@ function renderAccount() {
   if (!host) return;
   host.innerHTML = `<h3>${tx("ანგარიში", "Account")}</h3>` + (user
     ? `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
-       <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button></div>`
+       <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button><button type="button" class="pill" data-pf-settings="sign-out">${tx("გამოსვლა", "Sign out")}</button></div>`
     : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შედი Google-ით, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">G&nbsp; ${tx("Google-ით შესვლა", "Sign in with Google")}</button></div>`);
 }
-document.addEventListener("click", (e) => {
-  if (e.target.closest?.("[data-pf-settings]")) openAuthModal(user ? "account" : "buy");
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest?.("[data-pf-settings]"); if (!b) return;
+  if (b.dataset.pfSettings === "sign-out") { await supabase.auth.signOut(); entitled=false; creator=false; user=null; window.PF_SERVER_ENTITLED=false; renderAccount(); window.render?.(); }
+  else openAuthModal(user ? "account" : "buy");
 });
 new MutationObserver(() => { if (document.getElementById("pf-account-settings") && !document.getElementById("pf-account-settings").innerHTML) renderAccount(); })
   .observe(document.body, { childList: true, subtree: true });
