@@ -162,6 +162,14 @@ function passwordFormHtml() {
     <span style="display:flex;gap:8px;align-items:center"><input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო", "At least 8 characters")}" style="flex:1"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="width:auto;padding:10px 14px">👁</button></span></label>
     <button type="button" class="pf-auth-primary" data-pf="set-password">${tx("პაროლის შენახვა", "Save password")}</button>`;
 }
+function manageHtml(){const u=esc(user?.user_metadata?.username||user?.user_metadata?.full_name||"");return `<div style="border-top:1px solid #e2e8f0;margin-top:14px;padding-top:14px;display:grid;gap:10px">
+<label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-manage-username" value="${u}" autocomplete="username"></label>
+<button type="button" class="pf-auth-ghost" data-pf="save-username">${tx("სახელის შენახვა","Save username")}</button>
+<label class="pf-auth-label">${tx("ახალი პაროლი","New password")}<span style="display:flex;gap:8px;align-items:center"><input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო","At least 8 characters")}" style="flex:1"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-password" style="width:auto;padding:10px 14px">👁</button></span></label>
+<button type="button" class="pf-auth-ghost" data-pf="set-password">${tx("პაროლის შეცვლა","Change password")}</button>
+<button type="button" class="pf-auth-ghost" data-pf="reset-password">${tx("პაროლის აღდგენის ბმული ელფოსტაზე","Email me a password reset link")}</button>
+<button type="button" class="pf-auth-ghost" data-pf="delete-account" style="color:#b91c1c;border-color:#fecaca">${tx("ანგარიშის წაშლა","Delete account")}</button>
+<p class="pf-auth-dim">${tx("წვდომა","Access")}: ${entitled?tx("სრული კურსი აქტიურია","Full course active"):tx("უფასო ვერსია","Free version")}${user?.created_at?" · "+tx("ანგარიში შექმნილია","Account created")+" "+new Date(user.created_at).toLocaleDateString():""}</p></div>`;}
 let authMode="signup";
 const isGoogleUser=()=> (user?.app_metadata?.providers||[]).includes("google") || user?.app_metadata?.provider==="google";
 const signedInText=()=> isGoogleUser() ? tx("შესული ხარ Google-ით","Signed in with Google") : tx("შესული ხარ ელფოსტით","Signed in with email");
@@ -192,7 +200,7 @@ function renderModal(msg = "", isErr = false) {
   } else if (entitled) {
     h += `<p class="pf-auth-dim">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
       <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ ანგარიშში შესვლა გახსნის კურსს.", "Full access is active. From now on, account sign-in alone opens the course.")}</p>
-      ${needsPassword() ? passwordFormHtml() : ""}
+      ${manageHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   } else {
     h += `<p class="pf-auth-dim">${signedInText()}</p>`;
@@ -200,8 +208,8 @@ function renderModal(msg = "", isErr = false) {
     h += `<button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
       <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ ანგარიშში შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only account sign-in works.")}</p>
       <label class="pf-auth-label">${tx("უკვე იყიდე? ლიცენზიის გასაღები", "Already bought? Licence key")}
-      <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-      <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>
+      <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX"></label>
+      <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>${manageHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   }
   body.innerHTML = h;
@@ -248,6 +256,15 @@ async function onModalClick(e) {
       if (error) throw error;
       await refreshEntitlement();
       renderModal(tx("პაროლი შენახულია.", "Password saved."));
+    } else if (action === "save-username") {
+      const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე სახელი.","Enter a username."));
+      const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("სახელი შენახულია.","Username saved."));
+    } else if (action === "reset-password") {
+      const {error}=await supabase.auth.resetPasswordForEmail(user.email,{redirectTo:location.origin+location.pathname}); if(error)throw error; renderModal(tx("აღდგენის ბმული ელფოსტაზე გაიგზავნა.","Reset link sent to your email."));
+    } else if (action === "delete-account") {
+      if(!confirm(tx("ნამდვილად წავშალო ანგარიში? კურსზე წვდომა და პროგრესი დაიკარგება.","Really delete account? Course access and progress will be lost."))) return;
+      await invoke("delete-account",{confirm:"DELETE"});
+      await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;closeAuthModal();window.render?.();
     } else if (action === "pay") {
       openGumroadOverlay();
     } else if (action === "claim") {
