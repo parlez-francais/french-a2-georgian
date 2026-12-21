@@ -216,6 +216,7 @@ function renderModal(msg = "", isErr = false) {
   body.innerHTML = h;
 }
 
+function renderResetCode(msg=""){const body=document.getElementById("pf-auth-body");const title=document.getElementById("pf-auth-title");if(!body)return;title.textContent=tx("პაროლის აღდგენა","Reset password");body.innerHTML=(msg?`<p class="pf-auth-status err">${esc(msg)}</p>`:"")+`<p class="pf-auth-dim">${tx("ელფოსტაზე 6-ნიშნა კოდი გამოგეგზავნა. ჩაწერე აქ, ამავე გვერდზე.","A 6-digit code was sent to your email. Enter it here, on this same page.")}</p><label class="pf-auth-label">${tx("კოდი","Code")}<input id="pf-reset-code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"></label><label class="pf-auth-label">${tx("ახალი პაროლი","New password")}<input id="pf-reset-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო","At least 8 characters")}"></label><button type="button" class="pf-auth-primary" data-pf="reset-code">${tx("პაროლის შეცვლა","Change password")}</button>`;}
 function cleanEmail(v){return String(v||"").trim().toLowerCase().replace(/\s+/g,"");}
 function requireEmail(v){const email=cleanEmail(v); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error(tx("ელფოსტა არასწორადაა ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com")); return email;}
 async function onModalClick(e) {
@@ -246,7 +247,13 @@ async function onModalClick(e) {
       const email = requireEmail(document.getElementById("pf-email").value);
       const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
       if(error)throw error;
-      renderModal(tx("პაროლის აღდგენის ბმული ელფოსტაზე გაიგზავნა. გახსენი და დააყენე ახალი პაროლი.","Password reset link sent to your email. Open it and set a new password."));
+      window.__pfResetEmail=email; renderResetCode();
+    } else if (action === "reset-code") {
+      const code=document.getElementById("pf-reset-code").value.trim(); const password=document.getElementById("pf-reset-password").value;
+      if(password.length<8)throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.","Password must be at least 8 characters."));
+      const {error}=await supabase.auth.verifyOtp({email:window.__pfResetEmail,token:code,type:"recovery"}); if(error)throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));
+      const {error:e2}=await supabase.auth.updateUser({password}); if(e2)throw e2;
+      await refreshEntitlement(); closeAuthModal(); window.render?.();
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
