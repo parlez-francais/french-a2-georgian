@@ -261,7 +261,7 @@ async function onModalClick(e) {
       const { error } = await supabase.auth.updateUser({ password, data: { pf_password_set: true } });
       if (error) throw error;
       await refreshEntitlement();
-      renderModal(tx("პაროლი შენახულია.", "Password saved."));
+      window.__pfRecovery=false; closeAuthModal(); window.render?.();
     } else if (action === "save-username") {
       const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე სახელი.","Enter a username."));
       const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("სახელი შენახულია.","Username saved."));
@@ -350,6 +350,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
 
 /* Boot + return-from-Google / return-from-Gumroad handling. */
 (async () => {
+  const isRecovery=location.hash.includes("type=recovery"); if(isRecovery)window.__pfRecovery=true;
   const params = new URLSearchParams(location.search);
   const wantBuy = params.get("pf_buy") === "1" || sessionStorage.getItem(PENDING_BUY) === "1";
   if (params.get("purchased") === "1") localStorage.setItem("pf_pending_purchase", "1");
@@ -357,11 +358,11 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
     history.replaceState({}, "", location.pathname);
   }
   try { await refreshEntitlement(); } catch (e) { console.warn("PF entitlement check failed", e); }
-  if (location.hash.includes("type=recovery") && user) { openAuthModal("account"); }
+  if (isRecovery && user) { openAuthModal("account"); }
   else if (user && !entitled && (wantBuy || localStorage.getItem("pf_pending_purchase"))) openAuthModal("pay");
-  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")){closeAuthModal();} window.render?.();});
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")&&!window.__pfRecovery){closeAuthModal();} window.render?.();});
   supabase.auth.onAuthStateChange(async (event) => {
-    if (event === "PASSWORD_RECOVERY") { try{await refreshEntitlement();}catch{} openAuthModal("account"); return; }
+    if (event === "PASSWORD_RECOVERY") { window.__pfRecovery=true; try{await refreshEntitlement();}catch{} openAuthModal("account"); return; }
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
       try { await refreshEntitlement(); } catch {}
       const ov=document.getElementById("pf-auth-overlay");
