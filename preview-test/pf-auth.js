@@ -231,15 +231,14 @@ async function onModalClick(e) {
       const password = document.getElementById("pf-login-password").value;
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      await refreshEntitlement(); renderModal();
-      if (!entitled) sessionStorage.setItem(PENDING_BUY, "1");
+      await refreshEntitlement(); closeAuthModal(); window.render?.();
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
       if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "", pf_password_set: true }, emailRedirectTo: location.origin + location.pathname } });
       if (error) throw error;
-      if (data.session) { await refreshEntitlement(); renderModal(tx("ანგარიში შეიქმნა.", "Account created.")); }
+      if (data.session) { await refreshEntitlement(); closeAuthModal(); window.render?.(); }
       else renderModal(tx("შეამოწმე ელფოსტა და დაადასტურე ანგარიში.", "Check your email and confirm your account."));
     } else if (action === "set-password") {
       const password = document.getElementById("pf-password").value;
@@ -255,7 +254,7 @@ async function onModalClick(e) {
       if (!key) throw new Error(tx("ჩაწერე გასაღები.", "Enter the key."));
       await claimLicense(key);
       sessionStorage.removeItem(PENDING_BUY);
-      renderModal(tx("კურსი გახსნილია ამ ანგარიშზე.", "The course is open on this account."));
+      closeAuthModal(); window.render?.();
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
       entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false;
