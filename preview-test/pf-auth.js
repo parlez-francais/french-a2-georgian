@@ -146,6 +146,7 @@ function ensureModal() {
   el.addEventListener("click", onModalClick);
 }
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
+const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;animation:pfPop .28s cubic-bezier(.2,.9,.25,1.15)}@keyframes pfPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
 function openAuthModal(reason = "buy") {
   ensureModal();
   const overlay = document.getElementById("pf-auth-overlay");
