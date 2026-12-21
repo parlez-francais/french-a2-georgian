@@ -1,0 +1,35 @@
+name: Deploy preview-test
+on:
+  push:
+    paths:
+      - 'preview-test.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack preview-test
+        run: |
+          rm -rf preview-test _tmp_unpack
+          mkdir -p preview-test _tmp_unpack
+          unzip -q preview-test.zip -d _tmp_unpack
+          rm -rf _tmp_unpack/__MACOSX
+          if [ -f _tmp_unpack/preview-test/index.html ]; then
+            cp -a _tmp_unpack/preview-test/. preview-test/
+          elif [ -f _tmp_unpack/index.html ]; then
+            cp -a _tmp_unpack/. preview-test/
+          else
+            cp -a _tmp_unpack/. preview-test/
+          fi
+          rm -rf _tmp_unpack preview-test.zip .github/workflows/deploy-preview-test.yml
+          ls -la preview-test
+      - name: Commit preview-test
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A preview-test preview-test.zip .github/workflows/deploy-preview-test.yml
+          git commit -m "Deploy preview-test"
+          git push
