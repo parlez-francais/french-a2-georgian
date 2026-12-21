@@ -12,7 +12,7 @@ export const supabase = createClient(cfg.url, cfg.publishableKey, {
 const GUMROAD_URL = "https://parlezfrancais.gumroad.com/l/baifeg?wanted=true";
 const PENDING_BUY = "pf_pending_buy_after_login";
 let user = null, entitled = false, creator = false, access = null, busy = false;
-window.PF_SERVER_ENTITLED = false;
+window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED;
 
 const ka = () => (window.state?.lang || "ka") !== "en";
 const tx = (a, b) => (ka() ? a : b);
@@ -65,7 +65,7 @@ export async function refreshEntitlement() {
       if (e.message !== "license_required" && e.message !== "course_not_uploaded") throw e;
     }
   }
-  window.PF_SERVER_ENTITLED = entitled;
+  window.PF_SERVER_ENTITLED = entitled; try{localStorage.setItem("pf_entitled_cache",entitled?"1":"0")}catch{}
   window.PF_CREATOR = creator;
   if (window.state) { window.state.unlocked = entitled; window.state.licenseKey = ""; }
   renderAccount();
@@ -295,7 +295,7 @@ async function onModalClick(e) {
       closeAuthModal(); window.render?.();
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
-      entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false;
+      entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED;
       renderAccount(); window.render?.(); renderModal();
     }
   } catch (err) {
@@ -382,7 +382,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
       const ov=document.getElementById("pf-auth-overlay");
       if (ov?.classList.contains("open") && !window.__pfJustLoggedIn) renderModal();
     }
-    if (event === "SIGNED_OUT") { user = null; entitled = false; window.PF_SERVER_ENTITLED = false; renderAccount(); window.render?.(); }
+    if (event === "SIGNED_OUT") { user = null; entitled = false; window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED; renderAccount(); window.render?.(); }
   });
 })();
 const PF_MATCH_FALLBACK=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
