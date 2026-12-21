@@ -1518,6 +1518,7 @@ button:not(.pill):not(.bigbtn):not(.buybar-btn):not(.speakbtn):not(.iconbtn):not
 .fr.speaking,.speaking .fr{color:#b8860b;text-shadow:0 0 18px rgba(255,193,7,.85),0 0 4px rgba(255,193,7,.9)}
 button:hover,button:active{transform:none!important}
 .tile,.cat,.dialogue-card,button.tile{background:#fff!important;opacity:1!important;color:#101828!important}
+.seg button[aria-pressed="true"]{background:#172554!important;color:#fff!important}.seg button[aria-pressed="false"]{background:#fff!important;color:#101828!important}
 </style>
 </head>
 <body>
@@ -29235,7 +29236,7 @@ function applyTheme(theme,animate){
 
 /* ===== Shell & navigation ===== */
 function renderSettings(){
-  var options=[{value:0.55,label:t('verySlow')},{value:0.75,label:t('slow')},{value:1,label:t('normal')}];
+  var options=[{value:0.75,label:t('slow')},{value:0.55,label:t('verySlow')},{value:1,label:t('normal')}];
   var h='';
   /* Preview-only view switch: Admin preview and the locked customer
      view side by side, here in settings and nowhere on the page. */
