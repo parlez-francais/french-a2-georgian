@@ -146,7 +146,7 @@ function ensureModal() {
   el.addEventListener("click", onModalClick);
 }
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
-const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .38s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .3s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
+const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
 function openAuthModal(reason = "buy") {
   ensureModal();
   const overlay = document.getElementById("pf-auth-overlay");
@@ -304,8 +304,8 @@ function renderAccount() {
   host.innerHTML = `<h3>${tx("ანგარიში", "Account")}</h3>` + (user
     ? `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button><button type="button" class="pill" data-pf-settings="sign-out">${tx("გამოსვლა", "Sign out")}</button></div>`
-    : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შედი Google-ით, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
-       <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">G&nbsp; ${tx("Google-ით შესვლა", "Sign in with Google")}</button></div>`);
+    : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შექმენი ანგარიში ან შედი, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
+       <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის შექმნა / შესვლა", "Create account / Sign in")}</button></div>`);
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("[data-pf-settings]"); if (!b) return;
