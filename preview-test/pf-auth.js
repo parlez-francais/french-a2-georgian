@@ -65,7 +65,7 @@ export async function refreshEntitlement() {
       if (e.message !== "license_required" && e.message !== "course_not_uploaded") throw e;
     }
   }
-  window.PF_SERVER_ENTITLED = entitled; try{localStorage.setItem("pf_entitled_cache",entitled?"1":"0")}catch{}
+  window.PF_SERVER_ENTITLED = entitled; try{localStorage.setItem("pf_entitled_cache",entitled?"1":"0");document.documentElement.classList.toggle("pf-entitled",entitled)}catch{}
   window.PF_CREATOR = creator;
   if (window.state) { window.state.unlocked = entitled; window.state.licenseKey = ""; }
   renderAccount();
