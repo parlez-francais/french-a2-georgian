@@ -393,8 +393,8 @@ const pfGamesCss=document.createElement("style");pfGamesCss.textContent=`
 .pf-chip{width:100%;padding:14px 16px;border-radius:16px;border:2px solid #d7def5;background:#fff;color:#172554;font-weight:800;font-size:17px;text-align:left;cursor:pointer;transition:all .18s;box-shadow:0 2px 8px rgba(23,37,84,.06)}
 .pf-chip:hover{border-color:#172554;transform:translateY(-1px)}
 .pf-chip.sel{background:#172554;color:#fff;border-color:#172554;box-shadow:0 6px 18px rgba(23,37,84,.35)}
-.pf-chip.ok{background:#16a34a!important;color:#fff!important;border-color:#15803d!important;opacity:1}
-.pf-chip.bad{background:#dc2626!important;color:#fff!important;border-color:#b91c1c!important;animation:pfshake .35s}
+#pf-games .pf-chip.ok,.pf-chip.ok{background:#16a34a!important;background-color:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#15803d!important;opacity:1!important}
+#pf-games .pf-chip.bad,.pf-chip.bad{background:#dc2626!important;background-color:#dc2626!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#b91c1c!important;animation:pfshake .35s}
 @keyframes pfshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .pf-word{width:auto;text-align:center}
 .pf-bar{height:10px;background:#e5e9f7;border-radius:99px;overflow:hidden;margin:12px 0}
