@@ -1513,6 +1513,7 @@ button:not(.pill):not(.bigbtn):not(.buybar-btn):not(.speakbtn):not(.iconbtn):not
 @media(hover:hover){button:not(.pill):not(.bigbtn):not(.buybar-btn):not(.speakbtn):not(.iconbtn):not(.navbtn):not(.levelcard):not(.tile):not(.cat):not(.lessonrow):hover{transform:none!important;filter:none!important;box-shadow:none!important}}
 @media(hover:hover){.phrase:hover,.wordrow:hover,.bubble:hover,.conj-main:hover,.phrase *:hover,.wordrow *:hover{transform:none!important;scale:1!important;filter:none!important}}
 [data-theme="dark"] .phrase .pron,[data-theme="dark"] .wordrow .pron{color:#a8c7fa!important}[data-theme="dark"] .phrase .ka,[data-theme="dark"] .wordrow .ka,[data-theme="dark"] .dim{color:#c7d2e8!important}
+.speed .seg{display:flex;width:100%;gap:6px;background:transparent;border:0;padding:0}.speed .seg button{flex:1;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 6px}.speed .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}.speed .repeat{margin-top:8px}
 </style>
 </head>
 <body>
@@ -30026,10 +30027,10 @@ document.addEventListener('click',function(e){
     }
   }
   else if(action==='speak'){ speak(el.getAttribute('data-speak')); }
-  else if(action==='speak-normal'){ speak(el.getAttribute('data-speak'),{rate:1,repeat:false}); }
-  else if(action==='speak-slow'){ speak(el.getAttribute('data-speak'),{rate:0.6,repeat:false}); }
+  else if(action==='speak-normal'){ speak(el.getAttribute('data-speak'),{rate:state.rate,repeat:false}); }
+  else if(action==='speak-slow'){ speak(el.getAttribute('data-speak'),{rate:state.rate*0.75,repeat:false}); }
   else if(action==='speak-listen-mine'){ var mine=document.getElementById('my-audio'); if(mine){ mine.scrollIntoView({block:'center',behavior:'smooth'}); try{mine.currentTime=0;}catch(e){} var mp=mine.play(); if(mp&&mp.catch)mp.catch(function(){}); } }
-  else if(action==='rate'){ state.rate=parseFloat(el.getAttribute('data-rate')); saveProgress(); renderSettings(); }
+  else if(action==='rate'){ state.rate=parseFloat(el.getAttribute('data-rate')); saveProgress(); renderSettings(); speak('Bonjour !',{rate:state.rate,repeat:false}); }
   else if(action==='repeat'){ state.repeatTwice=!state.repeatTwice; saveProgress(); renderSettings(); }
   else if(action==='tab'){ var destTab=el.getAttribute('data-tab'); if(isRootRoute(state.route)&&state.route.tab===destTab)return; cancelSpeakCapture(); navigate({tab:destTab}); }
   else if(action==='open-grammar'){
