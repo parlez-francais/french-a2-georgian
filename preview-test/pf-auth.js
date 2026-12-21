@@ -177,12 +177,12 @@ function renderModal(msg = "", isErr = false) {
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
       <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button>`;
   } else if (entitled) {
-    h += `<p class="pf-auth-dim">${esc(user.email || "")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
+    h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
       <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ Google-ით შესვლა გახსნის კურსს.", "Full access is active. From now on, Google sign-in alone opens the course.")}</p>
       ${user.user_metadata?.pf_password_set ? "" : passwordFormHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   } else {
-    h += `<p class="pf-auth-dim">${esc(user.email || "")}</p>`;
+    h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}</p>`;
     if (!user.user_metadata?.pf_password_set) h += passwordFormHtml();
     h += `<button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
       <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ Google-ით შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only Google sign-in works.")}</p>
@@ -250,7 +250,7 @@ function openGumroadOverlay() {
       }
     }});
     Paddle.Checkout.open({
-      items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],
+      items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],customer:user?.email?{email:user.email}:undefined,
       settings:{displayMode:"overlay",theme:"light",locale:"en"}
     });
   };
@@ -279,7 +279,7 @@ function renderAccount() {
   const host = document.getElementById("pf-account-settings");
   if (!host) return;
   host.innerHTML = `<h3>${tx("ანგარიში", "Account")}</h3>` + (user
-    ? `<p class="dim" style="font-size:14px;line-height:1.5">${esc(user.email || "")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
+    ? `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button></div>`
     : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შედი Google-ით, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">G&nbsp; ${tx("Google-ით შესვლა", "Sign in with Google")}</button></div>`);
