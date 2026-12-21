@@ -1,0 +1,41 @@
+name: Temporary preview fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy preview only
+        run: |
+          set -euo pipefail
+          test -f preview-fix.zip
+          unzip -l preview-fix.zip
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          unzip -q preview-fix.zip -d /tmp/extract
+          find /tmp/extract -name __MACOSX -type d -prune -exec rm -rf {} +
+          find /tmp/extract -name .DS_Store -delete
+          SRC=/tmp/extract
+          if [ -d /tmp/extract/preview-test ]; then SRC=/tmp/extract/preview-test;
+          elif [ ! -f /tmp/extract/index.html ]; then
+            COUNT=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d | wc -l)
+            if [ "$COUNT" -eq 1 ]; then SRC=$(find /tmp/extract -mindepth 1 -maxdepth 1 -type d); fi
+          fi
+          echo "Source: $SRC"
+          FILES=$(find "$SRC" -type f | wc -l)
+          if [ -f "$SRC/index.html" ] && { [ -d "$SRC/assets" ] || [ "$FILES" -gt 20 ]; }; then
+            rm -rf preview-test && mkdir preview-test
+          fi
+          mkdir -p preview-test
+          cp -R "$SRC"/. preview-test/
+          test -f preview-test/index.html
+          rm -f preview-fix.zip .github/workflows/preview-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A preview-test preview-fix.zip .github/workflows/preview-fix.yml
+          BAD=$(git diff --cached --name-only | grep -Ev '^(preview-test/|preview-fix\.zip$|\.github/workflows/preview-fix\.yml$)' || true)
+          if [ -n "$BAD" ]; then echo "Refusing paths: $BAD"; exit 1; fi
+          git diff --cached --stat
+          git commit -m "Inside wavy glow only in preview-test"
+          git push
