@@ -393,7 +393,7 @@ const pfGamesCss=document.createElement("style");pfGamesCss.textContent=`
 .pf-chip{width:100%;padding:15px 17px;border-radius:18px;border:2px solid #d7def5;background:#fff;color:#172554;font-weight:700;font-size:15.5px;line-height:1.35;min-height:64px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(23,37,84,.06)}
 .pf-chip:hover{border-color:#b9c4e8}.pf-chip:active{transform:scale(.97)}
 #pf-games .pf-chip.sel,.pf-chip.sel{background:#172554!important;background-color:#172554!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#172554!important;box-shadow:0 6px 18px rgba(23,37,84,.35)}
-#pf-games .pf-chip.ok,.pf-chip.ok{background:#16a34a!important;background-color:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#15803d!important;opacity:1!important}
+#pf-games .pf-chip.ok,.pf-chip{color:#172554!important;-webkit-text-fill-color:#172554!important}.pf-chip.ok{background:#16a34a!important;background-color:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#15803d!important;opacity:1!important}
 #pf-games .pf-chip.bad,.pf-chip.bad{background:#dc2626!important;background-color:#dc2626!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#b91c1c!important;animation:pfshake .35s}
 @keyframes pfshake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .pf-word{width:auto;text-align:center}
