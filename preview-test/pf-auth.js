@@ -242,20 +242,26 @@ async function onModalClick(e) {
 }
 
 function openGumroadOverlay() {
-  // Gumroad's own overlay script turns this anchor into an on-site
-  // checkout (Apple Pay / Google Pay / card / PayPal where available).
-  let a = document.getElementById("pf-gumroad-anchor");
-  if (!a) {
-    a = document.createElement("a");
-    a.id = "pf-gumroad-anchor";
-    a.className = "gumroad-button";
-    a.href = GUMROAD_URL;
-    a.textContent = "ყიდვა";
-    a.style.display = "none";
-    document.body.appendChild(a);
-  }
-  a.click();
-  // If the overlay script failed to load, the anchor still navigates.
+  // Payment stays inside our site: Gumroad checkout in a small window
+  // over the course. The browser address never leaves Parlez français.
+  closeAuthModal();
+  let wrap = document.getElementById("pf-pay-window");
+  if (wrap) wrap.remove();
+  wrap = document.createElement("div");
+  wrap.id = "pf-pay-window";
+  wrap.setAttribute("role", "dialog");
+  wrap.setAttribute("aria-modal", "true");
+  wrap.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(10,16,36,.62);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box";
+  wrap.innerHTML = `<div style="background:#fff;border-radius:24px;overflow:hidden;width:min(560px,100%);height:min(86dvh,820px);display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.35)">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e6e9f2;font-weight:900;color:#17203c">
+      <span>Parlez français — 4,99 €</span>
+      <button type="button" id="pf-pay-close" aria-label="Close" style="border:0;background:#eef1f8;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer">×</button>
+    </div>
+    <iframe title="Payment" src="${GUMROAD_URL}" allow="payment *; publickey-credentials-get *" style="border:0;width:100%;flex:1;background:#fff"></iframe>
+  </div>`;
+  document.body.appendChild(wrap);
+  wrap.querySelector("#pf-pay-close").addEventListener("click", () => wrap.remove());
+  wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.remove(); });
 }
 
 /* Buy interception: signed out -> small Google window first;
