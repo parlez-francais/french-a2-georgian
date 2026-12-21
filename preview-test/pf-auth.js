@@ -245,14 +245,13 @@ async function onModalClick(e) {
       await refreshEntitlement(); window.__pfJustLoggedIn=false; closeAuthModal(); window.render?.();
     } else if (action === "forgot-password") {
       const email = requireEmail(document.getElementById("pf-email").value);
-      const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-      if(error)throw error;
+      await invoke("password-reset",{action:"request",email});
       window.__pfResetEmail=email; renderResetCode();
     } else if (action === "reset-code") {
       const code=document.getElementById("pf-reset-code").value.trim(); const password=document.getElementById("pf-reset-password").value;
       if(password.length<8)throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.","Password must be at least 8 characters."));
-      const {error}=await supabase.auth.verifyOtp({email:window.__pfResetEmail,token:code,type:"recovery"}); if(error)throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));
-      const {error:e2}=await supabase.auth.updateUser({password}); if(e2)throw e2;
+      try{await invoke("password-reset",{action:"confirm",email:window.__pfResetEmail,code,password});}catch(e){throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));}
+      const {error}=await supabase.auth.signInWithPassword({email:window.__pfResetEmail,password}); if(error)throw error;
       await refreshEntitlement(); closeAuthModal(); window.render?.();
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
