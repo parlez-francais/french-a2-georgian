@@ -241,7 +241,7 @@ async function onModalClick(e) {
       const password = document.getElementById("pf-login-password").value;
       window.__pfJustLoggedIn=true; const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      await refreshEntitlement(); window.__pfJustLoggedIn=false; if(entitled)closeAuthModal(); else renderModal(); window.render?.();
+      await refreshEntitlement(); window.__pfJustLoggedIn=false; closeAuthModal(); window.render?.();
     } else if (action === "forgot-password") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
@@ -268,7 +268,7 @@ async function onModalClick(e) {
     } else if (action === "reset-password") {
       const {error}=await supabase.auth.resetPasswordForEmail(user.email,{redirectTo:location.origin+location.pathname}); if(error)throw error; renderModal(tx("აღდგენის ბმული ელფოსტაზე გაიგზავნა.","Reset link sent to your email."));
     } else if (action === "delete-account") {
-      if(!confirm(tx("ნამდვილად წავშალო ანგარიში? კურსზე წვდომა და პროგრესი დაიკარგება.","Really delete account? Course access and progress will be lost."))) return;
+      if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად წაშლა? წვდომა და პროგრესი დაიკარგება — დააჭირე კიდევ ერთხელ","Really delete? Access and progress will be lost — tap again");return;}
       await invoke("delete-account",{confirm:"DELETE"});
       await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;closeAuthModal();window.render?.();
     } else if (action === "pay") {
@@ -359,7 +359,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
   try { await refreshEntitlement(); } catch (e) { console.warn("PF entitlement check failed", e); }
   if (location.hash.includes("type=recovery") && user) { openAuthModal("account"); }
   else if (user && !entitled && (wantBuy || localStorage.getItem("pf_pending_purchase"))) openAuthModal("pay");
-  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")){if(entitled)closeAuthModal(); else renderModal();} window.render?.();});
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")){closeAuthModal();} window.render?.();});
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "PASSWORD_RECOVERY") { try{await refreshEntitlement();}catch{} openAuthModal("account"); return; }
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
