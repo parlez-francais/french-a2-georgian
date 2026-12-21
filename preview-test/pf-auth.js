@@ -158,7 +158,7 @@ window.PF_OPEN_AUTH = openAuthModal;
 
 function passwordFormHtml() {
   return `<label class="pf-auth-label">${tx("დააყენე პაროლი შენი ანგარიშისთვის", "Set a password for your account")}
-    <input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო", "At least 8 characters")}"></label>
+    <span style="display:flex;gap:8px;align-items:center"><input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო", "At least 8 characters")}" style="flex:1"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="width:auto;padding:10px 14px">👁</button></span></label>
     <button type="button" class="pf-auth-primary" data-pf="set-password">${tx("პაროლის შენახვა", "Save password")}</button>`;
 }
 let authMode="signup";
@@ -173,13 +173,13 @@ function renderModal(msg = "", isErr = false) {
   let h = msg ? `<p class="pf-auth-status${isErr ? " err" : ""}">${esc(msg)}</p>` : "";
   if (!user) {
     h += authMode==="login"
-      ? `<label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
-      <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
+      ? `<label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com"></label>
+      <label class="pf-auth-label">${tx("პაროლი", "Password")}<span style="display:flex;gap:8px;align-items:center"><input id="pf-login-password" type="password" autocomplete="current-password" style="flex:1"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-login-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="width:auto;padding:10px 14px">👁</button></span></label>
       <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button>
       <button type="button" class="pf-auth-ghost" data-pf="show-signup">${tx("არ გაქვს ანგარიში? შექმნა", "No account? Create one")}</button>`
       : `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
-      <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
-      <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="new-password"></label>
+      <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com"></label>
+      <label class="pf-auth-label">${tx("პაროლი", "Password")}<span style="display:flex;gap:8px;align-items:center"><input id="pf-login-password" type="password" autocomplete="new-password" style="flex:1"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-login-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="width:auto;padding:10px 14px">👁</button></span></label>
       <button type="button" class="pf-auth-primary" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>
       <button type="button" class="pf-auth-ghost" data-pf="show-login">${tx("უკვე გაქვს ანგარიში? შესვლა", "Already have an account? Sign in")}</button>`;
     h += `
@@ -203,11 +203,14 @@ function renderModal(msg = "", isErr = false) {
   body.innerHTML = h;
 }
 
+function cleanEmail(v){return String(v||"").trim().toLowerCase().replace(/\s+/g,"");}
+function requireEmail(v){const email=cleanEmail(v); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error(tx("ელფოსტა არასწორადაა ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com")); return email;}
 async function onModalClick(e) {
   const btn = e.target.closest?.("[data-pf]");
   if (!btn || busy) return;
   const action = btn.dataset.pf;
   if (action === "close") return closeAuthModal();
+  if (action === "toggle-password") { const input=document.getElementById(btn.dataset.target); if(input){ input.type=input.type==="password"?"text":"password"; btn.textContent=input.type==="password"?"👁":"🙈"; } return; }
   busy = true; btn.disabled = true;
   try {
     if (action === "google") {
@@ -221,14 +224,14 @@ async function onModalClick(e) {
     } else if (action === "show-login") { authMode="login"; renderModal();
     } else if (action === "show-signup") { authMode="signup"; renderModal();
     } else if (action === "email-login") {
-      const email = document.getElementById("pf-email").value.trim();
+      const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await refreshEntitlement(); renderModal();
       if (!entitled) sessionStorage.setItem(PENDING_BUY, "1");
     } else if (action === "email-signup") {
-      const email = document.getElementById("pf-email").value.trim();
+      const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
       if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
       const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "" }, emailRedirectTo: location.origin + location.pathname } });
@@ -256,7 +259,10 @@ async function onModalClick(e) {
       renderAccount(); window.render?.(); renderModal();
     }
   } catch (err) {
-    renderModal(errorText(err.message) === err.message ? err.message : errorText(err.message), true);
+    const keep={}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)keep[id]=el.value;});
+    const msg=/invalid format|Unable to validate email/i.test(err.message||"") ? tx("ელფოსტა არასწორადაა ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com") : (errorText(err.message) === err.message ? err.message : errorText(err.message));
+    renderModal(msg, true);
+    Object.entries(keep).forEach(([id,v])=>{const el=document.getElementById(id); if(el)el.value=v;});
   } finally { busy = false; btn.disabled = false; }
 }
 
