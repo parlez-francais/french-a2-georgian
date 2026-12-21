@@ -333,3 +333,35 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
     if (event === "SIGNED_OUT") { user = null; entitled = false; window.PF_SERVER_ENTITLED = false; renderAccount(); window.render?.(); }
   });
 })();
+/* Sentence builder exercise */
+const PF_BUILD=[
+["Je voudrais un café, s'il vous plaît.","გამარჯობა, ერთი ყავა მსურს, გეთაყვა."],
+["Où est la gare, s'il vous plaît ?","სად არის სადგური, გეთაყვა?"],
+["Je veux apprendre le français.","ფრანგულის სწავლა მინდა."],
+["Pouvez-vous m'aider, s'il vous plaît ?","შეგიძლიათ დამეხმაროთ, გეთაყვა?"],
+["Je suis fatigué aujourd'hui.","დღეს დაღლილი ვარ."],
+["Nous allons au marché demain.","ხვალ ბაზარში მივდივართ."]];
+let pfBuildI=0,pfBuildPicked=[];
+function pfBuildHtml(){
+ const [fr,ka]=PF_BUILD[pfBuildI%PF_BUILD.length];
+ const words=fr.replace(/[.,?]/g,"").split(" ");
+ const shuffled=[...words].sort((a,b)=>(a.length*7+b.charCodeAt(0))-(b.length*7+a.charCodeAt(0)));
+ return `<section class="card" id="pf-builder" style="margin:16px 0;padding:20px"><h2>${tx("ააწყვე წინადადება","Build the sentence")}</h2><p class="dim">${ka}</p><div style="min-height:52px;border:2px dashed var(--border,#ccc);border-radius:14px;padding:12px;font-size:20px;font-weight:700">${pfBuildPicked.join(" ")||"…"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${shuffled.map(w=>`<button type="button" class="pill" data-pf-build="${w}" ${pfBuildPicked.filter(x=>x===w).length>=words.filter(x=>x===w).length?"disabled":""}>${w}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="pill" data-pf-build-clear="1">${tx("თავიდან","Reset")}</button><button type="button" class="pill solid" data-pf-build-check="1">${tx("შემოწმება","Check")}</button><button type="button" class="pill" data-pf-build-next="1">${tx("შემდეგი","Next")}</button></div><p id="pf-build-msg" style="font-weight:800"></p></section>`;
+}
+function pfMountBuilder(){
+ if(document.getElementById("pf-builder"))return;
+ const main=document.querySelector("main")||document.body;
+ const anchor=[...document.querySelectorAll("section,div")].find(e=>e.textContent.includes("უფასო წინასწარი ნახვა"));
+ if(anchor){anchor.insertAdjacentHTML("beforebegin",pfBuildHtml());}
+}
+new MutationObserver(pfMountBuilder).observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",e=>{
+ const w=e.target.closest?.("[data-pf-build]");const box=document.getElementById("pf-builder");if(!box)return;
+ if(w){pfBuildPicked.push(w.dataset.pfBuild);box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-clear]")){pfBuildPicked=[];box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-next]")){pfBuildI++;pfBuildPicked=[];box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-check]")){
+  const [fr]=PF_BUILD[pfBuildI%PF_BUILD.length];const target=fr.replace(/[.,?]/g,"");
+  document.getElementById("pf-build-msg").textContent=pfBuildPicked.join(" ")===target?tx("სწორია!","Correct!"):tx("სცადე კიდევ.","Try again.");
+ }
+});
