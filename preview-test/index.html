@@ -1533,6 +1533,10 @@ button:hover,button:active{transform:none!important}
 @keyframes pfBuyWave{0%{background-position:0% 50%,100% 50%,0% 50%}50%{background-position:100% 50%,0% 50%,100% 50%}100%{background-position:0% 50%,100% 50%,0% 50%}}
 .buy-btn,.buybar-btn{background-size:220% 220%,220% 220%,220% 220%!important;animation:pfBuyWave 7s ease-in-out infinite!important}
 @media (prefers-reduced-motion:reduce){.buy-btn,.buybar-btn{animation:none!important}}
+.buy-btn,.buybar-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -20px 36px rgba(8,12,70,.55),inset 18px 0 34px rgba(125,211,252,.28),inset -18px 0 34px rgba(59,90,246,.45)!important}
+.buy-btn:hover,.buybar-btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -22px 40px rgba(8,12,70,.5),inset 24px 0 42px rgba(125,211,252,.45),inset -24px 0 42px rgba(59,90,246,.65)!important}
+@keyframes pfBuyWave2{0%{background-position:130% 50%,0% 50%,100% 50%,0% 50%}50%{background-position:-30% 50%,100% 50%,0% 50%,100% 50%}100%{background-position:130% 50%,0% 50%,100% 50%,0% 50%}}
+.buy-btn,.buybar-btn{background-image:linear-gradient(112deg,transparent 30%,rgba(56,189,248,.28) 42%,rgba(191,219,254,.78) 50%,rgba(59,130,246,.5) 58%,transparent 72%),radial-gradient(90% 210% at 15% 0%,rgba(125,211,252,.62),transparent 52%),radial-gradient(100% 220% at 90% 110%,rgba(37,99,235,.9),transparent 55%),linear-gradient(100deg,#1e1b6e,#25237a 58%,#1d2f9e)!important;background-size:240% 100%,220% 220%,220% 220%,220% 220%!important;animation:pfBuyWave2 6.5s ease-in-out infinite!important}
 </style>
 </head>
 <body>
