@@ -411,9 +411,9 @@ const pfWordPool=(()=>{const seen=new Set(),out=[];for(const w of pfPool(window.
 const pfSentPool=(()=>{const seen=new Set(),out=[];for(const s of pfPool(window.SENTENCE_GROUPS)){const n=s.fr.replace(/[.,?!]/g,"").split(/\s+/).length;if(n>=3&&n<=10&&!seen.has(s.fr)){seen.add(s.fr);out.push([s.fr,s.ka]);}}return out;})();
 const pfNextWord=pfDeck(pfWordPool),pfNextSent=pfDeck(pfSentPool);
 /* Sentence builder */
-let pfBuildCur=pfNextSent(),pfBuildPicked=[],pfBuildState="";
+let pfBuildCur=pfNextSent(),pfBuildPicked=[],pfBuildState="",pfBuildShow=false;
 function pfBuildHtml(){
- const [fr,ka]=pfBuildCur,words=fr.replace(/[.,?!]/g,"").split(/\s+/);
+ const [fr,ka]=pfBuildCur,words=fr.replace(/[.,?!]/g,"").split(/\s+/).filter(Boolean);
  const shuffled=pfBuildCur._sh||(pfBuildCur._sh=[...words].sort(()=>Math.random()-.5));
  return `<section class="card pf-game" id="pf-builder"><h2>${tx("ააწყვე წინადადება","Build the sentence")}</h2><p class="dim">${ka}</p><div class="pf-box ${pfBuildState}">${pfBuildPicked.join(" ")||"…"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${shuffled.map(w=>`<button type="button" class="pf-chip pf-word" data-pf-build="${w}" ${pfBuildPicked.filter(x=>x===w).length>=words.filter(x=>x===w).length?"disabled style=opacity:.35":""}>${w}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button type="button" class="pill" data-pf-build-clear="1">${tx("თავიდან","Reset")}</button><button type="button" class="pill solid" data-pf-build-check="1">${tx("შემოწმება","Check")}</button><button type="button" class="pill solid" data-pf-build-next="1">${tx("შემდეგი წინადადება →","Next sentence →")}</button></div><p style="font-weight:900;min-height:24px;color:${pfBuildState==="ok"?"#16a34a":"#dc2626"}">${pfBuildState==="ok"?tx("სწორია! 🎉","Correct! 🎉"):pfBuildState==="bad"?tx("სცადე კიდევ.","Try again."):""}</p></section>`;
 }
@@ -422,15 +422,16 @@ new MutationObserver(pfMountBuilder).observe(document.body,{childList:true,subtr
 document.addEventListener("click",e=>{
  const box=document.getElementById("pf-builder");if(!box)return;const w=e.target.closest?.("[data-pf-build]");
  if(w){pfBuildPicked.push(w.dataset.pfBuild);pfBuildState="";box.outerHTML=pfBuildHtml();}
- else if(e.target.closest?.("[data-pf-build-clear]")){pfBuildPicked=[];pfBuildState="";box.outerHTML=pfBuildHtml();}
- else if(e.target.closest?.("[data-pf-build-next]")){pfBuildCur=pfNextSent();pfBuildPicked=[];pfBuildState="";box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-clear]")){pfBuildPicked=[];pfBuildState="";pfBuildShow=false;box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-next]")){pfBuildCur=pfNextSent();pfBuildPicked=[];pfBuildState="";pfBuildShow=false;box.outerHTML=pfBuildHtml();}
+ else if(e.target.closest?.("[data-pf-build-show]")){pfBuildShow=true;box.outerHTML=pfBuildHtml();}
  else if(e.target.closest?.("[data-pf-build-check]")){pfBuildState=pfBuildPicked.join(" ")===pfBuildCur[0].replace(/[.,?!]/g,"")?"ok":"bad";box.outerHTML=pfBuildHtml();}
 });
 /* Match words + missing word */
 let pfMatchSel=null,pfMatchDone=new Set(),pfMatchBad=null,pfMatchSetCur=null,pfMissCur=null,pfMissState="";
 function pfNewMatch(){pfMatchSetCur=Array.from({length:6},()=>pfNextWord());pfMatchSel=null;pfMatchDone=new Set();pfMatchBad=null;}
 function pfNewMiss(){
- const [fr,ka]=pfNextSent(),words=fr.replace(/[.,?!]/g,"").split(/\s+/);
+ const [fr,ka]=pfNextSent(),words=fr.replace(/[.,?!]/g,"").split(/\s+/).filter(Boolean);
  const cand=words.map((w,i)=>[w,i]).filter(([w])=>w.replace(/['’]/g,"").length>3);
  const [ans,idx]=cand[Math.floor(Math.random()*cand.length)]||[words[0],0];
  const opts=new Set([ans]);while(opts.size<3){const w=pfNextWord()[0].split(/\s+/)[0];if(w.length>2)opts.add(w);}
