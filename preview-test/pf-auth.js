@@ -146,7 +146,7 @@ function ensureModal() {
   el.addEventListener("click", onModalClick);
 }
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
-const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
+const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 42px rgba(255,255,255,.9),0 24px 70px rgba(10,16,36,.45)!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
 function openAuthModal(reason = "buy") {
   ensureModal();
   const overlay = document.getElementById("pf-auth-overlay");
@@ -344,7 +344,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
 })();
 /* Sentence builder exercise */
 const PF_BUILD=[
-["Je voudrais un café, s'il vous plaît.","გამარჯობა, ერთი ყავა მსურს, გეთაყვა."],
+["Je voudrais un café, s'il vous plaît.","ერთი ყავა მსურს, გეთაყვა."],
 ["Où est la gare, s'il vous plaît ?","სად არის სადგური, გეთაყვა?"],
 ["Je veux apprendre le français.","ფრანგულის სწავლა მინდა."],
 ["Pouvez-vous m'aider, s'il vous plaît ?","შეგიძლიათ დამეხმაროთ, გეთაყვა?"],
@@ -360,9 +360,8 @@ function pfBuildHtml(){
 function pfMountBuilder(){
  if(!entitled)return;
  if(document.getElementById("pf-builder"))return;
- const main=document.querySelector("main")||document.body;
- const anchor=[...document.querySelectorAll("section,div")].find(e=>e.textContent.includes("უფასო წინასწარი ნახვა"));
- if(anchor){anchor.insertAdjacentHTML("beforebegin",pfBuildHtml());}
+ const page=document.querySelector(".speak-page");
+ if(page){page.insertAdjacentHTML("beforeend",`<h2 style="margin:24px 0 4px">${tx("თამაშები","Games")}</h2>`+pfBuildHtml());}
 }
 new MutationObserver(pfMountBuilder).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{
