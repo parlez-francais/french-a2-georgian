@@ -257,9 +257,22 @@ function openGumroadOverlay() {
       <span>Parlez français — 4,99 €</span>
       <button type="button" id="pf-pay-close" aria-label="Close" style="border:0;background:#eef1f8;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer">×</button>
     </div>
-    <iframe title="Payment" src="${GUMROAD_URL}" allow="payment *; publickey-credentials-get *" style="border:0;width:100%;flex:1;background:#fff"></iframe>
+    <div id="pf-pay-choice" style="padding:22px;color:#17203c">
+      <h2 style="margin:0 0 6px;font-size:24px">${tx("როგორ გინდა გადახდა?", "How do you want to pay?")}</h2>
+      <p style="margin:0 0 18px;color:#687391">${tx("აირჩიე ერთი. გადახდა ამავე საიტზე დასრულდება.", "Choose one. Payment finishes on this site.")}</p>
+      <button type="button" data-pay-method="card" style="width:100%;padding:18px;border:0;border-radius:999px;background:#17265c;color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer;margin-bottom:12px">💳 ${tx("ბარათით გადახდა", "Pay by card")}</button>
+      <button type="button" data-pay-method="apple" style="width:100%;padding:18px;border:0;border-radius:999px;background:#000;color:#fff;font:inherit;font-weight:900;font-size:18px;cursor:pointer;margin-bottom:12px"> Apple Pay</button>
+      <button type="button" data-pay-method="google" style="width:100%;padding:18px;border:1px solid #cfd6ea;border-radius:999px;background:#fff;color:#17203c;font:inherit;font-weight:900;font-size:18px;cursor:pointer">G Google Pay</button>
+    </div>
+    <iframe id="pf-pay-frame" title="Payment" allow="payment *; publickey-credentials-get *" style="border:0;width:100%;flex:1;background:#fff;display:none"></iframe>
   </div>`;
   document.body.appendChild(wrap);
+  wrap.querySelectorAll("[data-pay-method]").forEach((btn) => btn.addEventListener("click", () => {
+    wrap.querySelector("#pf-pay-choice").style.display = "none";
+    const frame = wrap.querySelector("#pf-pay-frame");
+    frame.style.display = "block";
+    frame.src = GUMROAD_URL;
+  }));
   wrap.querySelector("#pf-pay-close").addEventListener("click", () => wrap.remove());
   wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.remove(); });
 }
