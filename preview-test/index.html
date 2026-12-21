@@ -29815,7 +29815,7 @@ function restoreResume(){
         state.achieve={view:r.achieveView};
     }
     if(typeof r.speakFr==='string'&&r.speakFr)pendingSpeakFr=r.speakFr;
-    return (typeof r.scrollY==='number'&&r.scrollY>0)?r.scrollY:0;
+    return 0; /* always open at top */
   }catch(e){ return 0; }
 }
 window.addEventListener('pagehide',function(){ saveResume(); });
