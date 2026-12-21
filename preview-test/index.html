@@ -25308,8 +25308,8 @@ var STR = {
     a1HeroBig:'A1 · დაიწყე ნულიდან',a1HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — პირველი ფრანგული წინადადებები ქართულად.',
     a2HeroBig:'A2 · გააგრძელე',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — ფრანგული ქართულად, მარტივად და თავდაჯერებულად.',
     lockedTitle:'სრული კურსი ჩაკეტილია',
-    buyNow:'Gumroad-ით ყიდვა — 4,99 €',haveCode:'უკვე იყიდე? შეიყვანე ლიცენზიის კოდი:',
-    codePlaceholder:'ლიცენზიის კოდი Gumroad-დან',unlockBtn:'კურსის გახსნა',
+    buyNow:'ყიდვა — 4,99 €',haveCode:'უკვე იყიდე? შეიყვანე ლიცენზიის კოდი:',
+    codePlaceholder:'აქტივაციის კოდი ელფოსტიდან',unlockBtn:'კურსის გახსნა',
     checking:'ვამოწმებთ კოდს…',unlockedOk:'კურსი გახსნილია. წარმატებები!',
     codeBad:'კოდი ვერ მოიძებნა. შეამოწმე და ისევ სცადე.',codeNet:'კავშირის შეცდომა. ინტერნეტი შეამოწმე და ისევ სცადე.',codeRefunded:'ეს კოდი დაბრუნებული ან გაუქმებული გადახდისაა, ამიტომ კურსს ვერ გახსნის.',
     previewTitle:'უფასო წინასწარი ნახვა — სცადე ახლავე',
@@ -25338,8 +25338,8 @@ var STR = {
     a1HeroBig:'A1 · Start from zero',a1HeroSub:'Bonjour ! — your first French sentences, explained in English.',
     a2HeroBig:'A2 · Keep going',a2HeroSub:'Bonjour ! — French in English, simple and confidence-building.',
     lockedTitle:'The full course is locked',
-    buyNow:'Buy on Gumroad — €4.99',haveCode:'Already bought it? Enter your licence key:',
-    codePlaceholder:'Licence key from Gumroad',unlockBtn:'Unlock the course',
+    buyNow:'Buy — €4.99',haveCode:'Already bought it? Enter your licence key:',
+    codePlaceholder:'Activation code from email',unlockBtn:'Unlock the course',
     checking:'Checking your key…',unlockedOk:'Course unlocked. Happy learning!',
     codeBad:'Key not found. Check it and try again.',codeNet:'Connection error. Check your internet and try again.',codeRefunded:'This key belongs to a refunded or cancelled payment, so it cannot unlock the course.',
     previewTitle:'Free preview — try it now',
@@ -27314,20 +27314,20 @@ function backupHtml(){
 function buyTrustHtml(){
   if(effectiveUnlocked())return '';
   return '<p class="buy-trust">'+icon('shield',18)+'<span>'+tx(
-    'გადახდა <b>Gumroad-ის უსაფრთხო გვერდზე</b> ხდება — ბარათის მონაცემები აქ არ იწერება. ლიცენზიის კოდი <b>ელფოსტაზე მოგივა</b>.',
-    'Payment happens on <b>Gumroad’s secure page</b> — your card details are never entered here. Your licence key <b>arrives by email</b>.')+'</span></p>';
+    'გადახდა <b>ამავე საიტზე, პატარა უსაფრთხო ფანჯარაში</b> ხდება. აქტივაციის კოდი <b>ელფოსტაზე მოგივა</b>.',
+    'Payment happens <b>on this site, in a small secure window</b>. Your activation code <b>arrives by email</b>.')+'</span></p>';
 }
 function buyStepsHtml(){
   if(effectiveUnlocked())return '';
   var en=state.lang==='en';
   var steps=en?[
-    'Tap a <b>buy button</b> — the Gumroad page opens.',
-    'On Gumroad, tap the <b>big pink “I want this!” button</b> and pay <b>€4.99</b> by card. That is the only payment — no subscription.',
-    'Your <b>licence key arrives by email</b> — the address you use at checkout. Come back here, paste it in the box below, and the full course opens right away. If you can’t find the email, check <b>Spam / Promotions</b>, and keep it safe.'
+    'Tap <b>Buy</b> and sign in with <b>Google</b>. Set your password.',
+    'A small payment window opens <b>on this site</b>. Pay <b>€4.99</b> by card, Apple Pay or Google Pay. One payment — no subscription.',
+    'Your <b>one-time activation code arrives by email</b>. Enter it once here — the full course opens and stays tied to your Google account. Check <b>Spam / Promotions</b> if needed.'
   ]:[
-    'დააჭირე <b>ყიდვის ღილაკს</b> — გაიხსნება Gumroad-ის გვერდი.',
-    'Gumroad-ზე დააჭირე <b>დიდ ვარდისფერ ღილაკს „I want this!“</b> („მე ეს მინდა!“) და გადაიხადე <b>4,99 €</b> ბარათით. ეს ერთადერთი გადახდაა — გამოწერა არ არის.',
-    '<b>ლიცენზიის კოდი ელფოსტაზე მოგივა</b> — იმ მისამართზე, რომელსაც გადახდისას მიუთითებ. დაბრუნდი აქ, ჩასვი კოდი ქვემოთ მოცემულ ველში — სრული კურსი მაშინვე გაიხსნება. თუ წერილს ვერ იპოვი, შეამოწმე <b>Spam / Promotions</b> და შეინახე ეს წერილი.'
+    'დააჭირე <b>ყიდვას</b> და შედი <b>Google-ით</b>. დააყენე პაროლი.',
+    'გაიხსნება პატარა გადახდის ფანჯარა <b>ამავე საიტზე</b>. გადაიხადე <b>4,99 €</b> ბარათით, Apple Pay-ით ან Google Pay-ით. ერთი გადახდაა — გამოწერა არ არის.',
+    '<b>ერთჯერადი აქტივაციის კოდი ელფოსტაზე მოგივა</b>. შეიყვანე აქ ერთხელ — სრული კურსი გაიხსნება და შენს Google ანგარიშს მიებას. საჭიროების შემთხვევაში შეამოწმე <b>Spam / Promotions</b>.'
   ];
   var h='<div class="buy-steps"><h3>'+(en?'How to buy — 3 steps':'როგორ იყიდო — 3 ნაბიჯი')+'</h3><ol>';
   steps.forEach(function(step,i){ h+='<li><span class="buy-step-num" aria-hidden="true">'+(i+1)+'</span><span>'+step+'</span></li>'; });
@@ -29319,7 +29319,7 @@ function openActivateSheet(){
   document.getElementById('activate-close').setAttribute('aria-label',tx('დახურვა','Close'));
   document.getElementById('activate-body').innerHTML=unlockFormHtml('sheet-')
     +'<a class="activate-buy-again" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'
-    +tx('ჯერ არ გიყიდია? იყიდე Gumroad-ზე — 4,99 €','Haven’t bought it yet? Buy on Gumroad — €4.99')+'</a>';
+    +tx('ჯერ არ გიყიდია? იყიდე — 4,99 €','Haven’t bought it yet? Buy — €4.99')+'</a>';
   var input=document.getElementById('sheet-license-key');
   if(input&&activateKeyDraft)input.value=activateKeyDraft;
   overlay.removeAttribute('aria-hidden');
