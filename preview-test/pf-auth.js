@@ -388,7 +388,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
 const PF_MATCH_FALLBACK=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
 /* Games: infinite decks from full course data (3000 words / 1020 sentences) */
 const pfGamesCss=document.createElement("style");pfGamesCss.textContent=`
-.pf-game{margin:16px 0;padding:24px;border-radius:26px;background:linear-gradient(180deg,#ffffff,#f7f9ff);border:1px solid #e3e9fb;box-shadow:0 14px 36px rgba(23,37,84,.10)}
+.pf-game{margin:16px 0;padding:24px;border-radius:26px;background:#fff;border:1px solid #e6ebf7;box-shadow:0 10px 30px rgba(23,37,84,.08)}
 .pf-game h2{margin:0 0 6px;font-size:24px}
 .pf-chip{width:100%;padding:15px 17px;border-radius:18px;border:2px solid #d7def5;background:#fff;color:#172554;font-weight:700;font-size:15.5px;line-height:1.35;min-height:64px;display:flex;align-items:center;text-align:left;cursor:pointer;transition:background .18s ease,color .18s ease,transform .12s ease,box-shadow .18s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 8px rgba(23,37,84,.06)}
 .pf-chip:hover{border-color:#b9c4e8}.pf-chip:active{transform:scale(.97)}
