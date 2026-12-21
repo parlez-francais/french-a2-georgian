@@ -1,0 +1,49 @@
+name: Temporary preview fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack over preview-test only
+        run: |
+          set -euxo pipefail
+          test -f preview-fix.zip
+          unzip -l preview-fix.zip
+          rm -rf /tmp/extract
+          mkdir -p /tmp/extract
+          unzip -q preview-fix.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          find /tmp/extract -name .DS_Store -delete
+          src=/tmp/extract
+          if [ -d /tmp/extract/preview-test ]; then src=/tmp/extract/preview-test; fi
+          if [ "$src" = /tmp/extract ] && [ ! -f "$src/index.html" ]; then
+            count=$(find /tmp/extract -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$count" -eq 1 ]; then
+              only=$(find /tmp/extract -mindepth 1 -maxdepth 1)
+              if [ -d "$only" ]; then src="$only"; fi
+            fi
+          fi
+          find "$src" -type f | sort
+          file_count=$(find "$src" -type f | wc -l)
+          test "$file_count" -gt 0
+          if [ -f "$src/index.html" ] && { [ -d "$src/assets" ] || [ "$file_count" -gt 20 ]; }; then
+            rm -rf preview-test
+            mkdir preview-test
+          fi
+          mkdir -p preview-test
+          cp -a "$src"/. preview-test/
+          test -f preview-test/index.html
+          rm -f preview-fix.zip
+          rm -f .github/workflows/preview-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A preview-test preview-fix.zip .github/workflows/preview-fix.yml
+          git status --short
+          bad=$(git diff --cached --name-only | grep -Ev '^(preview-test/|preview-fix\.zip$|\.github/workflows/preview-fix\.yml$)' || true)
+          if [ -n "$bad" ]; then echo "Unexpected paths: $bad"; exit 1; fi
+          git commit -m "Speed design, speed all voiceovers in preview-test"
+          git push
