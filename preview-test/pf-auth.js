@@ -24,7 +24,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
  * Function" that invoke() produces on network/CORS/500 failures. */
 async function invoke(name, body = {}) {
   const { data: { session } } = await supabase.auth.getSession();
-  if (!session?.access_token) throw new Error("login_required");
+  if (!session?.access_token && name!=="password-reset") throw new Error("login_required");
   let lastErr;
   for (let attempt = 0; attempt < 2; attempt++) {
     const ctl = new AbortController();
@@ -36,7 +36,7 @@ async function invoke(name, body = {}) {
         headers: {
           "content-type": "application/json",
           apikey: cfg.publishableKey,
-          authorization: `Bearer ${session.access_token}`,
+          authorization: `Bearer ${session?.access_token||cfg.publishableKey}`,
           "x-client-info": "parlez-francais-web",
         },
         body: JSON.stringify(body),
@@ -272,7 +272,7 @@ async function onModalClick(e) {
       const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე სახელი.","Enter a username."));
       const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("სახელი შენახულია.","Username saved."));
     } else if (action === "reset-password") {
-      const {error}=await supabase.auth.resetPasswordForEmail(user.email,{redirectTo:location.origin+location.pathname}); if(error)throw error; renderModal(tx("აღდგენის ბმული ელფოსტაზე გაიგზავნა.","Reset link sent to your email."));
+      await invoke("password-reset",{action:"request",email:user.email}); window.__pfResetEmail=user.email; renderResetCode();
     } else if (action === "delete-account") {
       if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად წაშლა? წვდომა და პროგრესი დაიკარგება — დააჭირე კიდევ ერთხელ","Really delete? Access and progress will be lost — tap again");return;}
       await invoke("delete-account",{confirm:"DELETE"});
