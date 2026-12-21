@@ -29264,7 +29264,7 @@ function renderSettings(){
   h+='<button type="button" class="pill '+(state.lang==='ka'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-lang" data-lang="ka" aria-pressed="'+(state.lang==='ka')+'">'+tx('ქართული','Georgian')+'</button>';
   h+='<button type="button" class="pill '+(state.lang==='en'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-lang" data-lang="en" aria-pressed="'+(state.lang==='en')+'">English</button>';
   h+='</div></section>';
-  h+='<section class="setsec"><h3>'+icon('turtle',18)+' '+t('voiceSpeed')+'</h3>';
+  if(effectiveUnlocked()){ h+='<section class="setsec"><h3>'+icon('turtle',18)+' '+t('voiceSpeed')+'</h3>';
   h+='<div class="speed"><div class="seg" role="group" aria-label="'+tx('ხმის სიჩქარე','Voice speed')+'">';
   options.forEach(function(o){
     h+='<button type="button" class="pill '+(state.rate===o.value?'solid':'ghost')+'" data-action="rate" data-rate="'+o.value+'" aria-pressed="'+(state.rate===o.value)+'" style="'+(state.rate===o.value?'background:#172554;color:#fff':'background:#fff;color:#101828')+'">'+o.label+'</button>';
@@ -29276,11 +29276,11 @@ function renderSettings(){
   [10,20,30].forEach(function(g){
     h+='<button type="button" class="pill '+(state.dailyGoal===g?'solid':'ghost')+'" style="padding:8px 16px" data-action="daily-goal" data-goal="'+g+'" aria-pressed="'+(state.dailyGoal===g)+'">'+g+' XP</button>';
   });
-  h+='</div></section>';
-  h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
+  h+='</div></section>'; }
+  if(effectiveUnlocked())h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
   if(effectiveUnlocked())h+='<section class="setsec">'+unlockedStatusHtml()+'</section>';
   h+='<section class="setsec">'+homeScreenHtml()+'</section>';
-  h+='<section class="setsec"><h3>'+t('progressBackup')+'</h3>'+backupHtml()+'</section>';
+  if(effectiveUnlocked())h+='<section class="setsec"><h3>'+t('progressBackup')+'</h3>'+backupHtml()+'</section>';
   document.getElementById('settings-body').innerHTML=h;
   bindProgressImport();
 }
