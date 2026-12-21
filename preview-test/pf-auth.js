@@ -251,9 +251,7 @@ function openGumroadOverlay() {
     }});
     Paddle.Checkout.open({
       items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],
-      customer:user?.email?{email:user.email}:undefined,
-      customData:{supabase_user_id:user?.id||"",email:user?.email||""},
-      settings:{displayMode:"overlay",theme:"light",locale:"en",successUrl:location.href}
+      settings:{displayMode:"overlay",theme:"light",locale:"en"}
     });
   };
   if(window.Paddle){launch();return;}
