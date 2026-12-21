@@ -146,7 +146,7 @@ function ensureModal() {
   el.addEventListener("click", onModalClick);
 }
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
-const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;animation:pfPop .28s cubic-bezier(.2,.9,.25,1.15)}@keyframes pfPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
+const pfStyle=document.createElement("style");pfStyle.id="pf-auth-size-fix";pfStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .38s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .3s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfStyle);
 function openAuthModal(reason = "buy") {
   ensureModal();
   const overlay = document.getElementById("pf-auth-overlay");
@@ -161,6 +161,7 @@ function passwordFormHtml() {
     <input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო", "At least 8 characters")}"></label>
     <button type="button" class="pf-auth-primary" data-pf="set-password">${tx("პაროლის შენახვა", "Save password")}</button>`;
 }
+let authMode="signup";
 function renderModal(msg = "", isErr = false) {
   const body = document.getElementById("pf-auth-body");
   const title = document.getElementById("pf-auth-title");
@@ -168,14 +169,20 @@ function renderModal(msg = "", isErr = false) {
   const reason = document.getElementById("pf-auth-overlay")?.dataset.reason;
   title.textContent = user
     ? tx("შენი ანგარიში", "Your account")
-    : tx("შექმენი ანგარიში", "Create account");
+    : authMode==="login" ? tx("შესვლა", "Sign in") : tx("შექმენი ანგარიში", "Create account");
   let h = msg ? `<p class="pf-auth-status${isErr ? " err" : ""}">${esc(msg)}</p>` : "";
   if (!user) {
-    h += `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
-      <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
+    h += authMode==="login"
+      ? `<label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
+      <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button>
+      <button type="button" class="pf-auth-ghost" data-pf="show-signup">${tx("არ გაქვს ანგარიში? შექმნა", "No account? Create one")}</button>`
+      : `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
+      <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
+      <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="new-password"></label>
       <button type="button" class="pf-auth-primary" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>
-      <button type="button" class="pf-auth-ghost" data-pf="email-login">${tx("უკვე გაქვს ანგარიში? შესვლა", "Already have an account? Sign in")}</button>
+      <button type="button" class="pf-auth-ghost" data-pf="show-login">${tx("უკვე გაქვს ანგარიში? შესვლა", "Already have an account? Sign in")}</button>`;
+    h += `
       <div class="pf-auth-or">${tx("ან", "or")}</div>
       <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>`;
   } else if (entitled) {
@@ -211,6 +218,8 @@ async function onModalClick(e) {
         options: { redirectTo, queryParams: { prompt: "select_account" } },
       });
       if (error) throw error;
+    } else if (action === "show-login") { authMode="login"; renderModal();
+    } else if (action === "show-signup") { authMode="signup"; renderModal();
     } else if (action === "email-login") {
       const email = document.getElementById("pf-email").value.trim();
       const password = document.getElementById("pf-login-password").value;
