@@ -1486,13 +1486,27 @@ nav.bottom button[aria-current="page"]{background:transparent}
 /* Interactive buttons: hover lift + click press */
 button,a.buy-btn,.pill,.bigbtn,.buybar-btn,.levelcard,.tile,.cat,.lessonrow{transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .16s ease,filter .16s ease}
 @media(hover:hover){
- button:hover,a.buy-btn:hover,.pill:hover,.bigbtn:hover,.buybar-btn:hover{transform:translateY(-2px) scale(1.015);filter:brightness(1.06);box-shadow:0 10px 24px rgba(16,25,54,.20)}
+ button:hover,a.buy-btn:hover,.pill:hover,.bigbtn:hover,.buybar-btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12);cursor:pointer;box-shadow:0 10px 24px rgba(16,25,54,.20)}
  .levelcard:hover,.tile:hover,.cat:hover,.lessonrow:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,25,54,.16)}
 }
-button:active,a.buy-btn:active,.pill:active,.bigbtn:active,.buybar-btn:active,.levelcard:active,.tile:active,.cat:active,.lessonrow:active{transform:scale(.96)!important;filter:brightness(.96);box-shadow:0 3px 10px rgba(16,25,54,.18)}
+button:active,a.buy-btn:active,.pill:active,.bigbtn:active,.buybar-btn:active,.levelcard:active,.tile:active,.cat:active,.lessonrow:active{transform:scale(.93)!important;filter:brightness(.96);box-shadow:0 3px 10px rgba(16,25,54,.18)}
 button:focus-visible,a:focus-visible{outline:3px solid rgba(47,102,198,.55);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){button,a.buy-btn,.pill,.bigbtn,.buybar-btn,.levelcard,.tile,.cat,.lessonrow{transition:none}}
 .phraselist{margin-top:14px}.phrase .pron{color:#3d4a7a}.phrase .ka{color:#2f3a5f}h2.sec{margin-bottom:6px}
+.levelcard{cursor:pointer}@media(hover:hover){.levelcard:hover{transform:translateY(-6px) scale(1.025)!important;box-shadow:0 20px 40px rgba(16,25,54,.22)!important}}.levelcard:active{transform:scale(.96)!important}
+
+@media(hover:hover){
+ .levelgrid:hover .levelcard[aria-pressed="true"]:not(:hover) .level-glow{opacity:0}
+ .levelgrid:hover .levelcard[aria-pressed="true"]:not(:hover)::before{opacity:0}
+ .levelgrid:hover .levelcard[aria-pressed="true"]:not(:hover) .lvsel{opacity:0}
+ .levelgrid:hover .levelcard[aria-pressed="true"]:not(:hover) .landmark-gold{opacity:0}
+ .levelgrid:hover .levelcard[aria-pressed="true"]:not(:hover) .landmark-blue{opacity:.20}
+ .levelcard:hover .level-glow{opacity:1}
+ .levelcard:hover::before{opacity:1;transform:scale(1)}
+ .levelcard:hover .lvsel{opacity:1;transform:none}
+ .levelcard:hover .landmark-gold{opacity:.97;transform:translate3d(0,-2px,0) scale(1.03)}
+ .levelcard:hover .landmark-blue{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -27466,7 +27480,7 @@ function lockedPreviewHtml(tab){
   }else if(tab==='dialogues'){
     h+='<h2 class="sec" style="margin-bottom:12px">'+(en?'Dialogue topics':'დიალოგების თემები')+' · '+levelName(level)+'</h2>';
     h+='<div class="dialogue-grid">';
-    dialoguesFor(level).forEach(function(d){
+    dialoguesFor(level).slice(0,6).forEach(function(d){
       var v=dialogueVisual(d);
       h+='<div class="card dialogue-card"><span class="dialogue-visual '+v.cls+'">'+icon(v.icon,34)+'</span>';
       h+='<span class="dialogue-copy"><span class="dialogue-title">'+esc(tt(d.title))+'</span>';

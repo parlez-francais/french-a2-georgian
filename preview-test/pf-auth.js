@@ -168,15 +168,16 @@ function renderModal(msg = "", isErr = false) {
   const reason = document.getElementById("pf-auth-overlay")?.dataset.reason;
   title.textContent = user
     ? tx("შენი ანგარიში", "Your account")
-    : tx("შედი Google-ით", "Sign in with Google");
+    : tx("შექმენი ანგარიში", "Create account");
   let h = msg ? `<p class="pf-auth-status${isErr ? " err" : ""}">${esc(msg)}</p>` : "";
   if (!user) {
-    h += `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შედი Google-ით. კურსი და პროგრესი ამ Google ანგარიშზე შეინახება.", "Sign in with Google before buying. The course and your progress will be saved to this Google account.")}</p>
-      <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>
-      <div class="pf-auth-or">${tx("ან ელფოსტითა და პაროლით", "or with email and password")}</div>
+    h += `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
       <label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email"></label>
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<input id="pf-login-password" type="password" autocomplete="current-password"></label>
-      <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button><button type="button" class="pf-auth-ghost" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>`;
+      <button type="button" class="pf-auth-primary" data-pf="email-signup">${tx("ანგარიშის შექმნა", "Create account")}</button>
+      <button type="button" class="pf-auth-ghost" data-pf="email-login">${tx("უკვე გაქვს ანგარიში? შესვლა", "Already have an account? Sign in")}</button>
+      <div class="pf-auth-or">${tx("ან", "or")}</div>
+      <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>`;
   } else if (entitled) {
     h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
       <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ Google-ით შესვლა გახსნის კურსს.", "Full access is active. From now on, Google sign-in alone opens the course.")}</p>
