@@ -209,7 +209,6 @@ function renderModal(msg = "", isErr = false) {
       <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>`;
   } else if (entitled) {
     h += `<p class="pf-auth-dim">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
-      <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ ანგარიშში შესვლა გახსნის კურსს.", "Full access is active. From now on, account sign-in alone opens the course.")}</p>
       ${manageHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   } else {
