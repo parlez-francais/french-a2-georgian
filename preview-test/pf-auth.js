@@ -238,9 +238,9 @@ async function onModalClick(e) {
     } else if (action === "email-login") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      window.__pfJustLoggedIn=true; const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      await refreshEntitlement(); closeAuthModal(); window.render?.();
+      await refreshEntitlement(); window.__pfJustLoggedIn=false; if(entitled)closeAuthModal(); else renderModal(); window.render?.();
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
@@ -354,7 +354,8 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
       try { await refreshEntitlement(); } catch {}
-      if (document.getElementById("pf-auth-overlay")?.classList.contains("open")) renderModal();
+      const ov=document.getElementById("pf-auth-overlay");
+      if (ov?.classList.contains("open") && !window.__pfJustLoggedIn) renderModal();
     }
     if (event === "SIGNED_OUT") { user = null; entitled = false; window.PF_SERVER_ENTITLED = false; renderAccount(); window.render?.(); }
   });
