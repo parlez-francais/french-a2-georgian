@@ -459,3 +459,5 @@ document.addEventListener("click",e=>{
  else if(e.target.closest?.("[data-pf-missing-ka]")){pfMissShowKa=true;g.outerHTML=pfGamesHtml();}
  else if(miss){pfMissState=miss.dataset.pfMissing===pfMissCur.ans?"ok":"bad:"+miss.dataset.pfMissing;g.outerHTML=pfGamesHtml();}
 });
+
+setInterval(()=>{document.querySelectorAll('.speak-levels button').forEach(b=>{const on=b.getAttribute('aria-pressed')==='true';b.style.setProperty('background',on?'#172554':'transparent','important');b.style.setProperty('color',on?'#fff':'#46506f','important');b.style.setProperty('-webkit-text-fill-color',on?'#fff':'#46506f','important');});},300);
