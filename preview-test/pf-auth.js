@@ -162,6 +162,9 @@ function passwordFormHtml() {
     <button type="button" class="pf-auth-primary" data-pf="set-password">${tx("პაროლის შენახვა", "Save password")}</button>`;
 }
 let authMode="signup";
+const isGoogleUser=()=> (user?.app_metadata?.providers||[]).includes("google") || user?.app_metadata?.provider==="google";
+const signedInText=()=> isGoogleUser() ? tx("შესული ხარ Google-ით","Signed in with Google") : tx("შესული ხარ ელფოსტით","Signed in with email");
+const needsPassword=()=> isGoogleUser() && !user?.user_metadata?.pf_password_set;
 function renderModal(msg = "", isErr = false) {
   const body = document.getElementById("pf-auth-body");
   const title = document.getElementById("pf-auth-title");
@@ -186,15 +189,15 @@ function renderModal(msg = "", isErr = false) {
       <div class="pf-auth-or">${tx("ან", "or")}</div>
       <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>`;
   } else if (entitled) {
-    h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
-      <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ Google-ით შესვლა გახსნის კურსს.", "Full access is active. From now on, Google sign-in alone opens the course.")}</p>
-      ${user.user_metadata?.pf_password_set ? "" : passwordFormHtml()}
+    h += `<p class="pf-auth-dim">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული წვდომა", "Creator — full access") : ""}</p>
+      <p class="pf-auth-status">${tx("სრული წვდომა აქტიურია. შემდეგში მხოლოდ ანგარიშში შესვლა გახსნის კურსს.", "Full access is active. From now on, account sign-in alone opens the course.")}</p>
+      ${needsPassword() ? passwordFormHtml() : ""}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   } else {
-    h += `<p class="pf-auth-dim">${tx("შესული ხარ Google-ით","Signed in with Google")}</p>`;
-    if (!user.user_metadata?.pf_password_set) h += passwordFormHtml();
+    h += `<p class="pf-auth-dim">${signedInText()}</p>`;
+    if (needsPassword()) h += passwordFormHtml();
     h += `<button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
-      <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ Google-ით შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only Google sign-in works.")}</p>
+      <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ ანგარიშში შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only account sign-in works.")}</p>
       <label class="pf-auth-label">${tx("უკვე იყიდე? ლიცენზიის გასაღები", "Already bought? Licence key")}
       <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
       <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>
@@ -234,7 +237,7 @@ async function onModalClick(e) {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
       if (password.length < 8) throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.", "Password must be at least 8 characters."));
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "" }, emailRedirectTo: location.origin + location.pathname } });
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "", pf_password_set: true }, emailRedirectTo: location.origin + location.pathname } });
       if (error) throw error;
       if (data.session) { await refreshEntitlement(); renderModal(tx("ანგარიში შეიქმნა.", "Account created.")); }
       else renderModal(tx("შეამოწმე ელფოსტა და დაადასტურე ანგარიში.", "Check your email and confirm your account."));
@@ -252,7 +255,7 @@ async function onModalClick(e) {
       if (!key) throw new Error(tx("ჩაწერე გასაღები.", "Enter the key."));
       await claimLicense(key);
       sessionStorage.removeItem(PENDING_BUY);
-      renderModal(tx("კურსი გახსნილია ამ Google ანგარიშზე.", "The course is open on this Google account."));
+      renderModal(tx("კურსი გახსნილია ამ ანგარიშზე.", "The course is open on this account."));
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
       entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false;
@@ -308,7 +311,7 @@ function renderAccount() {
   const host = document.getElementById("pf-account-settings");
   if (!host) return;
   host.innerHTML = `<h3>${tx("ანგარიში", "Account")}</h3>` + (user
-    ? `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შესული ხარ Google-ით","Signed in with Google")}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
+    ? `<p class="dim" style="font-size:14px;line-height:1.5">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button><button type="button" class="pill" data-pf-settings="sign-out">${tx("გამოსვლა", "Sign out")}</button></div>`
     : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შექმენი ანგარიში ან შედი, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის შექმნა / შესვლა", "Create account / Sign in")}</button></div>`);
