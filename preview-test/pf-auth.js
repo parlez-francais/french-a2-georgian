@@ -249,7 +249,7 @@ function openGumroadOverlay() {
   wrap.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(10,16,36,.62);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box";
   wrap.innerHTML=`<div style="background:#fff;border-radius:24px;overflow:hidden;width:min(430px,100%);height:min(86dvh,760px);display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.35);animation:pfPop .28s cubic-bezier(.2,.9,.25,1.15)">
    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e6e9f2;font-weight:900;color:#17203c"><span>Parlez français — 4,99 €</span><button type="button" id="pf-pay-close" style="border:0;background:#eef1f8;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer">×</button></div>
-   <div class="paddle-checkout-frame" style="flex:1;overflow:auto"></div></div>`;
+   <div style="padding:12px 16px;background:#f4f7ff;color:#17203c;font-size:14px;line-height:1.5"><b>ქართულად:</b> Email address = ელფოსტა · Country = ქვეყანა · ZIP/Postcode = საფოსტო ინდექსი · Continue = გაგრძელება · Card number = ბარათის ნომერი · Expiry = მოქმედების ვადა · CVC = ბარათის უკანა 3 ციფრი</div><div class="paddle-checkout-frame" style="flex:1;overflow:auto"></div></div>`;
   document.body.appendChild(wrap);
   wrap.querySelector("#pf-pay-close").onclick=()=>wrap.remove();
   wrap.onclick=e=>{if(e.target===wrap)wrap.remove()};
