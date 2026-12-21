@@ -189,7 +189,7 @@ function renderModal(msg = "", isErr = false) {
       <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ Google-ით შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only Google sign-in works.")}</p>
       <label class="pf-auth-label">${tx("უკვე იყიდე? ლიცენზიის გასაღები", "Already bought? Licence key")}
       <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"></label>
-      <button type="button" class="pf-auth-google" data-pf="claim">${tx("გილოცავთ! გაააქტიურე გასაღები", "Congratulations! Activate the key")}</button>
+      <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
   }
   body.innerHTML = h;
@@ -231,7 +231,7 @@ async function onModalClick(e) {
       if (!key) throw new Error(tx("ჩაწერე გასაღები.", "Enter the key."));
       await claimLicense(key);
       sessionStorage.removeItem(PENDING_BUY);
-      renderModal(tx("გილოცავთ! კურსი გახსნილია ამ Google ანგარიშზე.", "Congratulations! The course is open on this Google account."));
+      renderModal(tx("კურსი გახსნილია ამ Google ანგარიშზე.", "The course is open on this Google account."));
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
       entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false;
