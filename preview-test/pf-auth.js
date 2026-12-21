@@ -349,6 +349,7 @@ function pfBuildHtml(){
  return `<section class="card" id="pf-builder" style="margin:16px 0;padding:20px"><h2>${tx("ააწყვე წინადადება","Build the sentence")}</h2><p class="dim">${ka}</p><div style="min-height:52px;border:2px dashed var(--border,#ccc);border-radius:14px;padding:12px;font-size:20px;font-weight:700">${pfBuildPicked.join(" ")||"…"}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${shuffled.map(w=>`<button type="button" class="pill" data-pf-build="${w}" ${pfBuildPicked.filter(x=>x===w).length>=words.filter(x=>x===w).length?"disabled":""}>${w}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" class="pill" data-pf-build-clear="1">${tx("თავიდან","Reset")}</button><button type="button" class="pill solid" data-pf-build-check="1">${tx("შემოწმება","Check")}</button><button type="button" class="pill" data-pf-build-next="1">${tx("შემდეგი","Next")}</button></div><p id="pf-build-msg" style="font-weight:800"></p></section>`;
 }
 function pfMountBuilder(){
+ if(!entitled)return;
  if(document.getElementById("pf-builder"))return;
  const main=document.querySelector("main")||document.body;
  const anchor=[...document.querySelectorAll("section,div")].find(e=>e.textContent.includes("უფასო წინასწარი ნახვა"));
@@ -373,7 +374,7 @@ function pfGamesHtml(){
  return `<section class="card" id="pf-games" style="margin:16px 0;padding:20px"><h2>${tx("დააკავშირე სიტყვები","Match the words")}</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="display:grid;gap:8px">${PF_MATCH.map(([fr])=>`<button type="button" class="pill ${pfMatchSel===fr?"solid":""}" data-pf-match-fr="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${fr}</button>`).join("")}</div><div style="display:grid;gap:8px">${ka.map(([fr,k])=>`<button type="button" class="pill" data-pf-match-ka="${fr}" ${pfMatchDone.has(fr)?"disabled":""}>${k}</button>`).join("")}</div></div><p id="pf-match-msg" style="font-weight:800">${pfMatchDone.size}/${PF_MATCH.length}</p>
  <h2 style="margin-top:24px">${tx("შეავსე გამოტოვებული სიტყვა","Missing word")}</h2><p style="font-size:20px;font-weight:700">Je ___ apprendre le français.</p><div style="display:flex;gap:8px;flex-wrap:wrap">${["veux","est","merci"].map(w=>`<button type="button" class="pill" data-pf-missing="${w}">${w}</button>`).join("")}</div><p id="pf-missing-msg" style="font-weight:800"></p></section>`;
 }
-function pfMountGames(){if(document.getElementById("pf-games"))return;const b=document.getElementById("pf-builder");if(b)b.insertAdjacentHTML("afterend",pfGamesHtml());}
+function pfMountGames(){if(!entitled)return;if(document.getElementById("pf-games"))return;const b=document.getElementById("pf-builder");if(b)b.insertAdjacentHTML("afterend",pfGamesHtml());}
 new MutationObserver(pfMountGames).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",e=>{
  const fr=e.target.closest?.("[data-pf-match-fr]"),ka=e.target.closest?.("[data-pf-match-ka]"),miss=e.target.closest?.("[data-pf-missing]");
