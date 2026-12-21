@@ -404,7 +404,7 @@ const pfGamesCss=document.createElement("style");pfGamesCss.textContent=`
 .pf-box.bad{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
 html[data-theme=dark] .pf-chip{background:#1c2438;color:#eef2ff;border-color:#33406b}
 html[data-theme=dark] .pf-box{background:#141b2e;color:#eef2ff}`;
-document.head.appendChild(pfGamesCss);
+pfGamesCss.textContent+=`.speak-title{font-size:19px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}.speak-levels{position:relative;background:#e8edfb;border-radius:999px;padding:4px;display:flex;gap:2px}.speak-levels button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:900;transition:all .35s cubic-bezier(.22,1,.36,1);cursor:pointer}.speak-levels button[aria-pressed="true"]{background:#172554;color:#fff;box-shadow:0 6px 16px rgba(23,37,84,.3);transform:scale(1.04)}`;document.head.appendChild(pfGamesCss);
 function pfPool(groups){try{return (groups||[]).flatMap(g=>g.items||[]).filter(x=>x.fr&&x.ka);}catch(e){return[];}}
 function pfDeck(items){let d=[],i=0;return()=>{if(i>=d.length){d=[...items].sort(()=>Math.random()-.5);i=0;}return d[i++];};}
 const pfWordPool=(()=>{const seen=new Set(),out=[];for(const w of pfPool(window.WORD_GROUPS)){if(w.fr.split(/\s+/).length>2||w.ka.split(/\s+/).length>3)continue;const k=w.fr+"|"+w.ka;if(!seen.has(k)){seen.add(k);out.push([w.fr,w.ka]);}}return out.length?out:PF_MATCH_FALLBACK;})();
