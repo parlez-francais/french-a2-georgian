@@ -553,3 +553,27 @@ document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("ar
 +"html[data-theme=dark] .lessonrow .ttl{color:#ffffff!important}"
 +"html[data-theme=dark] .grammar-entry{border-color:#64748b!important}";
 document.head.appendChild(st);})();
+
+/* eye218: never two selected control buttons at once */
+(function(){
+  var st=document.createElement("style");st.textContent=
+  "#bottomnav button:not([aria-current='page']),nav.bottom button:not([aria-current='page']),#tabs button:not([aria-current='page']),nav.tabs button:not([aria-current='page']){background:transparent!important;background-color:transparent!important;box-shadow:none!important}"
+  +"#bottomnav button:not([aria-current='page']):hover,#bottomnav button:not([aria-current='page']):active,#bottomnav button:not([aria-current='page']):focus,nav.bottom button:not([aria-current='page']):hover,nav.bottom button:not([aria-current='page']):active,nav.bottom button:not([aria-current='page']):focus{background:transparent!important;background-color:transparent!important;box-shadow:none!important}"
+  +"@media(hover:none){#bottomnav button:hover,nav.bottom button:hover,#tabs button:hover,nav.tabs button:hover{background:transparent!important;background-color:transparent!important}}";
+  document.head.appendChild(st);
+  function enforce(){
+    ["tabs","bottomnav"].forEach(function(id){
+      var c=document.getElementById(id); if(!c)return;
+      var glides=c.querySelectorAll(".nav-glide");
+      for(var i=1;i<glides.length;i++)glides[i].remove();
+      var cur=c.querySelectorAll("button[aria-current='page']");
+      for(var j=1;j<cur.length;j++)cur[j].removeAttribute("aria-current");
+    });
+  }
+  enforce();
+  new MutationObserver(enforce).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-current"]});
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("#bottomnav button,nav.bottom button,#tabs button,nav.tabs button");
+    if(b)setTimeout(function(){try{b.blur()}catch(_){} enforce();},0);
+  },true);
+})();
