@@ -28503,7 +28503,7 @@ function speakErrorText(code){
     case 'micUnsupported': return tx('ამ მოწყობილობაზე მიკროფონი ვერ მუშაობს. შეგიძლია ტელეფონის ჩამწერით ჩაწერო და ქვემოთ ატვირთო, ან უბრალოდ ხმამაღლა გაიმეორო ჩაწერის გარეშე — ესეც კარგი ვარჯიშია.','Microphone recording does not work on this device. You can record with your phone recorder and upload it below, or simply repeat out loud without recording — that is good practice too.');
     case 'micPermission': return tx('მიკროფონზე ნებართვა არ გაქვს მოცემული. როცა ბრაუზერი გკითხავს, აირჩიე „ნებართვა“ (Allow) და ისევ სცადე.','The microphone could not start — permission was not given. When the browser asks, choose “Allow” and try again.');
     case 'recogPermission': return tx('მიკროფონზე ნებართვა არ გაქვს მოცემული. დააჭირე ქვემოთ ღილაკს „მიკროფონის ჩართვა“ და როცა ბრაუზერი გკითხავს, აირჩიე „ნებართვა“ (Allow).','Microphone permission was not given. Tap “Enable microphone” below and choose “Allow” when the browser asks.');
-    case 'recogPermissionBlocked': return tx('ბრაუზერი მიკროფონს მაინც ვერ რთავს. კომპიუტერზე დააჭირე მისამართის ზოლში საკეტის ან მიკროფონის ნიშანს და ამ საიტზე მიკროფონი დაუშვი. Safari-ში: Safari → Settings → Websites → Microphone → Allow. Mac-ზე ასევე ჩართე Dictation: System Settings → Keyboard → Dictation. თუ ნებართვის ფანჯარა საერთოდ არ ჩნდება, გახსენი კურსი პირდაპირ Chrome-ში ან Safari-ში, არა სხვა აპის შიგნიდან.','The browser still will not turn the microphone on. On a computer, click the lock or microphone icon in the address bar and allow the microphone for this site. In Safari: Safari → Settings → Websites → Microphone → Allow. On a Mac also turn on Dictation: System Settings → Keyboard → Dictation. If no permission window appears at all, open the course directly in Chrome or Safari, not inside another app.');
+    case 'recogPermissionBlocked': return tx('ბრაუზერი მიკროფონს მაინც ვერ რთავს. დააჭირე მისამართის ზოლში საკეტის ან მიკროფონის ნიშანს და ამ საიტზე მიკროფონი დაუშვი. Safari-ში: Safari → Settings → Websites → Microphone → Allow. Mac-ზე ასევე ჩართე Dictation: System Settings → Keyboard → Dictation. თუ ნებართვის ფანჯარა საერთოდ არ ჩნდება, გახსენი კურსი პირდაპირ Chrome-ში ან Safari-ში, არა სხვა აპის შიგნიდან.','The browser still will not turn the microphone on. On a computer, click the lock or microphone icon in the address bar and allow the microphone for this site. In Safari: Safari → Settings → Websites → Microphone → Allow. On a Mac also turn on Dictation: System Settings → Keyboard → Dictation. If no permission window appears at all, open the course directly in Chrome or Safari, not inside another app.');
     case 'recogService': return tx('ხმის ამოცნობა გამორთულია. Mac-ზე ჩართე Dictation: System Settings → Keyboard → Dictation, მერე ისევ სცადე. სხვა მოწყობილობაზე შეამოწმე, რომ მიკროფონი ამ საიტზე დაშვებულია, და დააჭირე „მიკროფონის ჩართვას“.','The voice-recognition service is turned off. On a Mac, turn on Dictation: System Settings → Keyboard → Dictation, then try again. On other devices, check that the microphone is allowed for this site and tap “Enable microphone”.');
     case 'recogNoSpeech': return tx('ხმა ვერ გავიგე. დააჭირე მიკროფონს და მაშინვე თქვი წინადადება ხმამაღლა, მიკროფონთან ახლოს.','I could not hear you. Tap the microphone and say the sentence out loud right away, close to the microphone.');
     case 'recogUnsupported': return tx('ამ მოწყობილობაზე ხმის ამოცნობა ვერ მუშაობს. მოუსმინე წინადადებას და ხმამაღლა გაიმეორე.','Voice recognition does not work on this device. Listen to the sentence and repeat it out loud.');
@@ -28583,7 +28583,7 @@ function speakFeedbackHtml(item,s){
     h+='<div class="why-note"><p class="why-title">'+esc(n.title)+'</p><p>'+esc(n.body)+'</p></div>';
   });
   h+='</div>';
-  h+='<p class="dim speak-note">'+tx('თუ დარწმუნებული ხარ, რომ სწორად თქვი, შეიძლება კომპიუტერმა ვერ გაიგო — კიდევ სცადე მშვიდ გარემოში, ტელეფონთან ახლოს.','If you are sure you said it right, the computer may have misheard — try again somewhere quiet, close to the phone.')+'</p>';
+  h+='<p class="dim speak-note">'+tx('თუ დარწმუნებული ხარ, რომ სწორად თქვი, კიდევ ერთხელ სცადე — მშვიდ ადგილას, ტელეფონთან ახლოს.','If you are sure you said it right, the computer may have misheard — try again somewhere quiet, close to the phone.')+'</p>';
   h+='<div class="speak-actions">';
   h+='<button type="button" class="pill ghost" data-action="speak-try-again">'+icon('refresh',20)+' '+tx('კიდევ ერთხელ სცადე','Try again')+'</button>';
   h+='</div>';
@@ -28629,7 +28629,7 @@ function viewSpeak(){
     }
     h+='<p class="speak-info"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg></span><span>'+tx('ისაუბრე მკაფიოდ და ბუნებრივად','Speak clearly and naturally')+'</span></p>';
   }else{
-    h+='<p class="dim" style="margin-top:18px">'+tx('ამ მოწყობილობაზე ხმის ამოცნობა არ არის, ამიტომ კომპიუტერი ვერ შეგისწორებს. მოუსმინე წინადადებას და ხმამაღლა გაიმეორე.','Voice recognition is not available on this device, so the computer cannot correct you here. Listen to the sentence and repeat it out loud.')+'</p>';
+    h+='<p class="dim" style="margin-top:18px">'+tx('აქ შენი ხმის შემოწმება არ მუშაობს. მოუსმინე წინადადებას და ხმამაღლა გაიმეორე.','Voice recognition is not available on this device, so the computer cannot correct you here. Listen to the sentence and repeat it out loud.')+'</p>';
   }
   h+='</section></div>';
   if(s.heard!==null&&hasRecognition)h+=speakFeedbackHtml(current.item,s);
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye159x"></script>
+<script type="module" src="pf-auth.js?v=eye160x"></script>
 </body>
 </html>
