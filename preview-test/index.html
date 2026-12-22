@@ -28759,7 +28759,7 @@ function toggleRecognition(){
     saveResume();
     if(xpDelta>0)awardXp(xpDelta,tx('საუბარი: ','Speaking: ')+bestScore+'%');
     var fb=document.getElementById('speak-feedback');
-    if(fb)fb.scrollIntoView({block:'start',behavior:'smooth'});
+    if(fb)fb.scrollIntoView({block:'start',behavior:'auto'});
   }
   rec.onresult=function(e){
     if(recognition!==rec)return;
@@ -30054,7 +30054,7 @@ document.addEventListener('click',function(e){
   else if(action==='speak'){ speak(el.getAttribute('data-speak')); }
   else if(action==='speak-normal'){ speak(el.getAttribute('data-speak'),{rate:state.rate,repeat:false}); }
   else if(action==='speak-slow'){ speak(el.getAttribute('data-speak'),{rate:state.rate*0.75,repeat:false}); }
-  else if(action==='speak-listen-mine'){ var mine=document.getElementById('my-audio'); if(mine){ mine.scrollIntoView({block:'center',behavior:'smooth'}); try{mine.currentTime=0;}catch(e){} var mp=mine.play(); if(mp&&mp.catch)mp.catch(function(){}); } }
+  else if(action==='speak-listen-mine'){ var mine=document.getElementById('my-audio'); if(mine){ mine.scrollIntoView({block:'center',behavior:'auto'}); try{mine.currentTime=0;}catch(e){} var mp=mine.play(); if(mp&&mp.catch)mp.catch(function(){}); } }
   else if(action==='rate'){ state.rate=parseFloat(el.getAttribute('data-rate')); saveProgress(); renderSettings(); speak('Bonjour, comment allez-vous ?',{rate:state.rate,repeat:false}); }
   else if(action==='repeat'){ state.repeatTwice=!state.repeatTwice; saveProgress(); renderSettings(); }
   else if(action==='tab'){ var destTab=el.getAttribute('data-tab'); if(isRootRoute(state.route)&&state.route.tab===destTab)return; cancelSpeakCapture(); navigate({tab:destTab}); }
@@ -30080,7 +30080,7 @@ document.addEventListener('click',function(e){
     if(target){
       if(target.tagName==='DETAILS')target.open=true;
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      target.scrollIntoView({behavior:reduce?'auto':'auto',block:'start'});
     }
   }
   else if(action==='tab-lessons'){ navigate({tab:'lessons'}); }
@@ -30260,7 +30260,7 @@ document.addEventListener('click',function(e){
       var quizResult=document.getElementById('quiz-result');
       if(quizResult){
         var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        quizResult.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'smooth'});
+        quizResult.scrollIntoView({block:'center',behavior:reduceMotion?'auto':'auto'});
       }
     }
   }
@@ -30278,14 +30278,14 @@ document.addEventListener('click',function(e){
     var quizCard=document.getElementById('lesson-quiz');
     if(quizCard){
       var reduceRetry=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      quizCard.scrollIntoView({block:'start',behavior:reduceRetry?'auto':'smooth'});
+      quizCard.scrollIntoView({block:'start',behavior:reduceRetry?'auto':'auto'});
     }
   }
   else if(action==='quiz-jump'){
     var quizTarget=document.getElementById('lesson-quiz');
     if(quizTarget){
       var reduceJump=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      quizTarget.scrollIntoView({block:'start',behavior:reduceJump?'auto':'smooth'});
+      quizTarget.scrollIntoView({block:'start',behavior:reduceJump?'auto':'auto'});
     }
   }
   else if(action==='hide-ka'){
@@ -30379,7 +30379,7 @@ document.addEventListener('focusin',function(e){
     var r=el.getBoundingClientRect();
     if(r.bottom>viewH-16||r.top<8){
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+      el.scrollIntoView({block:'center',behavior:reduce?'auto':'auto'});
     }
   },340);
 });
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye164x"></script>
+<script type="module" src="pf-auth.js?v=eye166x"></script>
 </body>
 </html>
