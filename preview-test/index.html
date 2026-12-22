@@ -864,7 +864,7 @@ main.wrap{padding-top:24px}
 .wavebars i{display:block;width:6px;border-radius:99px;background:color-mix(in srgb,var(--accent) 34%,transparent)}
 .wavebars i:nth-child(1){height:14px}.wavebars i:nth-child(2){height:26px}.wavebars i:nth-child(3){height:44px}.wavebars i:nth-child(4){height:62px}.wavebars i:nth-child(5){height:40px}.wavebars i:nth-child(6){height:22px}
 .wavebars.flip{transform:scaleX(-1)}
-.wavebars{display:none!important}.big-mic{animation:none!important}
+.big-mic{animation:none!important}
 .mic-row.listening .wavebars i:nth-child(2){animation-delay:.08s}.mic-row.listening .wavebars i:nth-child(3){animation-delay:.16s}.mic-row.listening .wavebars i:nth-child(4){animation-delay:.24s}.mic-row.listening .wavebars i:nth-child(5){animation-delay:.32s}.mic-row.listening .wavebars i:nth-child(6){animation-delay:.4s}
 @keyframes wave-bounce{from{transform:scaleY(.55)}to{transform:scaleY(1.12)}}
 .big-mic{width:118px;height:118px;background:var(--surface-2);color:#1e2a78;border:2px solid var(--border);box-shadow:0 0 0 14px color-mix(in srgb,var(--surface-2) 55%,transparent),0 16px 36px color-mix(in srgb,var(--accent) 20%,transparent)}
@@ -28617,7 +28617,7 @@ function viewSpeak(){
   h+='</div>';
   if(hasRecognition){
     h+='<div class="mic-row'+(s.listening?' listening':'')+'"><span class="wavebars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-    h+='<button type="button" class="big-mic'+(s.listening?' listening':'')+'" data-action="recognize" aria-pressed="'+s.listening+'" aria-label="'+(s.listening?tx('გაჩერება','Stop'):tx('დააჭირე და თქვი წინადადება ფრანგულად','Tap and say the sentence in French'))+'">'+icon(s.listening?'square':'mic',52)+'</button>';
+    h+='<button type="button" class="big-mic'+(s.listening?' listening':'')+'" data-action="recognize" aria-pressed="'+s.listening+'" aria-label="'+(s.listening?tx('გაჩერება','Stop'):tx('დააჭირე და თქვი წინადადება ფრანგულად','Tap and say the sentence in French'))+'">'+icon('mic',52)+'</button>';
     h+='<span class="wavebars flip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>';
     h+='<p class="mic-instruction" id="speak-live" aria-live="polite">'
       +(s.listening?tx('გისმენ… თქვი ახლა','Listening… speak now')
@@ -30438,6 +30438,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye129x"></script>
+<script type="module" src="pf-auth.js?v=eye131x"></script>
 </body>
 </html>
