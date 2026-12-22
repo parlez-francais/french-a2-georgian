@@ -29294,11 +29294,7 @@ function renderSettings(){
   h+='</div>';
   h+='<button type="button" class="pill repeat" data-action="repeat" aria-pressed="'+state.repeatTwice+'" style="background:'+(state.repeatTwice?'#172554':'#ffffff')+' !important;color:'+(state.repeatTwice?'#ffffff':'#c62828')+' !important;border:1px solid '+(state.repeatTwice?'#172554':'#c62828')+' !important">'+t('repeatTwice')+'</button>';
   h+='</div><p class="dim" style="margin-top:10px;font-size:14px;line-height:1.5">'+tx('ხმა თუ არ ისმის, ტელეფონის უხმო რეჟიმი გამორთე და ხმის ღილაკით აუწიე, მერე ისევ დააჭირე სიტყვას.','If you hear no sound, turn off the phone silent mode, raise the volume, then tap the word again.')+'</p></section>';
-  h+='<section class="setsec"><h3>'+t('dailyGoal')+'</h3><div class="btnrow" role="group" aria-label="'+t('dailyGoal')+'">';
-  [10,20,30].forEach(function(g){
-    h+='<button type="button" class="pill '+(state.dailyGoal===g?'solid':'ghost')+'" style="padding:8px 16px" data-action="daily-goal" data-goal="'+g+'" aria-pressed="'+(state.dailyGoal===g)+'">'+g+' XP</button>';
-  });
-  h+='</div></section>'; }
+   }
   if(effectiveUnlocked())h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
   if(effectiveUnlocked())h+='<section class="setsec">'+unlockedStatusHtml()+'</section>';
   h+='<section class="setsec">'+homeScreenHtml()+'</section>';
@@ -30438,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye132x"></script>
+<script type="module" src="pf-auth.js?v=eye133x"></script>
 </body>
 </html>
