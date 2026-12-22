@@ -518,3 +518,16 @@ document.head.appendChild(st);})();
 
 /* eye206: activation button copied from photo + green check rays */
 (function(){var st=document.createElement("style");st.textContent="#pf-activate-btn{background:linear-gradient(145deg,#0b1e4b,#132a63)!important;background-color:#0b1e4b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;border:0!important;border-radius:999px!important;box-shadow:0 5px 0 #22c55e,0 18px 34px rgba(34,197,94,.38)!important}";document.head.appendChild(st);})();
+/* eye208: buy buttons are not Gumroad links; no long-press preview */
+(function(){
+  function strip(){
+    document.querySelectorAll('a[href*="gumroad.com"],.buy-btn,.buybar-btn,.activate-buy-again').forEach(function(a){
+      if(a.tagName==="A"){a.removeAttribute("href");a.setAttribute("role","button");}
+      a.style.webkitTouchCallout="none"; a.style.userSelect="none"; a.style.webkitUserSelect="none";
+    });
+  }
+  strip(); setInterval(strip,700);
+  document.addEventListener("contextmenu",function(e){
+    if(e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again"))e.preventDefault();
+  },true);
+})();
