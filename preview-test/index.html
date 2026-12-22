@@ -28537,13 +28537,13 @@ function speakFeedbackHtml(item,s){
   h+='<p class="score-correct">'+esc(item.fr)+'</p>';
   h+=pronP(item.pron);
   h+='<p class="dim">'+sub+'</p></div></div>';
-  h+='<p class="closeness">'+tx('რამდენად ჰგავს გაგებული ტექსტი სწორ ფორმას: ','Transcript similarity to the correct form: ')+'<b>'+score+'%</b>'
+  h+='<p class="closeness">'+tx('რამდენად ახლოსაა სწორ პასუხთან: ','Transcript similarity to the correct form: ')+'<b>'+score+'%</b>'
     +(s.attempts>1?' · '+tx('მცდელობა','attempt')+' '+s.attempts:'')
     +((s.xpForPhrase||0)>0?' · <b>+'+s.xpForPhrase+' XP</b>'
       :' · '+tx('XP მიიღება 25%-იანი მსგავსებიდან','XP starts at 25% similarity'))+'</p>';
   h+='<div class="bar" role="progressbar" aria-valuenow="'+score+'" aria-valuemax="100"><div class="'+(tier==='good'?'mint':tier==='mid'?'amber':'coral')+'" style="transform:scaleX('+(score/100)+')"></div></div>';
   /* Word by word: what they said vs the correct form */
-  h+='<div class="diff-block"><p class="diff-label">'+tx('შენი პასუხი — კომპიუტერმა ასე გაიგო:','MY ANSWER — this is what the computer heard:')+'</p><p class="diff-row">';
+  h+='<div class="diff-block"><p class="diff-label">'+tx('შენ ასე თქვი:','MY ANSWER — this is what the computer heard:')+'</p><p class="diff-row">';
   a.ops.forEach(function(op){
     if(op.type==='miss')return;
     h+='<span class="w '+op.status+'">'+esc(op.heard.show)+'</span> ';
@@ -28553,8 +28553,8 @@ function speakFeedbackHtml(item,s){
     if(op.type==='extra')return;
     h+='<span class="w '+op.status+'">'+esc(op.target.show)+'</span> ';
   });
-  h+='</p><p class="diff-legend"><span class="w ok">'+tx('სწორია','correct')+'</span> <span class="w close">'+tx('თითქმის','almost')+'</span> <span class="w miss">'+tx('გამოგრჩა','missed')+'</span> <span class="w bad">'+tx('არასწორია','incorrect')+'</span></p>';
-  h+='<p class="dim speak-note">'+tx('ეს პროცენტი აჩვენებს, რამდენად ჰგავს კომპიუტერის მიერ გაგებული ტექსტი სწორ წინადადებას. ეს გამოთქმის ზუსტი შეფასება არ არის.','This percentage shows how similar the computer\'s transcript is to the correct sentence — it is not an exact pronunciation score.')+'</p></div>';
+  h+='</p><p class="diff-legend"><span class="w ok">'+tx('სწორია','correct')+'</span> <span class="w close">'+tx('თითქმის','almost')+'</span> <span class="w miss">'+tx('გამოტოვე','missed')+'</span> <span class="w bad">'+tx('არასწორია','incorrect')+'</span></p>';
+  h+='<p class="dim speak-note">'+tx('ეს პროცენტი მხოლოდ იმას აჩვენებს, რამდენად ჰგავს შენი ნათქვამი სწორ წინადადებას. გამოთქმის ზუსტი შეფასება არ არის.','This percentage shows how similar the computer\'s transcript is to the correct sentence — it is not an exact pronunciation score.')+'</p></div>';
   /* Concrete corrections */
   var fixes=[];
   a.ops.forEach(function(op){
@@ -28565,7 +28565,7 @@ function speakFeedbackHtml(item,s){
       fixes.push(tx('«'+op.heard.show+'» კი არა — აქ უნდა იყოს «'+op.target.show+'».',
         'Not “'+op.heard.show+'” — here it should be “'+op.target.show+'”.'));
     else if(op.type==='miss')
-      fixes.push(tx('გამოგრჩა სიტყვა «'+op.target.show+'» — ისიც უნდა თქვა.',
+      fixes.push(tx('არ გითქვამს სიტყვა «'+op.target.show+'» — ისიც უნდა თქვა.',
         'You missed the word “'+op.target.show+'” — say that one too.'));
     else if(op.type==='extra')
       fixes.push(tx('«'+op.heard.show+'» ზედმეტია — ამ წინადადებაში ეს სიტყვა არ არის.',
@@ -29121,7 +29121,7 @@ function viewWriting(){
     h+='</p></div>';
     h+='<div class="why-note"><p class="why-title">'+(r.score>=90?tx('სწორია! ყოჩაღ!','Correct! Well done!'):r.score>=60?tx('ახლოს ხარ — შეადარე სიტყვა-სიტყვით.','Close — compare word by word.'):tx('შეადარე სწორ ფორმას და გაიმეორე ხმამაღლა.','Compare with the correct form and repeat it out loud.'))+'</p>'
       +'<p><b>'+esc(item.fr)+'</b>'+(isEn()?'':' · <span style="color:var(--pron);font-weight:700">'+esc(item.pron)+'</span>')+'</p>'
-      +'<p style="margin-top:6px">'+tx('მსგავსება','Similarity')+': <b>'+r.score+'%</b>. '+tx('წითელი სიტყვები შესასწორებელია, წყვეტილი ხაზით მონიშნული — გამოგრჩა.','Red words need fixing; dashed words were missed.')+'</p></div>';
+      +'<p style="margin-top:6px">'+tx('მსგავსება','Similarity')+': <b>'+r.score+'%</b>. '+tx('წითელი სიტყვები შესასწორებელია, წყვეტილი ხაზით მონიშნული — გამოტოვე.','Red words need fixing; dashed words were missed.')+'</p></div>';
     h+='<div class="btnrow" style="margin-top:16px">'+speakBtn(item.fr,'md')
       +'<button type="button" class="pill mint" style="flex:1;justify-content:center;padding:15px;font-size:17px" data-action="write-next">'+(s.writeIndex+1<s.writeItems.length?tx('შემდეგი წინადადება','Next sentence'):tx('შედეგი','Result'))+' →</button></div>';
   }
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye158x"></script>
+<script type="module" src="pf-auth.js?v=eye159x"></script>
 </body>
 </html>
