@@ -505,3 +505,5 @@ setInterval(function(){document.querySelectorAll('input').forEach(function(el){i
   new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:true});
   setInterval(mount,1500); mount();
 })();
+/* eye203: old built-in activation field never shows before buying */
+(function(){var st=document.createElement("style");st.textContent=".unlock-box{display:none!important}";document.head.appendChild(st);})();
