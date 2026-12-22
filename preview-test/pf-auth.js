@@ -507,3 +507,11 @@ setInterval(function(){document.querySelectorAll('input').forEach(function(el){i
 })();
 /* eye203: old built-in activation field never shows before buying */
 (function(){var st=document.createElement("style");st.textContent=".unlock-box{display:none!important}";document.head.appendChild(st);})();
+/* eye204: back button, progress track and role pill clearly visible */
+(function(){var st=document.createElement("style");st.textContent=
+"button.back{background:#fff!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;border:1.5px solid #b9c4e8!important;border-radius:999px!important;padding:11px 18px!important;font-weight:900!important;box-shadow:0 6px 18px rgba(23,37,84,.14)!important}"
++".bar{background:#c7d2f2!important;border:1px solid #a5b4e6!important;height:12px!important;border-radius:999px!important;overflow:hidden!important;box-shadow:inset 0 1px 3px rgba(23,37,84,.18)!important}"
++".pill.ghost{background:#fff!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;border:1.5px solid #b9c4e8!important;box-shadow:0 6px 18px rgba(23,37,84,.12)!important;font-weight:900!important}"
++"html[data-theme=dark] button.back,html[data-theme=dark] .pill.ghost{background:#1e293b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#475569!important}"
++"html[data-theme=dark] .bar{background:#334155!important;border-color:#475569!important}";
+document.head.appendChild(st);})();
