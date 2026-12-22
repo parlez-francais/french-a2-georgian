@@ -153,6 +153,40 @@ function showSuccessToast(msg){
   setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),450)},2200);
 }
 function closeAuthModal() { document.getElementById("pf-auth-overlay")?.classList.remove("open"); }
+/* eye233: one smooth transition after signup/login. SIGNED_IN fires during
+ * signUp/signIn and used to re-render the modal as the Pay view, then the
+ * explicit handler closed it — Pay flashed and disappeared onto the locked
+ * home. Now: loading state in the modal, auth events guarded while the
+ * transition runs, then exactly one move: Pay (buy origin, not entitled)
+ * or close to the course (entitled/creator, or account origin). */
+let authTransition=false;
+function showAuthLoading(){
+  authTransition=true; window.__pfJustLoggedIn=true;
+  ensureModal();
+  const ov=document.getElementById("pf-auth-overlay"); ov.classList.add("open");
+  if(!document.getElementById("pf-eye233-style")){const st=document.createElement("style");st.id="pf-eye233-style";st.textContent="@keyframes pfSpin233{to{transform:rotate(360deg)}}.pf-auth-loading{display:flex;flex-direction:column;align-items:center;gap:16px;padding:34px 10px 30px;text-align:center}.pf-auth-spinner{width:44px;height:44px;border-radius:50%;border:4px solid #dbe4fb;border-top-color:#172554;animation:pfSpin233 .8s linear infinite}";document.head.appendChild(st);}
+  const title=document.getElementById("pf-auth-title"); if(title)title.textContent=tx("ერთი წამით…","One moment…");
+  const body=document.getElementById("pf-auth-body");
+  if(body)body.innerHTML=`<div class="pf-auth-loading" role="status" aria-live="polite"><div class="pf-auth-spinner" aria-hidden="true"></div><p class="pf-auth-dim" style="margin:0">${tx("ანგარიში მზადდება…","Getting your account ready…")}</p></div>`;
+}
+function endAuthTransition(){
+  authTransition=false;
+  /* keep SIGNED_IN suppressed briefly: the explicit flow already refreshed
+   * entitlement, a second refresh/render right after would flash again */
+  setTimeout(()=>{window.__pfJustLoggedIn=false;},2000);
+}
+function finishAuthTransition(){
+  const ov=document.getElementById("pf-auth-overlay");
+  const reason=ov?.dataset.reason;
+  endAuthTransition();
+  if(user && !entitled && (reason==="buy"||reason==="pay")){
+    if(ov)ov.dataset.reason="pay";
+    renderModal(); /* same modal becomes Payment only — no close/reopen */
+  } else {
+    closeAuthModal(); /* entitled/creator: straight to the course, nothing after login */
+  }
+  window.render?.();
+}
 const pfGameStyle=document.createElement("style");pfGameStyle.id="pf-auth-size-fix";pfGameStyle.textContent="#pf-auth-overlay{padding:14px!important}.pf-auth-card{width:min(380px,calc(100vw - 28px))!important;max-height:86dvh!important;padding:22px 20px!important;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 42px rgba(255,255,255,.9),0 24px 70px rgba(10,16,36,.45)!important;}#pf-auth-overlay.open .pf-auth-card{animation:pfPop .55s cubic-bezier(.22,1,.36,1)}#pf-auth-overlay{transition:opacity .3s ease,visibility .3s}#pf-auth-body{animation:pfFade .45s ease}@keyframes pfPop{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}@keyframes pfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}";document.head.appendChild(pfGameStyle);
 function openAuthModal(reason = "buy") {
   const settings=document.getElementById("settings-overlay"); if(settings){settings.classList.remove("open"); settings.setAttribute("aria-hidden","true");}
@@ -231,9 +265,11 @@ async function onModalClick(e) {
   const action = btn.dataset.pf;
   if (action === "close") return closeAuthModal();
   if (action === "toggle-password") { const input=document.getElementById(btn.dataset.target); if(input){ var shown=input.style.webkitTextSecurity==="none"; input.style.webkitTextSecurity=shown?"disc":"none"; btn.innerHTML=shown?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`; } return; }
+  window.__pfKeepFields={}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)window.__pfKeepFields[id]=el.value;});
   busy = true; btn.disabled = true;
   try {
     if (action === "google") {
+      showAuthLoading();
       sessionStorage.setItem(PENDING_BUY, "1");
       const redirectTo = location.origin + location.pathname + "?pf_buy=1";
       const { error } = await supabase.auth.signInWithOAuth({
@@ -246,39 +282,45 @@ async function onModalClick(e) {
     } else if (action === "email-login") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
-      window.__pfJustLoggedIn=true; const { error } = await supabase.auth.signInWithPassword({ email, password });
+      showAuthLoading();
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      await refreshEntitlement(); window.__pfJustLoggedIn=false; closeAuthModal(); window.render?.();
+      await refreshEntitlement(); finishAuthTransition();
     } else if (action === "forgot-password") {
       const email = requireEmail(document.getElementById("pf-email").value);
+      showAuthLoading();
       await invoke("password-reset",{action:"request",email});
-      window.__pfResetEmail=email; renderResetCode();
+      window.__pfResetEmail=email; endAuthTransition(); renderResetCode();
     } else if (action === "reset-code") {
       const code=document.getElementById("pf-reset-code").value.trim(); const password=document.getElementById("pf-reset-password").value;
       if(password.length<8)throw new Error(tx("პაროლში სულ ცოტა 8 ასო ან ციფრი უნდა იყოს.","Password must be at least 8 characters."));
+      showAuthLoading();
       try{await invoke("password-reset",{action:"confirm",email:window.__pfResetEmail,code,password});}catch(e){throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));}
       const {error}=await supabase.auth.signInWithPassword({email:window.__pfResetEmail,password}); if(error)throw error;
-      await refreshEntitlement(); closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
+      await refreshEntitlement(); finishAuthTransition(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
       if (password.length < 8) throw new Error(tx("პაროლში სულ ცოტა 8 ასო ან ციფრი უნდა იყოს.", "Password must be at least 8 characters."));
-      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username: document.getElementById("pf-username")?.value.trim() || "", pf_password_set: true }, emailRedirectTo: location.origin + location.pathname } });
+      const username=document.getElementById("pf-username")?.value.trim() || "";
+      showAuthLoading();
+      const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { username, pf_password_set: true }, emailRedirectTo: location.origin + location.pathname } });
       if (error) throw error;
-      if (data.session) { await refreshEntitlement(); closeAuthModal(); window.render?.(); }
-      else renderModal(tx("ანგარიში შეიქმნა. შედი ელფოსტითა და პაროლით.", "Check your email and confirm your account."));
+      if (data.session) { await refreshEntitlement(); finishAuthTransition(); }
+      else { endAuthTransition(); authMode="login"; renderModal(tx("ანგარიში შეიქმნა. შედი ელფოსტითა და პაროლით.", "Check your email and confirm your account.")); }
     } else if (action === "set-password") {
       const password = document.getElementById("pf-password").value;
       if (password.length < 8) throw new Error(tx("პაროლში სულ ცოტა 8 ასო ან ციფრი უნდა იყოს.", "Password must be at least 8 characters."));
+      showAuthLoading();
       const { error } = await supabase.auth.updateUser({ password, data: { pf_password_set: true } });
       if (error) throw error;
       await refreshEntitlement();
-      window.__pfRecovery=false; closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
+      window.__pfRecovery=false; endAuthTransition(); closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "save-username") {
       const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე მომხმარებლის სახელი.","Enter a username."));
       const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("მომხმარებლის სახელი შენახულია.","Username saved."));
     } else if (action === "reset-password") {
-      await invoke("password-reset",{action:"request",email:user.email}); window.__pfResetEmail=user.email; renderResetCode();
+      showAuthLoading(); await invoke("password-reset",{action:"request",email:user.email}); window.__pfResetEmail=user.email; endAuthTransition(); renderResetCode();
     } else if (action === "delete-account") {
       if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად გინდა ანგარიშის წაშლა? სრული კურსი და შენი პროგრესი დაიკარგება. თუ დარწმუნებული ხარ, კიდევ ერთხელ დააჭირე.","Really delete? Access and progress will be lost — tap again");return;}
       await invoke("delete-account",{confirm:"DELETE"});
@@ -288,16 +330,18 @@ async function onModalClick(e) {
     } else if (action === "claim") {
       const key = document.getElementById("pf-license").value.trim();
       if (!key) throw new Error(tx("ჩაწერე აქტივაციის კოდი.", "Enter the key."));
+      showAuthLoading();
       await claimLicense(key);
       sessionStorage.removeItem(PENDING_BUY);
-      closeAuthModal(); window.render?.();
+      endAuthTransition(); closeAuthModal(); window.render?.();
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
       entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{}
       renderAccount(); window.render?.(); renderModal();
     }
   } catch (err) {
-    const keep={}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)keep[id]=el.value;});
+    authTransition=false; window.__pfJustLoggedIn=false;
+    const keep=window.__pfKeepFields||{}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)keep[id]=el.value;});
     const em=err.message||""; const msg=/already registered|already exists/i.test(em) ? tx("ამ ელფოსტით ანგარიში უკვე არსებობს. შედი ანგარიშში ან დააჭირე „დაგავიწყდა პაროლი?“","This email is already registered. Sign in, or tap Forgot password?") : /invalid login credentials/i.test(em) ? tx("ელფოსტა ან პაროლი არასწორია. თუ დაგავიწყდა, დააჭირე „დაგავიწყდა პაროლი?“.","Email or password is wrong. If you forgot it, tap Forgot password?") : /invalid format|Unable to validate email/i.test(em) ? tx("ელფოსტა არასწორად ჩაწერე. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com") : (errorText(em) === em ? em : errorText(em));
     if(/already registered|already exists/i.test(em)) authMode="login";
     renderModal(msg, true);
@@ -371,13 +415,14 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
   try { await refreshEntitlement(); } catch (e) { console.warn("PF entitlement check failed", e); }
   if (isRecovery && user) { openAuthModal("account"); }
   else if (user && !entitled && wantBuy) openAuthModal("pay");
-  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")&&!window.__pfRecovery){closeAuthModal();} window.render?.();});
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||authTransition)return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")&&!window.__pfRecovery){closeAuthModal();} window.render?.();});
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "PASSWORD_RECOVERY") { window.__pfRecovery=true; try{await refreshEntitlement();}catch{} openAuthModal("account"); return; }
     if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+      if (authTransition || window.__pfJustLoggedIn) return; /* eye233: explicit signup/login flow owns the transition */
       try { await refreshEntitlement(); } catch {}
       const ov=document.getElementById("pf-auth-overlay");
-      if (ov?.classList.contains("open") && !window.__pfJustLoggedIn) renderModal();
+      if (ov?.classList.contains("open")) renderModal();
     }
     if (event === "SIGNED_OUT") { user = null; entitled = false; creator = false; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
   });
