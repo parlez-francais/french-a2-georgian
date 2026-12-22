@@ -477,27 +477,28 @@ setInterval(function(){document.querySelectorAll('input').forEach(function(el){i
     var hero=document.querySelector("#main .hero-level");
     if(!hero)return;
     var box=document.createElement("section"); box.id="pf-activate-box";
-    box.style.cssText="position:relative;overflow:hidden;margin:16px 0;padding:22px 20px 20px;border-radius:28px;background:linear-gradient(145deg,#101a45,#172554 55%,#1e3a8a);border:1px solid rgba(245,197,66,.55);box-shadow:0 18px 44px rgba(16,26,69,.38),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;text-align:center";
-    box.innerHTML='<div aria-hidden="true" style="position:absolute;inset:-40% -20% auto;height:120px;background:radial-gradient(ellipse at center,rgba(245,197,66,.35),transparent 65%);pointer-events:none"></div>'
-      +'<div aria-hidden="true" style="position:relative;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(145deg,#4ade80,#16a34a);box-shadow:0 8px 22px rgba(22,163,74,.5);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>'
-      +'<h3 style="position:relative;margin:0 0 7px;font-size:21px;font-weight:900;letter-spacing:-.2px">'+tx("გადახდა მივიღეთ","Payment received")+'</h3>'
-      +'<p style="position:relative;margin:0 auto 16px;max-width:420px;font-size:14.5px;line-height:1.6;color:#dbeafe">'+tx("აქტივაციის კოდი ელფოსტით გამოგიგზავნეთ. ჩაწერე აქ და სრული კურსი გაიხსნება. პროგრესი შენს ანგარიშზე შეინახება.","We emailed your activation code. Enter it here and the full course opens. Your progress is saved on your account.")+'</p>'
-      +'<label style="position:relative;display:block;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#f5c542;margin-bottom:10px">'+tx("აქტივაციის კოდი","Activation code")
-      +'<input id="pf-activate-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:15px 14px;border:1.5px solid rgba(255,255,255,.35);border-radius:16px;font-size:18px;font-weight:800;letter-spacing:2.5px;text-align:center;background:rgba(255,255,255,.10);color:#fff;outline:none"></label>'
-      +'<button type="button" id="pf-activate-btn" style="position:relative;width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(145deg,#f5c542,#eab308);color:#101a45;font-weight:900;font-size:16.5px;cursor:pointer;box-shadow:0 10px 26px rgba(234,179,8,.4)">'+tx("გააქტიურება","Activate")+'</button>'
-      +'<p id="pf-activate-status" style="position:relative;margin:11px 0 0;font-size:14px;color:#fca5a5;min-height:0"></p>';
+    box.style.cssText="position:relative;overflow:hidden;margin:16px 0;padding:26px 20px 22px;border-radius:30px;background:linear-gradient(160deg,#ffffff,#eef4ff);border:1px solid #dbe7ff;box-shadow:0 18px 44px rgba(23,37,84,.16);color:#101a45;text-align:center";
+    box.innerHTML='<div aria-hidden="true" style="position:absolute;top:-28px;right:-52px;width:190px;height:96px;transform:rotate(24deg);border-radius:0 0 0 90px;background:linear-gradient(90deg,#1e40af 0 38%,#ffffff 38% 66%,#dc2626 66% 100%);box-shadow:0 10px 24px rgba(16,26,69,.18);opacity:.95"></div>'
+      +'<img aria-hidden="true" alt="" src="assets/lessons-hero.webp" style="position:absolute;left:-30px;top:0;width:180px;height:100%;object-fit:cover;opacity:.14;mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent);pointer-events:none">'
+      +'<div style="position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px"><span aria-hidden="true" style="color:#22c55e;font-size:26px;font-weight:900;letter-spacing:2px">\\</span><span aria-hidden="true" style="width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4ade80,#16a34a 70%);box-shadow:0 12px 28px rgba(22,163,74,.45),0 0 0 10px rgba(74,222,128,.16);display:flex;align-items:center;justify-content:center"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span aria-hidden="true" style="color:#22c55e;font-size:26px;font-weight:900;letter-spacing:2px">//</span></div>'
+      +'<h3 style="position:relative;margin:0 0 8px;font-size:27px;font-weight:900;letter-spacing:-.3px;color:#101a45">'+tx("გადახდა მივიღეთ","Payment received")+'</h3>'
+      +'<p style="position:relative;margin:0 auto 18px;max-width:430px;font-size:15.5px;line-height:1.6;font-weight:600;color:#1e3a8a">'+tx("აქტივაციის კოდი ელფოსტით გამოგიგზავნეთ. ჩაწერე აქ და სრული კურსი გაიხსნება. პროგრესი შენს ანგარიშზე შეინახება.","We emailed your activation code. Enter it here and the full course opens. Your progress is saved on your account.")+'</p>'
+      +'<label style="position:relative;display:block;margin-bottom:14px"><span style="position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#101a45;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>'
+      +'<input id="pf-activate-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX" aria-label="'+tx("აქტივაციის კოდი","Activation code")+'" style="display:block;width:100%;box-sizing:border-box;padding:17px 16px 17px 52px;border:2px solid #22c55e;border-radius:18px;font-size:18px;font-weight:800;letter-spacing:2px;background:rgba(255,255,255,.92);color:#101a45;outline:none;box-shadow:0 6px 18px rgba(22,163,74,.12)"></label>'
+      +'<button type="button" id="pf-activate-btn" style="position:relative;width:100%;padding:17px 20px;border:0;border-radius:999px;background:linear-gradient(145deg,#101a45,#172554);color:#fff;font-weight:900;font-size:18px;cursor:pointer;box-shadow:0 14px 30px rgba(16,26,69,.35),0 4px 0 #22c55e">'+tx("გააქტიურება","Activate")+'<span aria-hidden="true" style="position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;line-height:1">›</span></button>'
+      +'<p id="pf-activate-status" style="position:relative;margin:11px 0 0;font-size:14px;font-weight:700;color:#b91c1c"></p>';
     hero.insertAdjacentElement("afterend",box);
     box.querySelector("#pf-activate-btn").addEventListener("click",async function(){
       var btn=this, st=box.querySelector("#pf-activate-status");
       var key=box.querySelector("#pf-activate-input").value.trim();
       if(!key){st.textContent=tx("ჩაწერე აქტივაციის კოდი.","Enter the activation code.");return;}
-      btn.disabled=true; st.style.color="#dbeafe"; st.textContent=tx("კოდი მოწმდება…","Checking the code…");
+      btn.disabled=true; st.style.color="#1e3a8a"; st.textContent=tx("კოდი მოწმდება…","Checking the code…");
       try{
         await claimLicense(key);
         try{localStorage.removeItem("pf_pending_purchase")}catch(e){}
         box.remove(); window.render?.();
         showSuccessToast(tx("კოდი წარმატებით გააქტიურდა ✓","Code successfully activated ✓"));
-      }catch(e){ btn.disabled=false; st.style.color="#fca5a5"; st.textContent=errorText(e.message); }
+      }catch(e){ btn.disabled=false; st.style.color="#b91c1c"; st.textContent=errorText(e.message); }
     });
   }
   window.PF_MOUNT_ACTIVATE_BOX=mount;
