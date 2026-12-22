@@ -583,3 +583,14 @@ document.head.appendChild(st);})();
 "button.done-note.locked,.done-note.locked{background:#fff4d6!important;border:1.5px solid #d97706!important;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12!important;border-radius:20px!important;padding:16px 18px!important;font-weight:800!important;line-height:1.55!important;box-shadow:0 10px 24px rgba(217,119,6,.22)!important;opacity:1!important;width:100%!important;text-align:center!important}"
 +"html[data-theme=dark] button.done-note.locked,html[data-theme=dark] .done-note.locked{background:#3a2a10!important;border-color:#f59e0b!important;color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}";
 document.head.appendChild(st);})();
+
+/* eye220: no pale barely-visible buttons anywhere */
+(function(){var st=document.createElement("style");st.textContent=
+".opt:not(.right):not(.wrong),.tile:not(.achieve-tile):not(.dialogue-card),.g-chip:not([aria-pressed='true']),.pill.ghost,.seg button:not([aria-pressed='true']),button.back,.lessonrow{background:#ffffff!important;border:1.5px solid #aebcf0!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;box-shadow:0 10px 24px rgba(23,37,84,.15)!important;opacity:1!important}"
++".opt:disabled{opacity:1!important}"
++".opt.right{background:#dcfce7!important;border-color:#16a34a!important;color:#14532d!important;-webkit-text-fill-color:#14532d!important;opacity:1!important}"
++".opt.wrong{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d!important;-webkit-text-fill-color:#7f1d1d!important;opacity:1!important}"
++".closebtn,.gearbtn,.themebtn{background:#ffffff!important;border:1.5px solid #aebcf0!important;color:#101a45!important;box-shadow:0 8px 20px rgba(23,37,84,.18)!important;opacity:1!important}"
++".bigbtn,.buy-btn,.buybar-btn{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important;box-shadow:0 12px 28px rgba(23,37,84,.28)!important}"
++"html[data-theme=dark] .opt:not(.right):not(.wrong),html[data-theme=dark] .tile:not(.achieve-tile):not(.dialogue-card),html[data-theme=dark] .g-chip:not([aria-pressed='true']),html[data-theme=dark] .pill.ghost,html[data-theme=dark] .seg button:not([aria-pressed='true']),html[data-theme=dark] button.back,html[data-theme=dark] .lessonrow,html[data-theme=dark] .closebtn,html[data-theme=dark] .gearbtn,html[data-theme=dark] .themebtn{background:#1e293b!important;border-color:#64748b!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;box-shadow:0 10px 24px rgba(0,0,0,.45)!important}";
+document.head.appendChild(st);})();
