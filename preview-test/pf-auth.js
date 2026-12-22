@@ -497,7 +497,7 @@ setInterval(function(){document.querySelectorAll('input').forEach(function(el){i
         await claimLicense(key);
         try{localStorage.removeItem("pf_pending_purchase")}catch(e){}
         box.remove(); window.render?.();
-        showSuccessToast(tx("კოდი წარმატებით გააქტიურდა ✓","Code successfully activated ✓"));
+        showSuccessToast(tx("კოდი წარმატებით გააქტიურდა","Code successfully activated"));
       }catch(e){ btn.disabled=false; st.style.color="#b91c1c"; st.textContent=errorText(e.message); }
     });
   }
