@@ -28601,8 +28601,8 @@ function viewSpeak(){
   h+='<div class="speak-head"><button type="button" class="speak-back" data-action="tab" data-tab="today" aria-label="'+tx('უკან','Back')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>'
     
     +'<div class="speak-levels" role="group" aria-label="'+t('levelChoice')+'">'
-    +'<button type="button" data-action="set-level" data-level="a1" aria-pressed="'+(state.level==='a1')+'">A1</button>'
-    +'<button type="button" data-action="set-level" data-level="a2" aria-pressed="'+(state.level==='a2')+'">A2</button></div></div>';
+    +'<button type="button" data-action="set-level" data-level="a1" aria-pressed="'+(state.level==='a1')+'" style="'+(state.level==='a1'?'background:#16a34a;color:#fff;box-shadow:0 0 18px rgba(34,197,94,.8)':'background:transparent;color:#172554')+'">A1</button>'
+    +'<button type="button" data-action="set-level" data-level="a2" aria-pressed="'+(state.level==='a2')+'" style="'+(state.level==='a2'?'background:#16a34a;color:#fff;box-shadow:0 0 18px rgba(34,197,94,.8)':'background:transparent;color:#172554')+'">A2</button></div></div>';
   h+='<div class="speak-progress"><p>'+tx('დღეს ივარჯიშე','Practised today')+': <b>'+s.practiced+' / '+goal+'</b>'
     +(s.practiced>=goal?' · '+tx('დღის მიზანი შესრულებულია!','Daily goal done!'):'')+'</p>'
     +progressBar(Math.min(s.practiced,goal),goal,'mint')+'</div>';
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye146x"></script>
+<script type="module" src="pf-auth.js?v=eye147x"></script>
 </body>
 </html>
