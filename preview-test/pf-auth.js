@@ -552,3 +552,5 @@ document.head.appendChild(st);})();
 (function(){var st=document.createElement("style");st.textContent=
 ".grammar-entry+ol.lessons{margin-top:26px!important}ol.lessons{display:flex!important;flex-direction:column!important;gap:18px!important}";
 document.head.appendChild(st);})();
+/* eye224: word check circle clearly visible */
+(function(){var st=document.createElement("style");st.textContent=".checkbtn{border:2.5px solid #8fa0cc!important;background:#fff!important;color:#101a4d!important;-webkit-text-fill-color:#101a4d!important;font-weight:900!important;box-shadow:0 2px 8px rgba(16,26,77,.14)!important;opacity:1!important}.checkbtn.on{border-color:#16a34a!important;background:#22b14c!important;color:#fff!important;-webkit-text-fill-color:#fff!important}html[data-theme=dark] .checkbtn{background:#232323!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#8fa0cc!important}html[data-theme=dark] .checkbtn.on{background:#22b14c!important}";document.head.appendChild(st);})();
