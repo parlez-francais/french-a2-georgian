@@ -556,14 +556,5 @@ document.head.appendChild(st);})();
 /* eye226: lesson cards clearly visible */
 (function(){var st=document.createElement("style");st.textContent=".lessonrow{background:#fff!important;border:1.5px solid #b9c4e4!important;box-shadow:0 4px 16px rgba(16,26,77,.10)!important;opacity:1!important}html[data-theme=dark] .lessonrow{background:#1c1c22!important;border-color:#4b5568!important;box-shadow:0 4px 16px rgba(0,0,0,.45)!important}";document.head.appendChild(st);})();
 
-/* eye227: A1/A2 selected glowing green, both themes; unselected readable */
-(function(){var st=document.createElement("style");st.textContent=
-".levelcard[aria-pressed=true]{background:linear-gradient(135deg,#22b14c,#15803d)!important;background-color:#16a34a!important;border:3px solid #4ade80!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 0 3px rgba(74,222,128,.45),0 0 26px rgba(34,197,94,.75),0 14px 34px rgba(22,163,74,.35)!important;opacity:1!important}"
-+".levelcard[aria-pressed=true] *{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}"
-+".levelcard[aria-pressed=false]{opacity:1!important}"
-+"html[data-theme=dark] .levelcard[aria-pressed=true]{background:linear-gradient(135deg,#22b14c,#14532d)!important;border-color:#4ade80!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 0 3px rgba(74,222,128,.5),0 0 30px rgba(34,197,94,.85)!important}"
-+"html[data-theme=dark] .levelcard[aria-pressed=true] *{color:#fff!important;-webkit-text-fill-color:#fff!important}"
-+".speak-levels button[aria-pressed=true]{background:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 18px rgba(34,197,94,.8)!important}";
-document.head.appendChild(st);})();
 /* eye227: keyboard activation for href-less buy buttons */
 document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var a=e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again");if(a){e.preventDefault();a.click();}});
