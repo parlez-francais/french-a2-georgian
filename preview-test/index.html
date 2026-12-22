@@ -410,8 +410,6 @@ audio{max-width:100%}
 .case-title{flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.35}
 .case-meta{color:var(--dim);font-weight:650;font-size:14px;white-space:nowrap}
 .case-body{padding:4px 14px 16px;display:flex;flex-direction:column;gap:12px}
-.view-toggle{display:flex;flex-wrap:wrap;gap:8px}
-.view-toggle .pill{flex:1 1 170px;justify-content:center;min-height:48px;padding:10px 16px}
 .dialogue-visual{position:relative;flex:0 0 94px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff}
 .dialogue-visual:before,.dialogue-visual:after,.dialogue-banner:before,.dialogue-banner:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
 .dialogue-visual:before{width:92px;height:92px;right:-42px;top:-38px}
@@ -25440,30 +25438,13 @@ function cellEn(cell){
   c=(kept.length?kept[0]:'').trim();
   return TITLE_EN[c]||c;
 }
-/* Creator preview (eye227): strictly gated to the signed-in creator
-   account (Supabase is_creator, set by pf-auth as window.PF_CREATOR).
-   Signed-out visitors and customers can never see or use the toggle,
-   on any hostname. Creator access itself comes from the server. */
-function adminPreviewAllowed(){ return window.PF_CREATOR===true; }
-/* Customer view shows the exact locked site a buyer sees before
-   purchase: it temporarily ignores both Admin preview and any
-   licence saved on this device, without deleting either, so
-   switching back restores full access at once. */
+/* Access is decided only by the pf-auth/Supabase entitlement:
+   entitled customers and the creator account (is_creator, which
+   course-access returns as entitled) unlock the full course;
+   signed-out visitors and non-entitled customers stay locked. */
 function effectiveUnlocked(){
-  if(adminPreviewAllowed()&&state.customerView)return false;
-  return window.PF_SERVER_ENTITLED===true || (adminPreviewAllowed() && state.adminPreview);
+  return window.PF_SERVER_ENTITLED===true;
 }
-/* One toggle with both views side by side, inside settings only —
-   no admin bar taking page space. */
-function viewToggleHtml(){
-  /* Locked (no licence, no Admin preview) is the customer view. */
-  var customer=!effectiveUnlocked();
-  return '<div class="view-toggle" role="group" aria-label="'+tx('ხედის არჩევა','Choose view')+'">'
-    +'<button type="button" class="pill '+(!customer?'solid':'ghost')+'" data-action="set-view" data-view="admin" aria-pressed="'+(!customer)+'">'+icon('key',18)+' Admin preview</button>'
-    +'<button type="button" class="pill '+(customer?'solid':'ghost')+'" data-action="set-view" data-view="customer" aria-pressed="'+customer+'">'+icon('users',18)+' '+tx('მომხმარებლის ხედი','Customer view')+'</button>'
-    +'</div>';
-}
-
 var TABS = [
   {id:'today',labelKey:'today',shortKey:'today',icon:'home'},
   {id:'lessons',labelKey:'lessons',shortKey:'lessonShort',icon:'book'},
@@ -25491,9 +25472,6 @@ var state = {
   bank:{words:{query:'',hideKa:false},sentences:{query:'',hideKa:false}},
   flash:null,           /* {groupId,order,index,flipped,knownCount} */
   dialogue:{rolePlay:false,revealed:{},playingAll:false,openCase:0}, dialogueQuery:'', unlocked:false, licenseKey:'',
-  /* Starts locked, like a customer; only the signed-in creator
-     account can switch views in settings. Never for customers. */
-  adminPreview:false, customerView:false,
   speak:null, grammarQuery:'', grammarLevel:'all', grammarOpen:{'lesson-1':true}, audioErrorFr:null,
   srs:{}, mistakes:[], activity:{}, exam:null, challengeDone:{}, achieve:null
 };
@@ -27397,12 +27375,11 @@ function buyStepsHtml(){
   return h+'</ol></div>';
 }
 /* ===== Gumroad licence unlock (verified against Gumroad, saved on device) ===== */
-/* Once unlocked (licence key or Admin preview), every buy/pricing prompt
+/* Once unlocked by entitlement, every buy/pricing prompt
    disappears and only this small full-access status is shown instead. */
 function unlockedStatusHtml(){
-  var admin=!state.unlocked&&adminPreviewAllowed()&&state.adminPreview;
   return '<section class="unlocked-status" role="status"><span class="us-ic" aria-hidden="true">'+icon('check',18)+'</span><span>'
-    +'<b>'+(admin?tx('Admin preview — სრული კურსი გახსნილია','Admin preview — full access is active'):tx('სრული კურსი გახსნილია','Full access is active'))+'</b>'
+    +'<b>'+tx('სრული კურსი გახსნილია','Full access is active')+'</b>'
     +'<span class="us-sub">'+tx('კურსი გახსნილია — ყველა გაკვეთილი, დიალოგი, სიტყვა და ფრაზა ხელმისაწვდომია.','The course is unlocked — every lesson, dialogue, word and sentence is available.')+'</span>'
     +'</span></section>';
 }
@@ -27461,7 +27438,7 @@ function verifyLicense(prefix){
       if(timer)clearTimeout(timer);
       var p=data&&data.purchase;
       if(data&&data.success&&p&&!p.refunded&&!p.chargebacked){
-        state.unlocked=true; state.licenseKey=key; state.customerView=false; clearPurchasedPending(); saveProgress(); done(); closeActivateSheet(false); render();
+        state.unlocked=true; state.licenseKey=key; clearPurchasedPending(); saveProgress(); done(); closeActivateSheet(false); render();
       }else{
         done();
         if(status)status.textContent=(p&&(p.refunded||p.chargebacked))?t('codeRefunded'):t('codeBad');
@@ -29263,21 +29240,6 @@ function applyTheme(theme,animate){
 function renderSettings(){
   var options=[{value:0.75,label:t('slow')},{value:0.55,label:t('verySlow')},{value:1,label:t('normal')}];
   var h='';
-  /* Preview-only view switch: Admin preview and the locked customer
-     view side by side, here in settings and nowhere on the page. */
-  if(adminPreviewAllowed()){
-    h+='<section class="setsec"><h3>'+tx('ხედი — მხოლოდ შენთვის','View — only for you')+'</h3>'+viewToggleHtml()
-      +'<p class="dim" style="margin-top:10px;font-size:14px;line-height:1.5">'
-      +(!effectiveUnlocked()
-        ? tx('ახლა მომხმარებლის ხედი ჩართულია: ზუსტად ის დაკეტილი საიტი, რომელსაც მყიდველი ყიდვამდე ხედავს. შენი წვდომა არ დაკარგულა — Admin preview-ზე გადართე და სრული კურსი მაშინვე დაბრუნდება.',
-             'Customer view is on: exactly the locked site a buyer sees before purchase. Your access is not removed — switch to Admin preview and the full course comes straight back.')
-        : tx('ახლა Admin preview ჩართულია: სრული კურსი გახსნილია. მომხმარებლის ხედზე გადართე, რომ ნახო ზუსტად ის დაკეტილი საიტი, რომელსაც მყიდველი ყიდვამდე ხედავს.',
-             'Admin preview is on: the full course is unlocked. Switch to customer view to see exactly the locked site a buyer sees before purchase.')
-      )
-      +' '+tx('ხედის გადართვა წვდომასა და პროგრესს არ შლის. მყიდველები ამ გადამრთველს ვერ ხედავენ.',
-              'Switching never deletes your licence or progress. This toggle is not shown on the public site.')
-      +'</p></section>';
-  }
   h+='<section class="setsec" id="pf-account-settings"></section>';
   h+='<section class="setsec"><h3>'+t('appearance')+'</h3><div class="btnrow" role="group" aria-label="'+t('appearance')+'">';
   h+='<button type="button" class="pill '+(currentTheme()==='light'?'solid':'ghost')+'" style="padding:8px 16px" data-action="set-theme" data-theme-val="light" aria-pressed="'+(currentTheme()==='light')+'">'+icon('sun',18)+' '+t('lightMode')+'</button>';
@@ -29759,9 +29721,7 @@ function navigate(route,forceTransition){
    every navigation and whenever the page is hidden, and restored on
    load — but only within a few hours, so a fresh visit on another
    day still opens on the home page as before. A locked customer is
-   only ever resumed onto the home page, never onto a lock screen;
-   the Admin/customer preview choice is remembered only inside the
-   private preview, never on the public customer site. */
+   only ever resumed onto the home page, never onto a lock screen. */
 var RESUME_KEY='parlez-francais-resume-v1';
 var RESUME_WINDOW_MS=6*60*60*1000;
 var pendingSpeakFr=null;
@@ -29777,10 +29737,6 @@ function saveResume(scrollOverride){
       speakFr:(state.speak&&state.speak.pool&&state.speak.pool[state.speak.index])
         ?state.speak.pool[state.speak.index].item.fr:null,
       achieveView:(state.achieve&&state.achieve.view)||null};
-    if(adminPreviewAllowed()){
-      rec.adminPreview=state.adminPreview===true;
-      rec.customerView=state.customerView===true;
-    }
     localStorage.setItem(RESUME_KEY,JSON.stringify(rec));
   }catch(e){}
 }
@@ -29792,8 +29748,6 @@ function restoreResume(){
     if(!r||typeof r.at!=='number')return 0;
     var age=Date.now()-r.at;
     if(age<0||age>RESUME_WINDOW_MS)return 0;
-    if(adminPreviewAllowed()&&r.adminPreview===true){ state.adminPreview=true; state.customerView=false; }
-    else if(adminPreviewAllowed()&&r.customerView===true){ state.customerView=true; state.adminPreview=false; }
     var tabs=['today','lessons','dialogues','words','sentences','speak','grammar','achieve'];
     var route=null;
     if(r.route&&tabs.indexOf(r.route.tab)>-1){
@@ -30228,18 +30182,6 @@ document.addEventListener('click',function(e){
       es2.examIndex++; finishExamIfDone(); render();
     }
   }
-  else if(action==='set-view'){
-    /* Settings-only view switch. Customer view locks the course like
-       a buyer sees it before purchase; Admin preview restores full
-       access. Neither touches the saved licence or progress. */
-    if(adminPreviewAllowed()){
-      var chosenView=el.getAttribute('data-view');
-      if(chosenView==='customer'){ state.customerView=true; state.adminPreview=false; }
-      else if(chosenView==='admin'){ state.customerView=false; state.adminPreview=true; }
-      render();
-      saveResume();
-    }
-  }
   else if(action==='quiz'){
     var lesson=null;
     LESSONS.forEach(function(l){if(l.id===el.getAttribute('data-lesson'))lesson=l;});
@@ -30433,6 +30375,6 @@ if(resumeScrollY>0){
 .pf-auth-label input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 16px;border-radius:14px;border:1px solid var(--border,#cfd6ea);background:var(--surface,#fff);color:inherit;font:inherit}
 </style>
 <script src="config.js"></script>
-<script type="module" src="pf-auth.js?v=eye227x"></script>
+<script type="module" src="pf-auth.js?v=eye228x"></script>
 </body>
 </html>

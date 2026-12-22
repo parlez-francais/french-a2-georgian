@@ -65,7 +65,6 @@ export async function refreshEntitlement() {
     }
   }
   window.PF_SERVER_ENTITLED = entitled; try{localStorage.setItem("pf_entitled_cache",entitled?"1":"0");document.documentElement.classList.toggle("pf-entitled",entitled)}catch{}
-  window.PF_CREATOR = creator;
   if (window.state) { window.state.unlocked = entitled; window.state.licenseKey = ""; }
   renderAccount();
   window.render?.();
@@ -283,7 +282,7 @@ async function onModalClick(e) {
     } else if (action === "delete-account") {
       if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად გინდა ანგარიშის წაშლა? სრული კურსი და შენი პროგრესი დაიკარგება. თუ დარწმუნებული ხარ, კიდევ ერთხელ დააჭირე.","Really delete? Access and progress will be lost — tap again");return;}
       await invoke("delete-account",{confirm:"DELETE"});
-      await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;closeAuthModal();window.render?.();
+      await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{}closeAuthModal();window.render?.();
     } else if (action === "pay") {
       openPayWindow();
     } else if (action === "claim") {
@@ -294,7 +293,7 @@ async function onModalClick(e) {
       closeAuthModal(); window.render?.();
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
-      entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED;
+      entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{}
       renderAccount(); window.render?.(); renderModal();
     }
   } catch (err) {
@@ -342,8 +341,7 @@ document.addEventListener("click", (e) => {
   else if (!entitled) openAuthModal("pay");
 }, true);
 
-/* Settings account section (placeholder injected by the build script
- * directly under Admin/Customer view, as in the screenshot). */
+/* Settings account section. */
 function renderAccount() {
   const host = document.getElementById("pf-account-settings");
   if (!host) return;
@@ -355,7 +353,7 @@ function renderAccount() {
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("[data-pf-settings]"); if (!b) return;
-  if (b.dataset.pfSettings === "sign-out") { await supabase.auth.signOut(); entitled=false; creator=false; user=null; window.PF_SERVER_ENTITLED=false; renderAccount(); window.render?.(); }
+  if (b.dataset.pfSettings === "sign-out") { await supabase.auth.signOut(); entitled=false; creator=false; user=null; window.PF_SERVER_ENTITLED=false;try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
   else openAuthModal(user ? "account" : "buy");
 });
 new MutationObserver(() => { if (document.getElementById("pf-account-settings") && !document.getElementById("pf-account-settings").innerHTML) renderAccount(); })
@@ -381,7 +379,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
       const ov=document.getElementById("pf-auth-overlay");
       if (ov?.classList.contains("open") && !window.__pfJustLoggedIn) renderModal();
     }
-    if (event === "SIGNED_OUT") { user = null; entitled = false; window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED; renderAccount(); window.render?.(); }
+    if (event === "SIGNED_OUT") { user = null; entitled = false; creator = false; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
   });
 })();
 const PF_MATCH_FALLBACK=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
