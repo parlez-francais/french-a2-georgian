@@ -527,17 +527,6 @@ body.has-buybar main.wrap{padding-bottom:calc(208px + max(env(safe-area-inset-bo
   body.has-buybar #toast{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:380px){.buybar{padding:11px 12px}.buybar-in{gap:10px}.buybar-price b{font-size:24px}.buybar-btn{font-size:16.5px;padding:13px 14px}}
-.unlock-box{margin-top:22px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
-.unlock-label{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px}
-.unlock-hint{margin-bottom:12px;font-size:15px;font-weight:600;line-height:1.55;color:var(--dim)}
-.unlock-label .ic{color:var(--accent)}
-.unlock-row{display:flex;gap:10px;flex-wrap:wrap}
-.unlock-row input{flex:1;min-width:210px;padding:13px 18px;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--text);font-size:16px;outline:none}
-.unlock-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
-.unlock-row input::placeholder{color:var(--dim)}
-.unlock-row .pill{padding:13px 22px}
-.unlock-status{margin-top:9px;font-weight:600}
-.unlock-status:empty{margin-top:0}
 .unlocked-status{display:flex;align-items:center;gap:13px;border:1px solid color-mix(in srgb,var(--mint) 40%,var(--border));border-radius:20px;background:var(--mint-soft);padding:15px 18px}
 .unlocked-status .us-ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--surface);display:flex;align-items:center;justify-content:center}
 .unlocked-status b{display:block;font-size:16.5px;font-weight:900;line-height:1.35;color:var(--text)}
@@ -1278,32 +1267,7 @@ body.has-buybar main.wrap{padding-bottom:calc(214px + max(env(safe-area-inset-bo
 @media(max-width:350px){.buybar-in{gap:7px;padding-left:13px}.buybar-price b{font-size:20px}
   .buybar-safe{font-size:12px}.buybar-btn{padding:11px 13px;font-size:15px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.buybar-btn{transition:none}}
-/* The pill is the original — price, secure-payment note and the Buy
-   button — on every normal entry, including just opening Gumroad
-   and coming back. The one exception is Gumroad's post-purchase
-   redirect (?purchased=1): then the whole pill becomes one
-   full-width congratulations / activate-key button in the Buy
-   button's own style. Once unlocked the bar goes. */
 .buybar-btn{border:0;cursor:pointer;font-family:inherit}
-.buybar-in-full{padding:8px}
-.buybar-btn-full{flex:1 1 auto;width:100%;white-space:normal;line-height:1.25}
-/* Small buy-again link inside the activation sheet, for anyone who
-   tapped Buy but did not finish paying on Gumroad. */
-.activate-buy-again{display:block;text-align:center;margin-top:14px;padding:10px 8px;
-  font-size:15px;font-weight:800;line-height:1.4;color:var(--accent);
-  text-decoration:underline;text-underline-offset:3px}
-.activate-buy-again:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
-/* Licence activation sheet: same overlay/panel motion as settings,
-   without the settings panel's tall bottom clearance. */
-#activate-overlay .panel{max-width:520px;
-  padding-bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-#activate-overlay .unlock-box{margin-top:12px;padding-top:0;border-top:none}
-#activate-overlay .unlock-row{flex-direction:column;flex-wrap:nowrap}
-#activate-overlay .unlock-row input{flex:none;width:100%;min-width:0;min-height:56px}
-#activate-overlay .unlock-row .pill{justify-content:center;width:100%;min-height:56px;
-  font-size:16.5px;font-weight:900;color:#ffffff;background:var(--dock-btn);
-  box-shadow:0 8px 20px rgba(18,26,78,.32)}
-:root[data-theme="dark"] #activate-overlay .unlock-row .pill{box-shadow:0 8px 20px rgba(0,0,0,.4)}
 /* A1/A2 tricolour strip: painted on the card's inner frame and clipped
    by its corner radius, so the blue/white/red ends follow the rounded
    border instead of sticking past it at the corners. */
@@ -1546,7 +1510,9 @@ button.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile,button.cat.ca
 <script>window.PF_SERVER_ENTITLED=localStorage.getItem("pf_entitled_cache")==="1";if(window.PF_SERVER_ENTITLED)document.documentElement.classList.add("pf-entitled");</script><style>.pf-entitled .buybar,.pf-entitled .buy-btn{display:none!important}</style><style>.logo-mark{background:#fff url(assets/icon-192.png) center/88% no-repeat!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 3px 10px rgba(2,6,24,.45)!important}</style><style id="pf-eye232-head">/* eye232: pf-auth injected styles in head, no flash */
 .speak-title{display:none!important;font-size:20px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}.speak-levels{position:relative;background:#e8edfb;border-radius:999px;padding:4px;display:flex;gap:2px}.speak-levels button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:900;transition:none!important;cursor:pointer}.speak-levels button{color:#172554!important;-webkit-text-fill-color:#172554!important;opacity:1!important}.speak-levels button[aria-pressed="true"]{background:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 18px rgba(34,197,94,.8)!important}.speak-page .speak-levels button[aria-pressed="true"],.speak-levels button[aria-pressed="true"]{background:#16a34a!important;background-color:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 18px rgba(34,197,94,.8);transform:scale(1.04)}html,body{overflow-x:hidden!important;max-width:100vw}.big-mic,.mic-row,.wavebars,.wavebars i,.speak-hero *{animation:none!important;transform:none!important;transition:none!important}html,body{touch-action:pan-y!important;overflow-x:hidden!important}.speak-page{padding-bottom:150px!important}#bottomnav .nav-glide,#tabs .nav-glide,nav .nav-glide{display:none!important;opacity:0!important}#tabs button,#bottomnav button{transition:none!important;animation:none!important}.navbtn{transition:none!important;animation:none!important}#tabs button[aria-current=page],nav.tabs button[aria-current=page]{background:#fff!important;color:#101a4d!important;-webkit-text-fill-color:#101a4d!important}#bottomnav button svg,nav.bottom button svg{width:32px!important;height:32px!important}#bottomnav button span,nav.bottom button span{font-size:9.5px!important;letter-spacing:-.3px!important}#bottomnav button,nav.bottom button{flex:1 1 0!important;min-width:0!important;padding:8px 2px!important;white-space:nowrap!important;font-size:9.5px!important;letter-spacing:-.3px!important;transition:background-color .18s ease,color .18s ease!important}#bottomnav button[aria-current=page],nav.bottom button[aria-current=page]{background:rgba(16,26,77,.08)!important;background-image:none!important;color:#101a4d!important;-webkit-text-fill-color:#101a4d!important;border-radius:999px!important}nav button{transition:none!important;animation:none!important}body *:not(.buybar-btn):not(.buy-btn):not(.nav-glide){transition:transform .25s ease,opacity .25s ease,background-color .2s ease,color .2s ease,border-color .2s ease!important}.speak-speaker{animation:none!important}.speak-page .card,.speak-page .speak-card,.speak-sheet,.speak-hero{transform:none!important}.mic-row.listening .wavebars i{animation:wave-bounce .55s ease-in-out infinite alternate!important}.speak-page button{animation:none!important;transition:none!important}.speak-speaker{position:relative!important;width:92px!important;height:92px!important;top:0!important;left:0!important;margin:-46px auto 0!important;transform:none!important;display:flex!important}.speak-speaker svg{width:44px!important;height:44px!important}.speak-speaker,.speak-speaker:active,.speak-speaker.loading,.speak-speaker.active{transform:none!important;animation:none!important;transition:none!important;box-shadow:none!important;opacity:1!important}@media(max-width:640px){.speak-hero{height:104px!important}.speak-card{padding:18px 16px!important}}.pf-card{box-sizing:border-box;max-width:100%!important}.wavebars{display:flex!important}.wavebars i{animation:none!important}.mic-row.listening .wavebars i{background:#22c55e!important;animation:wave-bounce .55s ease-in-out infinite alternate!important}.big-mic.listening{background:#dcfce7!important;color:#16a34a!important;border-color:#16a34a!important;animation:none!important}.big-mic.listening svg{stroke:#16a34a!important;color:#16a34a!important;opacity:1!important}html[data-theme=dark] .pf-chip:not(.ok):not(.bad):not(.sel){background:#232323!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#525252!important}html[data-theme=dark] .pf-box{color:#fff!important}html[data-theme=dark] .pf-auth button[type=submit],html[data-theme=dark] .pf-auth-primary{background:#172554!important;color:#fff!important;-webkit-text-fill-color:#fff!important}.speak-levels button[aria-pressed=false]{background:transparent!important;color:#172554!important;-webkit-text-fill-color:#172554!important}
 #settings-overlay .panel{max-height:82dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}#settings-overlay .setsec{padding:16px!important;margin:10px 0!important}#settings-overlay .setsec h3{font-size:17px!important;margin:0 0 10px!important}#settings-overlay .btnrow{display:flex!important;flex-wrap:wrap!important;gap:8px!important}#settings-overlay .pill{padding:10px 14px!important;font-size:15px!important}#settings-overlay .speed .seg{display:flex!important;gap:6px!important;width:100%!important}#settings-overlay .speed .seg button{flex:1 1 0!important;min-width:0!important;padding:10px 4px!important;font-size:14px!important;white-space:normal!important}#settings-overlay .repeat{margin-top:8px!important}@media(max-width:700px){#settings-overlay{align-items:flex-end!important;padding:0!important}#settings-overlay .panel{width:calc(100% - 16px)!important;max-width:520px!important;max-height:64dvh!important;margin:0 auto 72px!important;border-radius:28px!important;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))!important;transform:translateY(48px)!important;opacity:0!important;transition:transform .38s cubic-bezier(.3,.75,.2,1),opacity .3s ease!important}#settings-overlay.open .panel{transform:translateY(0)!important;opacity:1!important}}
-.unlock-box{display:none!important}
+/* taskA: Settings title/X header stays visible while the sheet scrolls (negative margins cancel panel padding so nothing moves at rest) */
+#settings-overlay .panel>.row-between{position:sticky;top:-20px;z-index:6;background:var(--bg);margin:-20px -20px 0;padding:20px 20px 0}
+@media(max-width:700px){#settings-overlay .panel>.row-between{top:-14px;margin:-14px -14px 0;padding:14px 14px 0}}
 button.back{background:#fff!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;border:1.5px solid #b9c4e8!important;border-radius:999px!important;padding:11px 18px!important;font-weight:900!important;box-shadow:0 6px 18px rgba(23,37,84,.14)!important}.bar{background:#c7d2f2!important;border:1px solid #a5b4e6!important;height:12px!important;border-radius:999px!important;overflow:hidden!important;box-shadow:inset 0 1px 3px rgba(23,37,84,.18)!important}.pill.ghost{background:#fff!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;border:1.5px solid #b9c4e8!important;box-shadow:0 6px 18px rgba(23,37,84,.12)!important;font-weight:900!important}html[data-theme=dark] button.back,html[data-theme=dark] .pill.ghost{background:#1e293b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#475569!important}html[data-theme=dark] .bar{background:#334155!important;border-color:#475569!important}
 #pf-activate-btn{background:linear-gradient(145deg,#0b1e4b,#132a63)!important;background-color:#0b1e4b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;border:0!important;border-radius:999px!important;box-shadow:0 5px 0 #22c55e,0 18px 34px rgba(34,197,94,.38)!important}
 .logo-mark{background:#fff url(assets/icon-192.png) center/88% no-repeat!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 3px 10px rgba(2,6,24,.45)!important}
@@ -1585,15 +1551,6 @@ button.done-note.locked,.done-note.locked{background:#fff4d6!important;border:1.
       <button type="button" class="closebtn" id="settings-close" data-action="close-settings" aria-label="პარამეტრების დახურვა">✕</button>
     </div>
     <div id="settings-body"></div>
-  </div>
-</div>
-<div class="overlay" id="activate-overlay" aria-hidden="true">
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="activate-title">
-    <div class="row-between" style="align-items:center">
-      <h2 id="activate-title" style="font-size:22px;font-weight:900">კოდის გააქტიურება</h2>
-      <button type="button" class="closebtn" id="activate-close" data-action="close-activate" aria-label="დახურვა">✕</button>
-    </div>
-    <div id="activate-body"></div>
   </div>
 </div>
 <audio id="voice-audio" preload="auto" playsinline aria-hidden="true" tabindex="-1"></audio>
@@ -25383,10 +25340,7 @@ var STR = {
     a1HeroBig:'A1 · დაიწყე ნულიდან',a1HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — პირველი ფრანგული ფრაზები ქართული ახსნით.',
     a2HeroBig:'A2 · გააგრძელე',a2HeroSub:'Bonjour ! <span class="pron">ბო(ნ)-ჟურ</span> — ფრანგული ქართულად, მარტივად და გასაგებად.',
     lockedTitle:'სრული კურსი დაკეტილია',
-    buyNow:'ყიდვა — 4,99 €',haveCode:'უკვე იყიდე? შეიყვანე აქტივაციის კოდი:',
-    codePlaceholder:'ელფოსტით მიღებული აქტივაციის კოდი',unlockBtn:'კურსის გახსნა',
-    checking:'კოდი მოწმდება…',unlockedOk:'კურსი გახსნილია. წარმატებები!',
-    codeBad:'კოდი არასწორია. შეამოწმე და ისევ სცადე.',codeNet:'ინტერნეტთან კავშირი არ არის. შეამოწმე და ისევ სცადე.',codeRefunded:'წვდომა გათიშულია, რადგან თანხა დაბრუნდა ან გადახდა გაუქმდა.',
+    buyNow:'ყიდვა — 4,99 €',
     previewTitle:'უფასოდ სცადე ახლავე',
     grammar:'გრამატიკა',grammarFull:'გრამატიკის ცნობარი',
     grammarSub:'48 გაკვეთილი: A1 (1–25) და A2 (26–48) — მარტივი ახსნით, ცხრილებითა და მაგალითებით, ყველაფერი ქართულად.',
@@ -25413,10 +25367,7 @@ var STR = {
     a1HeroBig:'A1 · Start from zero',a1HeroSub:'Bonjour ! — your first French sentences, explained in English.',
     a2HeroBig:'A2 · Keep going',a2HeroSub:'Bonjour ! — French in English, simple and confidence-building.',
     lockedTitle:'The full course is locked',
-    buyNow:'Buy — €4.99',haveCode:'Already bought it? Enter your licence key:',
-    codePlaceholder:'Activation code from email',unlockBtn:'Unlock the course',
-    checking:'Checking your key…',unlockedOk:'Course unlocked. Happy learning!',
-    codeBad:'Key not found. Check it and try again.',codeNet:'Connection error. Check your internet and try again.',codeRefunded:'This key belongs to a refunded or cancelled payment, so it cannot unlock the course.',
+    buyNow:'Buy — €4.99',
     previewTitle:'Free preview — try it now',
     grammar:'Grammar',grammarFull:'Grammar reference',
     grammarSub:'48 lessons: A1 (1–25) and A2 (26–48) — simple explanations, tables and examples in English.',
@@ -27389,7 +27340,6 @@ function buyStepsHtml(){
   steps.forEach(function(step,i){ h+='<li><span class="buy-step-num" aria-hidden="true">'+(i+1)+'</span><span>'+step+'</span></li>'; });
   return h+'</ol></div>';
 }
-/* ===== Gumroad licence unlock (verified against Gumroad, saved on device) ===== */
 /* Once unlocked by entitlement, every buy/pricing prompt
    disappears and only this small full-access status is shown instead. */
 function unlockedStatusHtml(){
@@ -27397,69 +27347,6 @@ function unlockedStatusHtml(){
     +'<b>'+tx('სრული კურსი გახსნილია','Full access is active')+'</b>'
     +'<span class="us-sub">'+tx('კურსი გახსნილია — ყველა გაკვეთილი, დიალოგი, სიტყვა და ფრაზა ხელმისაწვდომია.','The course is unlocked — every lesson, dialogue, word and sentence is available.')+'</span>'
     +'</span></section>';
-}
-function unlockFormHtml(prefix){
-  if(effectiveUnlocked())return '';
-  prefix=prefix||'';
-  var h='<div class="unlock-box">';
-  if(!prefix)h+='<p class="unlock-label">'+icon('key',19)+t('haveCode')+'</p>';
-  h+='<p class="unlock-hint">'+tx('კოდი გადახდის შემდეგ ელფოსტით მოგივა. შეიყვანე აქ ერთხელ — კურსი შენს ანგარიშზე გაიხსნება. მერე მხოლოდ ანგარიშში შესვლა დაგჭირდება.',
-    'The key arrives by email after you pay. Paste it here once — the course opens in this browser and stays unlocked. Keep that email so you always have your key.')+'</p>';
-  h+='<div class="unlock-row">';
-  h+='<input type="text" id="'+prefix+'license-key" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false" placeholder="'+t('codePlaceholder')+'" aria-label="'+t('codePlaceholder')+'">';
-  h+='<button type="button" class="pill solid" data-action="unlock-course" data-target="'+prefix+'">'+t('unlockBtn')+'</button></div>';
-  h+='<p id="'+prefix+'unlock-status" class="dim unlock-status" role="status"></p></div>';
-  return h;
-}
-var licenseCheckBusy=false;
-function verifyLicense(prefix){
-  if(window.PF_CLAIM_LICENSE){
-    var inp=document.getElementById((prefix||'')+'license-key');
-    var k=inp?inp.value.toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,''):'';
-    var compact=k.replace(/-/g,'');
-    if(/^[0-9A-F]{32}$/.test(compact))k=compact.match(/.{8}/g).join('-');
-    if(inp)inp.value=k;
-    window.PF_CLAIM_LICENSE(k,prefix||''); return;
-  }
-  if(licenseCheckBusy)return;
-  prefix=prefix||'';
-  var input=document.getElementById(prefix+'license-key');
-  var status=document.getElementById(prefix+'unlock-status');
-  /* Customers paste the key from email: lowercase, spaces, line breaks
-     and smart dashes must not make a valid key look "not found". */
-  var key=input?input.value.toUpperCase().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,'').replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g,''):'';
-  var compact=key.replace(/-/g,'');
-  if(/^[0-9A-F]{32}$/.test(compact))key=compact.match(/.{8}/g).join('-');
-  if(input)input.value=key;
-  if(!key){ if(status)status.textContent=t('codeBad'); return; }
-  if(status)status.textContent=t('checking');
-  licenseCheckBusy=true;
-  var btn=document.querySelector('[data-action="unlock-course"][data-target="'+prefix+'"]');
-  if(btn)btn.disabled=true;
-  function done(){ licenseCheckBusy=false; if(btn)btn.disabled=false; }
-  var body=new URLSearchParams();
-  body.set('product_id','DIQCCrReA9xwu_JZWxx8yA==');
-  body.set('license_key',key);
-  body.set('increment_uses_count','false');
-  var opts={method:'POST',body:body};
-  var timer=null;
-  if(typeof AbortController!=='undefined'){
-    var ctl=new AbortController(); opts.signal=ctl.signal;
-    timer=setTimeout(function(){ ctl.abort(); },20000);
-  }
-  fetch('https://api.gumroad.com/v2/licenses/verify',opts)
-    .then(function(r){ return r.json(); })
-    .then(function(data){
-      if(timer)clearTimeout(timer);
-      var p=data&&data.purchase;
-      if(data&&data.success&&p&&!p.refunded&&!p.chargebacked){
-        state.unlocked=true; state.licenseKey=key; clearPurchasedPending(); saveProgress(); done(); closeActivateSheet(false); render();
-      }else{
-        done();
-        if(status)status.textContent=(p&&(p.refunded||p.chargebacked))?t('codeRefunded'):t('codeBad');
-      }
-    })
-    .catch(function(){ if(timer)clearTimeout(timer); done(); if(status)status.textContent=t('codeNet'); });
 }
 /* What this section does for the customer, in plain words — each
    locked section explains its own benefit instead of repeating one
@@ -27571,8 +27458,7 @@ function lockView(tab){
   h+='<a class="buy-btn" role="button" tabindex="0" aria-label="'+tx('სრული კურსის ყიდვა 4,99 ევროდ, ერთჯერადი გადახდა','Buy the full course for €4.99, one-time payment')+'">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyTrustHtml();
   /* Buy steps live only in the home sales area and Add to Home Screen
-     only in settings — locked tabs keep just the buy button + key box. */
-  h+=unlockFormHtml();
+     only in settings — locked tabs keep just the buy button. */
   h+='</section>';
   return h+'</div>';
 }
@@ -27677,7 +27563,6 @@ function pricingHtml(){
   h+='<a class="buy-btn" role="button" tabindex="0" aria-label="'+tx('სრული კურსის ყიდვა 4,99 ევროდ, ერთჯერადი გადახდა','Buy the full course for €4.99, one-time payment')+'">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyTrustHtml();
   h+=buyStepsHtml();
-  h+=unlockFormHtml();
   /* Add to Home Screen lives only in settings, not repeated here. */
   return h+'</section>';
 }
@@ -29340,53 +29225,6 @@ function closeSettings(){
     if(needsRender)renderSettings();
   },reduce?0:500);
 }
-/* Licence activation sheet: paste the Gumroad key and the course
-   unlocks in place. Opened from the pricing section, or from the
-   congratulations button after Gumroad's ?purchased=1 redirect.
-   A half-typed key survives closing and reopening the sheet. */
-var activateAnimToken=0,activateCloseTimer=null,activateKeyDraft='';
-function openActivateSheet(){
-  if(effectiveUnlocked())return;
-  var overlay=document.getElementById('activate-overlay');
-  var token=++activateAnimToken;
-  if(activateCloseTimer){clearTimeout(activateCloseTimer);activateCloseTimer=null;}
-  document.getElementById('activate-title').textContent=tx('კოდის გააქტიურება','Activate your key');
-  document.getElementById('activate-close').setAttribute('aria-label',tx('დახურვა','Close'));
-  document.getElementById('activate-body').innerHTML=unlockFormHtml('sheet-')
-    +'<a class="activate-buy-again" role="button" tabindex="0">'
-    +tx('ჯერ არ გიყიდია? იყიდე — 4,99 €','Haven’t bought it yet? Buy — €4.99')+'</a>';
-  var input=document.getElementById('sheet-license-key');
-  if(input&&activateKeyDraft)input.value=activateKeyDraft;
-  overlay.removeAttribute('aria-hidden');
-  var opener=document.querySelector('[data-action="open-activate"]');
-  if(opener)opener.setAttribute('aria-expanded','true');
-  document.body.classList.add('locked');
-  requestAnimationFrame(function(){
-    if(token!==activateAnimToken)return;
-    overlay.classList.add('open');
-    var field=document.getElementById('sheet-license-key');
-    if(field)field.focus({preventScroll:true});
-  });
-}
-function closeActivateSheet(restoreFocus){
-  var overlay=document.getElementById('activate-overlay');
-  if(!overlay||(!overlay.classList.contains('open')&&overlay.getAttribute('aria-hidden')==='true'))return;
-  var input=document.getElementById('sheet-license-key');
-  if(input)activateKeyDraft=input.value;
-  var token=++activateAnimToken;
-  overlay.classList.remove('open');
-  var opener=document.querySelector('[data-action="open-activate"]');
-  if(opener){opener.setAttribute('aria-expanded','false');
-    if(restoreFocus!==false)opener.focus({preventScroll:true});}
-  if(activateCloseTimer)clearTimeout(activateCloseTimer);
-  activateCloseTimer=setTimeout(function(){
-    activateCloseTimer=null;
-    if(token!==activateAnimToken)return;
-    if(!document.getElementById('settings-overlay').classList.contains('open'))
-      document.body.classList.remove('locked');
-    overlay.setAttribute('aria-hidden','true');
-  },prefersReducedMotion()?0:500);
-}
 /* Gliding nav indicator. renderNav rebuilds the buttons on every
    render, so the indicator's travel is a FLIP: remember where the
    selected button was, rebuild, park the pill there, then let it
@@ -29454,45 +29292,9 @@ function renderNav(){
   var navs=document.querySelectorAll('nav.tabs,nav.bottom');
   for(var i=0;i<navs.length;i++)navs[i].setAttribute('aria-label',tx('მთავარი ნავიგაცია','Main navigation'));
 }
-/* Post-purchase return: ONLY Gumroad's redirect back to the site
-   with ?purchased=1 counts as "they bought it" — the site cannot
-   know otherwise, so merely opening Gumroad and coming back must
-   never trigger congratulations. Once that redirect has happened,
-   the pending-activation state is saved on this device, so closing
-   everything and reopening the site still shows the congratulations
-   / activate-key button instead of Buy. It is cleared the moment
-   the licence key unlocks the course. The parameter itself is
-   cleaned from the address bar right away, so a shared link stays
-   a normal entry with the original Buy pill. */
-var PURCHASED_PENDING_KEY='parlez-francais-purchased-pending-v1';
-var purchasedReturn=false;
-function clearPurchasedPending(){
-  purchasedReturn=false;
-  try{ localStorage.removeItem(PURCHASED_PENDING_KEY); }catch(e){}
-}
-(function(){
-  try{
-    var params=new URLSearchParams(window.location.search);
-    if(params.get('purchased')==='1'){
-      purchasedReturn=true;
-      try{ localStorage.setItem(PURCHASED_PENDING_KEY,'1'); }catch(e){}
-      params.delete('purchased');
-      var qs=params.toString();
-      window.history.replaceState(null,'',
-        window.location.pathname+(qs?'?'+qs:'')+window.location.hash);
-    }else if(localStorage.getItem(PURCHASED_PENDING_KEY)==='1'){
-      purchasedReturn=true;
-    }
-    /* Already unlocked on this device: nothing left to activate. */
-    if(state.unlocked)clearPurchasedPending();
-  }catch(e){}
-})();
-/* Sticky buy bar, locked home only: the original pill — price,
-   secure-payment note and the navy Buy button — on every normal
-   entry. After the ?purchased=1 redirect (and on every reopening
-   until the key is activated) the whole pill is one full-width
-   congratulations / activate-key button instead. Once unlocked
-   the bar is gone, and it hides on every other tab. */
+/* Sticky buy bar, locked home only: price, secure-payment note and
+   the navy Buy button. Once unlocked the bar is gone, and it hides
+   on every other tab. Activation lives only in the pf-auth after-buy box. */
 function positionBuyBar(){
   var bar=document.getElementById('buybar');
   if(!bar||bar.hidden)return;
@@ -29512,15 +29314,6 @@ function renderBuyBar(){
   bar.hidden=!show;
   if(!show){ bar.innerHTML=''; return; }
   var en=state.lang==='en';
-  if(purchasedReturn){
-    bar.innerHTML='<div class="buybar-in buybar-in-full">'
-      +'<button type="button" class="buybar-btn buybar-btn-full" data-action="open-activate" aria-haspopup="dialog" aria-expanded="false">'
-      +icon('key',23)+'<span>'
-      +(en?'Congratulations! Activate your key':'გილოცავ! გაააქტიურე კოდი')
-      +'</span></button></div>';
-    positionBuyBar();
-    return;
-  }
   bar.innerHTML='<div class="buybar-in">'
     +'<div class="buybar-price"><b>'+(en?'€4.99':'4,99&nbsp;€')+'</b></div>'
       +'<span class="buybar-div" aria-hidden="true"></span>'
@@ -29858,10 +29651,7 @@ document.addEventListener('click',function(e){
   var el=e.target.closest?e.target.closest('[data-action]'):null;
   if(!el)return;
   var action=el.getAttribute('data-action');
-  if(action==='unlock-course'){ verifyLicense(el.getAttribute('data-target')||''); return; }
-  else if(action==='open-activate'){ openActivateSheet(); return; }
-  else if(action==='close-activate'){ closeActivateSheet(); return; }
-  else if(action==='set-lang'){
+  if(action==='set-lang'){
     var newLang=el.getAttribute('data-lang');
     if(newLang==='ka'||newLang==='en'){ state.lang=newLang; saveProgress(); var toastEl=document.getElementById('toast'); if(toastEl)toastEl.style.display='none'; render(); }
   }
@@ -30302,14 +30092,8 @@ document.addEventListener('click',function(e){
 document.getElementById('settings-overlay').addEventListener('click',function(e){
   if(e.target===this)closeSettings();
 });
-document.getElementById('activate-overlay').addEventListener('click',function(e){
-  if(e.target===this)closeActivateSheet();
-});
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'&&document.getElementById('activate-overlay').classList.contains('open'))closeActivateSheet();
-  else if(e.key==='Escape'&&document.getElementById('settings-overlay').classList.contains('open'))closeSettings();
-  if(e.key==='Enter'&&e.target&&(e.target.id==='license-key'||e.target.id==='sheet-license-key')){
-    e.preventDefault(); verifyLicense(e.target.id==='sheet-license-key'?'sheet-':''); }
+  if(e.key==='Escape'&&document.getElementById('settings-overlay').classList.contains('open'))closeSettings();
 });
 
 /* On-screen keyboard handling: hide the fixed bottom bar while a text
@@ -30390,6 +30174,6 @@ if(resumeScrollY>0){
 .pf-auth-label input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 16px;border-radius:14px;border:1px solid var(--border,#cfd6ea);background:var(--surface,#fff);color:inherit;font:inherit}
 </style>
 <script src="config.js"></script>
-<script type="module" src="pf-auth.js?v=eye233x"></script>
+<script type="module" src="pf-auth.js?v=eye234x"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ export const supabase = createClient(cfg.url, cfg.publishableKey, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
 const PENDING_BUY = "pf_pending_buy_after_login";
-let user = null, entitled = false, creator = false, access = null, busy = false;
+let user = null, entitled = false, creator = false, access = null, busy = false, serverPending = false;
 window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED;
 
 const ka = () => (window.state?.lang || "ka") !== "en";
@@ -41,7 +41,7 @@ async function invoke(name, body = {}) {
         body: JSON.stringify(body),
       });
       const data = await r.json().catch(() => null);
-      if (!r.ok || data?.ok === false) throw new Error(data?.error || `http_${r.status}`);
+      if (!r.ok || data?.ok === false) { const e = new Error(data?.error || `http_${r.status}`); e.data = data; e.status = r.status; throw e; }
       return data;
     } catch (e) {
       lastErr = e;
@@ -55,19 +55,20 @@ async function invoke(name, body = {}) {
 export async function refreshEntitlement() {
   const { data } = await supabase.auth.getUser();
   user = data?.user || null;
-  entitled = false; creator = false; access = null;
+  entitled = false; creator = false; access = null; serverPending = false;
   if (user) {
     try {
       access = await invoke("course-access", {});
-      entitled = true; creator = !!access.creator;
+      entitled = true; creator = !!access.creator; serverPending = false; try { localStorage.removeItem("pf_pending_purchase") } catch {}
     } catch (e) {
-      if (e.message !== "license_required" && e.message !== "course_not_uploaded") throw e;
+      if (e.message === "license_required") serverPending = !!e.data?.pending_activation; else if (e.message !== "course_not_uploaded") throw e;
     }
   }
   window.PF_SERVER_ENTITLED = entitled; try{localStorage.setItem("pf_entitled_cache",entitled?"1":"0");document.documentElement.classList.toggle("pf-entitled",entitled)}catch{}
   if (window.state) { window.state.unlocked = entitled; window.state.licenseKey = ""; }
   renderAccount();
   window.render?.();
+  window.PF_SERVER_PENDING_ACTIVATION = serverPending; window.PF_MOUNT_ACTIVATE_BOX?.();
   if (entitled) await syncProgressDown();
   return { user, entitled, creator, access };
 }
@@ -93,6 +94,7 @@ function errorText(code) {
   return {
     license_already_claimed: tx("ეს კოდი უკვე სხვა ანგარიშზეა გააქტიურებული და მეორედ აღარ მუშაობს.", "This key is already activated on another Google account and cannot be used again."),
     invalid_license: tx("არასწორი კოდია. შეამოწმე ელფოსტით მიღებული კოდი და ისევ სცადე.", "Key not found. Check the code copied from your email."),
+    revoked: tx("ეს კოდი გაუქმებულია. თუ გადახდა დაბრუნდა, სრული კურსი აღარ გეხსნება.", "This code has been revoked. If the payment was refunded, full access is off."),
     refunded: tx("გადახდა დაბრუნდა, ამიტომ სრული კურსი აღარ გეხსნება.", "This purchase was refunded; access is off."),
     chargebacked: tx("გადახდა ბანკში გასაჩივრებულია, ამიტომ წვდომა გათიშულია.", "This purchase is disputed; access is off."),
     login_required: tx("ჯერ შედი ანგარიშში.", "Sign in first."),
@@ -198,6 +200,24 @@ function openAuthModal(reason = "buy") {
 }
 window.PF_OPEN_AUTH = openAuthModal;
 
+/* TaskB (eye233, no version bump): password-mask fallback only where
+ * -webkit-text-security is unsupported (Firefox desktop/Android; Blink/
+ * WebKit incl. Android Chrome + iOS keep the eye205 disc, untouched).
+ * No type=password (no Apple/password-manager save prompt) and no JS
+ * value masking (value/caret/IME/autofill untouched): a 1-glyph disc
+ * font (DejaVu bullet, cmap format-13 many-to-one for U+0020..U+10FFFF,
+ * WOFF2 data URI, copyright kept in font name table) masks via
+ * font-family; the eye toggle's .pf-secret-shown class reveals. */
+(function(){
+  var supported=false;
+  try{ supported=!!(window.CSS&&CSS.supports&&CSS.supports("-webkit-text-security","disc")); }catch(e){}
+  if(supported)return;
+  var st=document.createElement("style"); st.id="pf-secret-disc-fallback";
+  st.textContent="@font-face{font-family:'PFDisc';src:url(data:font/woff2;base64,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) format('woff2');font-weight:100 900;font-style:normal}"
+    +"input[data-pf-secret]:not(.pf-secret-shown){font-family:'PFDisc'!important}"
+    +"input[data-pf-secret]::placeholder{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif!important;letter-spacing:normal!important}";
+  document.head.appendChild(st);
+})();
 function passwordFormHtml() {
   return `<label class="pf-auth-label">${tx("შენი ანგარიშისთვის პაროლი მოიფიქრე", "Set a password for your account")}
     <span style="position:relative;display:block;margin-top:6px;line-height:0"><input id="pf-password" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-pf-secret="1" minlength="8" placeholder="${tx("სულ ცოტა 8 ასო ან ციფრი", "At least 8 characters")}" style="width:100%;padding-right:52px;box-sizing:border-box;margin-top:0!important;-webkit-text-security:disc"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#64748b;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></span></label>
@@ -264,7 +284,7 @@ async function onModalClick(e) {
   if (!btn || busy) return;
   const action = btn.dataset.pf;
   if (action === "close") return closeAuthModal();
-  if (action === "toggle-password") { const input=document.getElementById(btn.dataset.target); if(input){ var shown=input.style.webkitTextSecurity==="none"; input.style.webkitTextSecurity=shown?"disc":"none"; btn.innerHTML=shown?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`; } return; }
+  if (action === "toggle-password") { const input=document.getElementById(btn.dataset.target); if(input){ var shown=input.classList.contains("pf-secret-shown")||input.style.webkitTextSecurity==="none"; input.style.webkitTextSecurity=shown?"disc":"none"; input.classList.toggle("pf-secret-shown",!shown); /* TaskB */ btn.innerHTML=shown?`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`; } return; }
   window.__pfKeepFields={}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)window.__pfKeepFields[id]=el.value;});
   busy = true; btn.disabled = true;
   try {
@@ -336,7 +356,7 @@ async function onModalClick(e) {
       endAuthTransition(); closeAuthModal(); window.render?.();
     } else if (action === "sign-out") {
       await supabase.auth.signOut();
-      entitled = false; creator = false; user = null; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{}
+      entitled = false; creator = false; user = null; serverPending = false; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{}
       renderAccount(); window.render?.(); renderModal();
     }
   } catch (err) {
@@ -397,7 +417,7 @@ function renderAccount() {
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest?.("[data-pf-settings]"); if (!b) return;
-  if (b.dataset.pfSettings === "sign-out") { await supabase.auth.signOut(); entitled=false; creator=false; user=null; window.PF_SERVER_ENTITLED=false;try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
+  if (b.dataset.pfSettings === "sign-out") { await supabase.auth.signOut(); entitled=false; creator=false; user=null; serverPending=false; window.PF_SERVER_ENTITLED=false;try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
   else openAuthModal(user ? "account" : "buy");
 });
 new MutationObserver(() => { if (document.getElementById("pf-account-settings") && !document.getElementById("pf-account-settings").innerHTML) renderAccount(); })
@@ -424,7 +444,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
       const ov=document.getElementById("pf-auth-overlay");
       if (ov?.classList.contains("open")) renderModal();
     }
-    if (event === "SIGNED_OUT") { user = null; entitled = false; creator = false; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
+    if (event === "SIGNED_OUT") { user = null; entitled = false; creator = false; serverPending = false; window.PF_SERVER_ENTITLED = false; try{localStorage.setItem("pf_entitled_cache","0");document.documentElement.classList.remove("pf-entitled");}catch{} renderAccount(); window.render?.(); }
   });
 })();
 const PF_MATCH_FALLBACK=[["bonjour","გამარჯობა"],["merci","მადლობა"],["maison","სახლი"],["pain","პური"],["eau","წყალი"],["gare","სადგური"]];
@@ -506,13 +526,22 @@ document.addEventListener("click",e=>{
 });
 
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.speak-speaker'))e.preventDefault();},true);
-setInterval(function(){document.querySelectorAll('input').forEach(function(el){if((el.placeholder||'').indexOf('აქტივაციის')>-1||(el.placeholder||'').indexOf('Activation code')>-1){var c=el.closest('.card,section,div');if(c&&!c.closest('.pf-auth')){var p=c;for(var i=0;i<6&&p.parentElement;i++){if(p.textContent.indexOf('უკვე იყიდე')>-1||p.textContent.indexOf('Already bought')>-1){p.style.display='none';break}p=p.parentElement}}}})},800);
+/* TaskB: was setInterval(...,800) forever; now observer-driven,
+ * rAF-coalesced (runs before paint, so no flash; .unlock-box CSS already
+ * hides it too). Idle cost zero; re-runs after any render that recreates it. */
+(function(){
+  function hide(){document.querySelectorAll('input').forEach(function(el){if((el.placeholder||'').indexOf('აქტივაციის')>-1||(el.placeholder||'').indexOf('Activation code')>-1){var c=el.closest('.card,section,div');if(c&&!c.closest('.pf-auth')){var p=c;for(var i=0;i<6&&p.parentElement;i++){if(p.textContent.indexOf('უკვე იყიდე')>-1||p.textContent.indexOf('Already bought')>-1){if(p.style.display!=='none')p.style.display='none';break}p=p.parentElement}}}})}
+  hide();
+  var queued=false;
+  new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;hide();});})
+    .observe(document.body,{childList:true,subtree:true});
+})();
 /* eye197: Settings as a smaller bottom sheet, not full screen */
-(function(){var s=document.createElement('style');s.textContent="#settings-overlay .panel{max-height:82dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}#settings-overlay .setsec{padding:16px!important;margin:10px 0!important}#settings-overlay .setsec h3{font-size:17px!important;margin:0 0 10px!important}#settings-overlay .btnrow{display:flex!important;flex-wrap:wrap!important;gap:8px!important}#settings-overlay .pill{padding:10px 14px!important;font-size:15px!important}#settings-overlay .speed .seg{display:flex!important;gap:6px!important;width:100%!important}#settings-overlay .speed .seg button{flex:1 1 0!important;min-width:0!important;padding:10px 4px!important;font-size:14px!important;white-space:normal!important}#settings-overlay .repeat{margin-top:8px!important}@media(max-width:700px){#settings-overlay{align-items:flex-end!important;padding:0!important}#settings-overlay .panel{width:calc(100% - 16px)!important;max-width:520px!important;max-height:64dvh!important;margin:0 auto 72px!important;border-radius:28px!important;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))!important;transform:translateY(48px)!important;opacity:0!important;transition:transform .38s cubic-bezier(.3,.75,.2,1),opacity .3s ease!important}#settings-overlay.open .panel{transform:translateY(0)!important;opacity:1!important}}";document.head.appendChild(s);})();
+(function(){var s=document.createElement('style');s.textContent="#settings-overlay .panel{max-height:82dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}#settings-overlay .setsec{padding:16px!important;margin:10px 0!important}#settings-overlay .setsec h3{font-size:17px!important;margin:0 0 10px!important}#settings-overlay .btnrow{display:flex!important;flex-wrap:wrap!important;gap:8px!important}#settings-overlay .pill{padding:10px 14px!important;font-size:15px!important}#settings-overlay .speed .seg{display:flex!important;gap:6px!important;width:100%!important}#settings-overlay .speed .seg button{flex:1 1 0!important;min-width:0!important;padding:10px 4px!important;font-size:14px!important;white-space:normal!important}#settings-overlay .repeat{margin-top:8px!important}@media(max-width:700px){#settings-overlay{align-items:flex-end!important;padding:0!important}#settings-overlay .panel{width:calc(100% - 16px)!important;max-width:520px!important;max-height:64dvh!important;margin:0 auto 72px!important;border-radius:28px!important;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))!important;transform:translateY(48px)!important;opacity:0!important;transition:transform .38s cubic-bezier(.3,.75,.2,1),opacity .3s ease!important}#settings-overlay.open .panel{transform:translateY(0)!important;opacity:1!important}}/*taskA: Settings title/X stays visible while sheet scrolls*/#settings-overlay .panel>.row-between{position:sticky;top:-20px;z-index:6;background:var(--bg);margin:-20px -20px 0;padding:20px 20px 0}@media(max-width:700px){#settings-overlay .panel>.row-between{top:-14px;margin:-14px -14px 0;padding:14px 14px 0}}";document.head.appendChild(s);})();
 /* eye200: activation box only after buying, on home between picture and A1/A2 */
 (function(){
   function mount(){
-    var pending=false; try{pending=localStorage.getItem("pf_pending_purchase")==="1"}catch(e){}
+    var pending=false; try{pending=localStorage.getItem("pf_pending_purchase")==="1"}catch(e){} pending=pending||serverPending;
     var old=document.getElementById("pf-activate-box");
     if(!pending||!user||entitled){ if(old)old.remove(); return; }
     if(old)return;
@@ -544,11 +573,15 @@ setInterval(function(){document.querySelectorAll('input').forEach(function(el){i
     });
   }
   window.PF_MOUNT_ACTIVATE_BOX=mount;
-  new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:true});
-  setInterval(mount,1500); mount();
+  /* TaskB: was MutationObserver + setInterval(mount,1500) forever; now
+   * observer-only, rAF-coalesced. Explicit PF_MOUNT_ACTIVATE_BOX stays
+   * synchronous (checkout scrollIntoView). All known user/entitled/
+   * pending transitions render or call it, so remount-after-render holds. */
+  var queued=false;
+  new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;mount();});})
+    .observe(document.body,{childList:true,subtree:true});
+  mount();
 })();
-/* eye203: old built-in activation field never shows before buying */
-(function(){var st=document.createElement("style");st.textContent=".unlock-box{display:none!important}";document.head.appendChild(st);})();
 /* eye204: back button, progress track and role pill clearly visible */
 (function(){var st=document.createElement("style");st.textContent=
 "button.back{background:#fff!important;color:#101a45!important;-webkit-text-fill-color:#101a45!important;border:1.5px solid #b9c4e8!important;border-radius:999px!important;padding:11px 18px!important;font-weight:900!important;box-shadow:0 6px 18px rgba(23,37,84,.14)!important}"
@@ -568,7 +601,15 @@ document.head.appendChild(st);})();
       var al=a.getAttribute("aria-label"); if(al&&/gumroad/i.test(al))a.setAttribute("aria-label",al.replace(/\s*(on|via)?\s*Gumroad/i,"")); a.style.webkitTouchCallout="none"; a.style.userSelect="none"; a.style.webkitUserSelect="none";
     });
   }
-  strip(); setInterval(strip,3000);
+  /* TaskB: was strip() + setInterval(strip,3000) forever; now observer-
+   * driven, rAF-coalesced (before paint: href never painted/long-pressed).
+   * href in attributeFilter covers in-place re-adding; strip is idempotent
+   * and only mutates attributes/styles, so it cannot retrigger itself via
+   * childList and converges after at most one extra run via href. */
+  strip();
+  var queued=false;
+  new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;strip();});})
+    .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]});
   document.addEventListener("contextmenu",function(e){
     if(e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again"))e.preventDefault();
   },true);
