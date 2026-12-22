@@ -458,7 +458,7 @@ document.addEventListener("click",e=>{
    if(ka.dataset.pfMatchKa===pfMatchSel){pfMatchDone.add(pfMatchSel);pfMatchSel=null;g.outerHTML=pfGamesHtml();}
    else{pfMatchBad=[pfMatchSel+"|fr",ka.dataset.pfMatchKa+"|ka"];const sel=pfMatchSel;g.outerHTML=pfGamesHtml();setTimeout(()=>{pfMatchBad=null;pfMatchSel=null;const g2=document.getElementById("pf-games-wrap");if(g2)g2.outerHTML=pfGamesHtml();},650);}
  }
- else if(e.target.closest?.("[data-pf-missing-say]")){const u=new SpeechSynthesisUtterance(pfMissCur.sentence.replace("___",pfMissCur.ans));u.lang="fr-FR";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+ else if(e.target.closest?.("[data-pf-missing-say]")){if(window.speak)speak(pfMissCur.sentence.replace("___",pfMissCur.ans));}
  else if(e.target.closest?.("[data-pf-missing-ka]")){pfMissShowKa=true;g.outerHTML=pfGamesHtml();}
  else if(miss){pfMissState=miss.dataset.pfMissing===pfMissCur.ans?"ok":"bad:"+miss.dataset.pfMissing;g.outerHTML=pfGamesHtml();}
 });
