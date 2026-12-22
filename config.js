@@ -1,6 +1,6 @@
 window.PF_SUPABASE = {
-  url: "https://vabmtqzjqxhqkqjvjqjq.supabase.co",
-  anonKey: "sb_publishable_7cLz5m4TQ2nQ7rXwJ9kP3sV6dH8fB1aG"
+  url: "https://dfnruohoedxaofguhdwm.supabase.co",
+  publishableKey: "sb_publishable_C-e-97CrqP9e3lTjoXs7nA_wysDRJlk"
 };
 
 
