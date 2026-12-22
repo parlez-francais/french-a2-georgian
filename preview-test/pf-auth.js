@@ -526,15 +526,17 @@ document.head.appendChild(st);})();
       var al=a.getAttribute("aria-label"); if(al&&/gumroad/i.test(al))a.setAttribute("aria-label",al.replace(/\s*(on|via)?\s*Gumroad/i,"")); a.style.webkitTouchCallout="none"; a.style.userSelect="none"; a.style.webkitUserSelect="none";
     });
   }
-  strip(); setInterval(strip,700);
+  strip(); setInterval(strip,3000);
   document.addEventListener("contextmenu",function(e){
     if(e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again"))e.preventDefault();
   },true);
 })();
 /* eye211: header logo is PF monogram, not flag */
-(function(){var st=document.createElement("style");st.textContent=".logo-mark{background:#fff url(assets/icon-192.png) center/112% no-repeat!important;border-radius:24%!important;box-shadow:0 2px 10px rgba(2,6,24,.4)!important}";document.head.appendChild(st);
+(function(){var st=document.createElement("style");st.textContent=".logo-mark{background:#fff url(assets/icon-192.png) center/88% no-repeat!important;border-radius:50%!important;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 3px 10px rgba(2,6,24,.45)!important}";document.head.appendChild(st);
 document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("aria-label","Parlez français");});})();
 /* eye212: desktop hover never hides control buttons */
 (function(){var st=document.createElement("style");st.textContent="#tabs button:hover,#bottomnav button:hover,nav.tabs button:hover,nav.bottom button:hover{background:rgba(16,26,77,.08)!important;color:#101a4d!important;-webkit-text-fill-color:#101a4d!important;opacity:1!important;visibility:visible!important}#tabs button:hover svg,#bottomnav button:hover svg,nav button:hover svg{color:#101a4d!important;opacity:1!important}html[data-theme=dark] #tabs button:hover,html[data-theme=dark] #bottomnav button:hover,html[data-theme=dark] nav button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}html[data-theme=dark] nav button:hover svg{color:#fff!important}";document.head.appendChild(st);})();
 /* eye213: top menu under logo is dark; hover text stays white */
 (function(){var st=document.createElement("style");st.textContent="#tabs button:hover,nav.tabs button:hover{background:rgba(255,255,255,.16)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important}#tabs button:hover svg,nav.tabs button:hover svg{color:#ffffff!important;opacity:1!important}#tabs button span,nav.tabs button span{color:inherit!important;-webkit-text-fill-color:inherit!important}";document.head.appendChild(st);})();
+/* eye216: phone buttons respond instantly */
+(function(){var st=document.createElement("style");st.textContent="#bottomnav button,nav.bottom button,#tabs button,nav.tabs button{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:none!important;animation:none!important}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}";document.head.appendChild(st);})();
