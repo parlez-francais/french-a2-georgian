@@ -577,3 +577,9 @@ document.head.appendChild(st);})();
     if(b)setTimeout(function(){try{b.blur()}catch(_){} enforce();},0);
   },true);
 })();
+
+/* eye219: quiz not-done button clearly visible */
+(function(){var st=document.createElement("style");st.textContent=
+"button.done-note.locked,.done-note.locked{background:#fff4d6!important;border:1.5px solid #d97706!important;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12!important;border-radius:20px!important;padding:16px 18px!important;font-weight:800!important;line-height:1.55!important;box-shadow:0 10px 24px rgba(217,119,6,.22)!important;opacity:1!important;width:100%!important;text-align:center!important}"
++"html[data-theme=dark] button.done-note.locked,html[data-theme=dark] .done-note.locked{background:#3a2a10!important;border-color:#f59e0b!important;color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}";
+document.head.appendChild(st);})();
