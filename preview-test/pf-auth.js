@@ -531,3 +531,6 @@ document.head.appendChild(st);})();
     if(e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again"))e.preventDefault();
   },true);
 })();
+/* eye211: header logo is PF monogram, not flag */
+(function(){var st=document.createElement("style");st.textContent=".logo-mark{background:#fff url(assets/icon-192.png) center/82% no-repeat!important;border-radius:24%!important;box-shadow:0 2px 10px rgba(2,6,24,.4)!important}";document.head.appendChild(st);
+document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("aria-label","Parlez français");});})();
