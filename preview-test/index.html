@@ -959,7 +959,7 @@ header.top,.toprow,.brandrow,.brand,.brand .red,.brand-level,.logo-mark,.top-act
 /* Content around the cards drifts out, then the new level's drifts
    in from the switch direction. */
 .level-content-out{opacity:0;transform:translate3d(var(--level-out-x,-14px),0,0);transition:opacity .6s var(--level-ease),transform .6s var(--level-ease)}
-.level-content-in{animation:none .75s var(--level-ease) both}
+.level-content-in{animation:level-content-in .45s var(--level-ease) both}
 @keyframes level-content-in{from{opacity:0;transform:translate3d(var(--level-in-x,14px),0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 /* The picture above the A1/A2 boxes: both pictures stacked in one
    fixed-height frame, already loaded and decoded. Switching is a
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye167x"></script>
+<script type="module" src="pf-auth.js?v=eye168x"></script>
 </body>
 </html>
