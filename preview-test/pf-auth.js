@@ -189,7 +189,7 @@ function renderModal(msg = "", isErr = false) {
   if (!body) return;
   const reason = document.getElementById("pf-auth-overlay")?.dataset.reason;
   title.textContent = user
-    ? tx("შენი ანგარიში", "Your account")
+    ? (reason==="pay" ? tx("გადახდა", "Payment") : tx("შენი ანგარიში", "Your account"))
     : authMode==="login" ? tx("შესვლა", "Sign in") : tx("შექმენი ანგარიში", "Create account");
   let h = msg ? `<p class="pf-auth-status${isErr ? " err" : ""}">${esc(msg)}</p>` : "";
   if (!user) {
@@ -209,17 +209,17 @@ function renderModal(msg = "", isErr = false) {
       <button type="button" class="pf-auth-google" data-pf="google"><span class="pf-g">G</span> ${tx("Google-ით შესვლა", "Sign in with Google")}</button>`;
   } else if (entitled) {
     h += `<p class="pf-auth-dim">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული კურსი გახსნილია", "Creator — full access") : ""}</p>
-      ${manageHtml()}
+      ${reason==="account" ? manageHtml() : ""}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
-  } else {
+  } else if (reason==="account") {
     h += `<p class="pf-auth-dim">${signedInText()}</p>`;
     if (needsPassword()) h += passwordFormHtml();
-    h += `<button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
-      <p class="pf-auth-dim">${tx("გადახდა ამავე საიტზე გაიხსნება. კოდი ელფოსტით მოგივა; ერთხელ გაააქტიურე და მერე მხოლოდ ანგარიშში შესვლა დაგჭირდება.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only account sign-in works.")}</p>
-      <label class="pf-auth-label">${tx("უკვე იყიდე? ჩაწერე აქტივაციის კოდი", "Already bought? Licence key")}
-      <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX"></label>
-      <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>${manageHtml()}
+    h += `${manageHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
+  } else {
+    h += `<p class="pf-auth-dim">${signedInText()}</p>
+      <button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
+      <p class="pf-auth-dim">${tx("გადახდა ამავე საიტზე გაიხსნება. გადახდის შემდეგ აქტივაციის კოდი ელფოსტით მოგივა და მთავარ გვერდზე გამოჩნდება ადგილი, სადაც კოდს ჩაწერ.", "Payment opens on this site. After paying, the activation code arrives by email and a box to enter it appears on the home page.")}</p>`;
   }
   body.innerHTML = h;
 }
@@ -320,7 +320,7 @@ function openGumroadOverlay() {
   wrap.onclick=e=>{if(e.target===wrap)wrap.remove()};
   const launch=()=>{
     Paddle.Initialize({token:"live_e67616cc68256b5a2816d188764",eventCallback:e=>{
-      if(e.name==="checkout.completed") alert(tx("გადახდა მივიღეთ. აქტივაციის კოდს ელფოსტით გამოგიგზავნით.","Payment received. Activation code will be emailed."));
+      if(e.name==="checkout.completed"){try{localStorage.setItem("pf_pending_purchase","1")}catch{} document.getElementById("pf-pay-window")?.remove(); closeAuthModal(); window.render?.(); setTimeout(()=>{window.PF_MOUNT_ACTIVATE_BOX?.();document.getElementById("pf-activate-box")?.scrollIntoView({behavior:"smooth",block:"center"})},350);}
     }});
     Paddle.Checkout.open({
       items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],
@@ -373,7 +373,7 @@ new MutationObserver(() => { if (document.getElementById("pf-account-settings") 
   }
   try { await refreshEntitlement(); } catch (e) { console.warn("PF entitlement check failed", e); }
   if (isRecovery && user) { openAuthModal("account"); }
-  else if (user && !entitled && (wantBuy || localStorage.getItem("pf_pending_purchase"))) openAuthModal("pay");
+  else if (user && !entitled && wantBuy) openAuthModal("pay");
   document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return; try{await refreshEntitlement();}catch{} const ov=document.getElementById("pf-auth-overlay"); if(user&&ov?.classList.contains("open")&&!window.__pfRecovery){closeAuthModal();} window.render?.();});
   supabase.auth.onAuthStateChange(async (event) => {
     if (event === "PASSWORD_RECOVERY") { window.__pfRecovery=true; try{await refreshEntitlement();}catch{} openAuthModal("account"); return; }
@@ -467,3 +467,40 @@ document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.targe
 setInterval(function(){document.querySelectorAll('input').forEach(function(el){if((el.placeholder||'').indexOf('აქტივაციის')>-1||(el.placeholder||'').indexOf('Activation code')>-1){var c=el.closest('.card,section,div');if(c&&!c.closest('.pf-auth')){var p=c;for(var i=0;i<6&&p.parentElement;i++){if(p.textContent.indexOf('უკვე იყიდე')>-1||p.textContent.indexOf('Already bought')>-1){p.style.display='none';break}p=p.parentElement}}}})},800);
 /* eye197: Settings as a smaller bottom sheet, not full screen */
 (function(){var s=document.createElement('style');s.textContent="#settings-overlay .panel{max-height:82dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}#settings-overlay .setsec{padding:16px!important;margin:10px 0!important}#settings-overlay .setsec h3{font-size:17px!important;margin:0 0 10px!important}#settings-overlay .btnrow{display:flex!important;flex-wrap:wrap!important;gap:8px!important}#settings-overlay .pill{padding:10px 14px!important;font-size:15px!important}#settings-overlay .speed .seg{display:flex!important;gap:6px!important;width:100%!important}#settings-overlay .speed .seg button{flex:1 1 0!important;min-width:0!important;padding:10px 4px!important;font-size:14px!important;white-space:normal!important}#settings-overlay .repeat{margin-top:8px!important}@media(max-width:700px){#settings-overlay{align-items:flex-end!important;padding:0!important}#settings-overlay .panel{width:calc(100% - 16px)!important;max-width:520px!important;max-height:64dvh!important;margin:0 auto 72px!important;border-radius:28px!important;padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))!important;transform:translateY(48px)!important;opacity:0!important;transition:transform .38s cubic-bezier(.3,.75,.2,1),opacity .3s ease!important}#settings-overlay.open .panel{transform:translateY(0)!important;opacity:1!important}}";document.head.appendChild(s);})();
+/* eye200: activation box only after buying, on home between picture and A1/A2 */
+(function(){
+  function mount(){
+    var pending=false; try{pending=localStorage.getItem("pf_pending_purchase")==="1"}catch(e){}
+    var old=document.getElementById("pf-activate-box");
+    if(!pending||!user||entitled){ if(old)old.remove(); return; }
+    if(old)return;
+    var hero=document.querySelector("#main .hero-level");
+    if(!hero)return;
+    var box=document.createElement("section"); box.id="pf-activate-box";
+    box.style.cssText="position:relative;overflow:hidden;margin:16px 0;padding:22px 20px 20px;border-radius:28px;background:linear-gradient(145deg,#101a45,#172554 55%,#1e3a8a);border:1px solid rgba(245,197,66,.55);box-shadow:0 18px 44px rgba(16,26,69,.38),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;text-align:center";
+    box.innerHTML='<div aria-hidden="true" style="position:absolute;inset:-40% -20% auto;height:120px;background:radial-gradient(ellipse at center,rgba(245,197,66,.35),transparent 65%);pointer-events:none"></div>'
+      +'<div aria-hidden="true" style="position:relative;width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(145deg,#4ade80,#16a34a);box-shadow:0 8px 22px rgba(22,163,74,.5);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>'
+      +'<h3 style="position:relative;margin:0 0 7px;font-size:21px;font-weight:900;letter-spacing:-.2px">'+tx("გადახდა მივიღეთ","Payment received")+'</h3>'
+      +'<p style="position:relative;margin:0 auto 16px;max-width:420px;font-size:14.5px;line-height:1.6;color:#dbeafe">'+tx("აქტივაციის კოდი ელფოსტით გამოგიგზავნეთ. ჩაწერე აქ და სრული კურსი გაიხსნება. პროგრესი შენს ანგარიშზე შეინახება.","We emailed your activation code. Enter it here and the full course opens. Your progress is saved on your account.")+'</p>'
+      +'<label style="position:relative;display:block;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:#f5c542;margin-bottom:10px">'+tx("აქტივაციის კოდი","Activation code")
+      +'<input id="pf-activate-input" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:15px 14px;border:1.5px solid rgba(255,255,255,.35);border-radius:16px;font-size:18px;font-weight:800;letter-spacing:2.5px;text-align:center;background:rgba(255,255,255,.10);color:#fff;outline:none"></label>'
+      +'<button type="button" id="pf-activate-btn" style="position:relative;width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(145deg,#f5c542,#eab308);color:#101a45;font-weight:900;font-size:16.5px;cursor:pointer;box-shadow:0 10px 26px rgba(234,179,8,.4)">'+tx("გააქტიურება","Activate")+'</button>'
+      +'<p id="pf-activate-status" style="position:relative;margin:11px 0 0;font-size:14px;color:#fca5a5;min-height:0"></p>';
+    hero.insertAdjacentElement("afterend",box);
+    box.querySelector("#pf-activate-btn").addEventListener("click",async function(){
+      var btn=this, st=box.querySelector("#pf-activate-status");
+      var key=box.querySelector("#pf-activate-input").value.trim();
+      if(!key){st.textContent=tx("ჩაწერე აქტივაციის კოდი.","Enter the activation code.");return;}
+      btn.disabled=true; st.style.color="#dbeafe"; st.textContent=tx("კოდი მოწმდება…","Checking the code…");
+      try{
+        await claimLicense(key);
+        try{localStorage.removeItem("pf_pending_purchase")}catch(e){}
+        box.remove(); window.render?.();
+        showSuccessToast(tx("კოდი წარმატებით გააქტიურდა ✓","Code successfully activated ✓"));
+      }catch(e){ btn.disabled=false; st.style.color="#fca5a5"; st.textContent=errorText(e.message); }
+    });
+  }
+  window.PF_MOUNT_ACTIVATE_BOX=mount;
+  new MutationObserver(function(){mount();}).observe(document.body,{childList:true,subtree:true});
+  setInterval(mount,1500); mount();
+})();
