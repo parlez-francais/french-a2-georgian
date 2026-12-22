@@ -25482,7 +25482,7 @@ var state = {
   dailyGoal:20,
   speakByDate:{},       /* speaking practice count per day */
   confirmReset:false,
-  rate:0.75,
+  rate:1,
   repeatTwice:false,
   lang:'ka',
   speaking:null, loadingSpeaking:null,
@@ -25513,7 +25513,7 @@ function progressSnapshot(){
   return {version:1,savedAt:new Date().toISOString(),level:state.level,status:state.status,
     xp:state.xp,xpByDate:state.xpByDate,streak:state.streak,lastActive:state.lastActive,
     dailyGoal:state.dailyGoal,speakByDate:state.speakByDate,quiz:state.quiz,
-    rate:0.75,repeatTwice:state.repeatTwice,lang:state.lang,unlocked:state.unlocked,licenseKey:state.licenseKey,
+    rate:1,repeatTwice:state.repeatTwice,lang:state.lang,unlocked:state.unlocked,licenseKey:state.licenseKey,
     srs:state.srs,mistakes:state.mistakes,activity:state.activity,exam:state.exam,challengeDone:state.challengeDone};
 }
 function applyProgress(data){
@@ -30434,6 +30434,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye156x"></script>
+<script type="module" src="pf-auth.js?v=eye157x"></script>
 </body>
 </html>
