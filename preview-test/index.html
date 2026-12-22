@@ -25354,9 +25354,9 @@ var STR = {
     settings:'პარამეტრები',closeSettings:'პარამეტრების დახურვა',language:'ენა / Language',
     appearance:'გარეგნობა',lightMode:'ღია',darkMode:'მუქი',toDark:'მუქ რეჟიმზე გადართვა',toLight:'ღია რეჟიმზე გადართვა',
     voiceSpeed:'გამოთქმის მოსმენის სიჩქარე',verySlow:'ძალიან ნელა',slow:'ნელა',normal:'ჩვეულებრივ',
-    repeatTwice:'გაიმეორე 2-ჯერ',dailyGoal:'დღიური მიზანი',progressBackup:'პროგრესი და სარეზერვო ფაილი',
-    backupNote:'პროგრესი ავტომატურად ინახება. სარეზერვო ფაილი მხოლოდ მაშინ დაგჭირდება, თუ ტელეფონს ან კომპიუტერს შეცვლი ან ბრაუზერის მონაცემებს წაშლი: გადმოწერე ფაილი აქ და ატვირთე ახალ მოწყობილობაზე.',
-    exportBackup:'სარეზერვო ფაილის გადმოწერა',importBackup:'სარეზერვო ფაილის ატვირთვა',
+    repeatTwice:'გაიმეორე 2-ჯერ',dailyGoal:'დღიური მიზანი',progressBackup:'შენი პროგრესი',
+    backupNote:'პროგრესი თავისით ინახება. თუ ტელეფონს გამოიცვლი, აქედან შეინახე ფაილი და ახალ ტელეფონზე ატვირთე — პროგრესი არ დაგეკარგება.',
+    exportBackup:'პროგრესის შენახვა',importBackup:'პროგრესის აღდგენა',
     importAria:'ატვირთე პროგრესის სარეზერვო ფაილი',resetProgress:'პროგრესის წაშლა',
     resetConfirm:'ნამდვილად წავშალო პროგრესი?',restored:'პროგრესი აღდგენილია.',
     brandSub:'A1–A2',fromZero:'ნულიდან დაწყება',continueLvl:'გაგრძელება',
@@ -27628,7 +27628,7 @@ function homeScreenHtml(){
   h+='</div>';
   h+='<p class="hs-note">'+(en
     ?'The course icon will appear on your Home Screen. Your progress is saved on this phone, so always open it from the same icon.'
-    :'კურსის ხატულა მთავარ ეკრანზე გამოჩნდება. პროგრესი ამ ტელეფონზე ინახება, ამიტომ ყოველთვის ერთი და იმავე ხატულიდან გახსენი.')+'</p>';
+    :'კურსი მთავარ ეკრანზე გამოჩნდება და იქიდან სწრაფად გახსნი.')+'</p>';
   return h+'</div>';
 }
 function pricingHtml(){
@@ -29302,7 +29302,7 @@ function renderSettings(){
   if(effectiveUnlocked())h+='<section class="setsec"><h3>'+t('grammarFull')+'</h3><button type="button" class="tile grammar-entry" data-action="open-grammar"><span style="color:var(--accent)">'+icon('layers',28)+'</span><span style="min-width:0;flex:1"><span class="ttl" style="margin-top:0">'+t('grammarFull')+'</span><span class="sub">'+t('grammarSub')+'</span></span><span aria-hidden="true" style="font-size:26px;color:var(--dim)">›</span></button></section>';
   if(effectiveUnlocked())h+='<section class="setsec">'+unlockedStatusHtml()+'</section>';
   h+='<section class="setsec">'+homeScreenHtml()+'</section>';
-  if(effectiveUnlocked())h+='<section class="setsec"><h3>'+t('progressBackup')+'</h3>'+backupHtml()+'</section>';
+  
   document.getElementById('settings-body').innerHTML=h;
   bindProgressImport();
 }
@@ -30438,6 +30438,6 @@ if(resumeScrollY>0){
 <a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye124x"></script>
+<script type="module" src="pf-auth.js?v=eye126x"></script>
 </body>
 </html>
