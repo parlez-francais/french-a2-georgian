@@ -464,4 +464,4 @@ document.addEventListener("click",e=>{
 });
 
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.speak-speaker'))e.preventDefault();},true);
-setInterval(function(){document.querySelectorAll('input').forEach(function(el){if((el.placeholder||'').indexOf('აქტივაციის')>-1||(el.placeholder||'').indexOf('Activation code')>-1){var c=el.closest('.card,section,div');if(c&&!c.closest('.pf-auth')){var p=c;for(var i=0;i<4&&p.parentElement;i++){if(p.textContent.indexOf('უკვე იყიდე')>-1||p.textContent.indexOf('Already bought')>-1){p.style.display='none';break}p=p.parentElement}}}})},800);
+setInterval(function(){document.querySelectorAll('input').forEach(function(el){if((el.placeholder||'').indexOf('აქტივაციის')>-1||(el.placeholder||'').indexOf('Activation code')>-1){var c=el.closest('.card,section,div');if(c&&!c.closest('.pf-auth')){var p=c;for(var i=0;i<6&&p.parentElement;i++){if(p.textContent.indexOf('უკვე იყიდე')>-1||p.textContent.indexOf('Already bought')>-1){p.style.display='none';break}p=p.parentElement}}}})},800);
