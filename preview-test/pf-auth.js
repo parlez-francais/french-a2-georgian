@@ -523,7 +523,7 @@ document.head.appendChild(st);})();
   function strip(){
     document.querySelectorAll('a[href*="gumroad.com"],.buy-btn,.buybar-btn,.activate-buy-again').forEach(function(a){
       if(a.tagName==="A"){a.removeAttribute("href");a.setAttribute("role","button");}
-      a.style.webkitTouchCallout="none"; a.style.userSelect="none"; a.style.webkitUserSelect="none";
+      var al=a.getAttribute("aria-label"); if(al&&/gumroad/i.test(al))a.setAttribute("aria-label",al.replace(/\s*(on|via)?\s*Gumroad/i,"")); a.style.webkitTouchCallout="none"; a.style.userSelect="none"; a.style.webkitUserSelect="none";
     });
   }
   strip(); setInterval(strip,700);
