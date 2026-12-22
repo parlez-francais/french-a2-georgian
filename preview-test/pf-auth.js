@@ -541,3 +541,14 @@ document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("ar
 /* eye216: phone buttons respond instantly */
 (function(){var st=document.createElement("style");st.textContent="#bottomnav button,nav.bottom button,#tabs button,nav.tabs button{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:none!important;animation:none!important}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}";document.head.appendChild(st);})();
 
+
+/* eye222: amber quiz button kept (Nicolas approved), other eye217-220 changes reverted */
+(function(){var st=document.createElement("style");st.textContent=
+"button.done-note.locked,.done-note.locked{background:#fff4d6!important;border:1.5px solid #d97706!important;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12!important;border-radius:20px!important;padding:16px 18px!important;font-weight:800!important;line-height:1.55!important;box-shadow:0 10px 24px rgba(217,119,6,.22)!important;opacity:1!important;width:100%!important;text-align:center!important}"
++"html[data-theme=dark] button.done-note.locked,html[data-theme=dark] .done-note.locked{background:#3a2a10!important;border-color:#f59e0b!important;color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}";
+document.head.appendChild(st);})();
+
+/* eye223: distance between grammar card and first lesson + between lesson boxes (Nicolas asked to keep) */
+(function(){var st=document.createElement("style");st.textContent=
+".grammar-entry+ol.lessons{margin-top:26px!important}ol.lessons{display:flex!important;flex-direction:column!important;gap:18px!important}";
+document.head.appendChild(st);})();
