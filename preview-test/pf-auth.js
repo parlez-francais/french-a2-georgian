@@ -540,3 +540,16 @@ document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("ar
 (function(){var st=document.createElement("style");st.textContent="#tabs button:hover,nav.tabs button:hover{background:rgba(255,255,255,.16)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important}#tabs button:hover svg,nav.tabs button:hover svg{color:#ffffff!important;opacity:1!important}#tabs button span,nav.tabs button span{color:inherit!important;-webkit-text-fill-color:inherit!important}";document.head.appendChild(st);})();
 /* eye216: phone buttons respond instantly */
 (function(){var st=document.createElement("style");st.textContent="#bottomnav button,nav.bottom button,#tabs button,nav.tabs button{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:none!important;animation:none!important}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}";document.head.appendChild(st);})();
+
+/* eye217: lessons page - grammar card and lesson boxes clearly separated and visible */
+(function(){var st=document.createElement("style");st.textContent=
+".grammar-entry{border:1.5px solid #b9c4e8!important;box-shadow:0 12px 30px rgba(23,37,84,.16)!important}"
++".grammar-entry+ol.lessons{margin-top:26px!important}"
++"ol.lessons{display:flex!important;flex-direction:column!important;gap:18px!important}"
++"ol.lessons>li{margin:0!important;padding:0!important}"
++".lessonrow{background:#ffffff!important;border:1.5px solid #aebcf0!important;border-radius:26px!important;box-shadow:0 12px 28px rgba(23,37,84,.16)!important;opacity:1!important}"
++".lessonrow .ttl{color:#101a45!important}"
++"html[data-theme=dark] .lessonrow{background:#1e293b!important;border-color:#64748b!important;box-shadow:0 12px 28px rgba(0,0,0,.45)!important}"
++"html[data-theme=dark] .lessonrow .ttl{color:#ffffff!important}"
++"html[data-theme=dark] .grammar-entry{border-color:#64748b!important}";
+document.head.appendChild(st);})();
