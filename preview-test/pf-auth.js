@@ -532,7 +532,7 @@ document.head.appendChild(st);})();
   },true);
 })();
 /* eye211: header logo is PF monogram, not flag */
-(function(){var st=document.createElement("style");st.textContent=".logo-mark{background:#fff url(assets/icon-192.png) center/82% no-repeat!important;border-radius:24%!important;box-shadow:0 2px 10px rgba(2,6,24,.4)!important}";document.head.appendChild(st);
+(function(){var st=document.createElement("style");st.textContent=".logo-mark{background:#fff url(assets/icon-192.png) center/112% no-repeat!important;border-radius:24%!important;box-shadow:0 2px 10px rgba(2,6,24,.4)!important}";document.head.appendChild(st);
 document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("aria-label","Parlez français");});})();
 /* eye212: desktop hover never hides control buttons */
 (function(){var st=document.createElement("style");st.textContent="#tabs button:hover,#bottomnav button:hover,nav.tabs button:hover,nav.bottom button:hover{background:rgba(16,26,77,.08)!important;color:#101a4d!important;-webkit-text-fill-color:#101a4d!important;opacity:1!important;visibility:visible!important}#tabs button:hover svg,#bottomnav button:hover svg,nav button:hover svg{color:#101a4d!important;opacity:1!important}html[data-theme=dark] #tabs button:hover,html[data-theme=dark] #bottomnav button:hover,html[data-theme=dark] nav button:hover{background:rgba(255,255,255,.14)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}html[data-theme=dark] nav button:hover svg{color:#fff!important}";document.head.appendChild(st);})();
