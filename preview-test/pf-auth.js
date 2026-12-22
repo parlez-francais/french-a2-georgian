@@ -463,3 +463,4 @@ document.addEventListener("click",e=>{
  else if(miss){pfMissState=miss.dataset.pfMissing===pfMissCur.ans?"ok":"bad:"+miss.dataset.pfMissing;g.outerHTML=pfGamesHtml();}
 });
 
+document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('.speak-speaker'))e.preventDefault();},true);
