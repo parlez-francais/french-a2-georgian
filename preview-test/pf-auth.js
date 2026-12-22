@@ -1,5 +1,5 @@
 /* Parlez français — real account integration for the morning course design.
- * Google OAuth + optional Supabase password, Gumroad overlay after login,
+ * Google OAuth + optional Supabase password, Paddle payment after login,
  * single-use licence claim and progress sync. No secrets, no fake auth:
  * entitlement is decided only by the course-access Edge Function. */
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -9,7 +9,6 @@ if (!cfg?.url || !cfg?.publishableKey) throw new Error("PF_SUPABASE config missi
 export const supabase = createClient(cfg.url, cfg.publishableKey, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 });
-const GUMROAD_URL = "https://parlezfrancais.gumroad.com/l/baifeg?wanted=true";
 const PENDING_BUY = "pf_pending_buy_after_login";
 let user = null, entitled = false, creator = false, access = null, busy = false;
 window.PF_SERVER_ENTITLED = localStorage.getItem("pf_entitled_cache")==="1"; entitled=window.PF_SERVER_ENTITLED;
@@ -286,7 +285,7 @@ async function onModalClick(e) {
       await invoke("delete-account",{confirm:"DELETE"});
       await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;closeAuthModal();window.render?.();
     } else if (action === "pay") {
-      openGumroadOverlay();
+      openPayWindow();
     } else if (action === "claim") {
       const key = document.getElementById("pf-license").value.trim();
       if (!key) throw new Error(tx("ჩაწერე აქტივაციის კოდი.", "Enter the key."));
@@ -307,7 +306,7 @@ async function onModalClick(e) {
   } finally { busy = false; btn.disabled = false; }
 }
 
-function openGumroadOverlay() {
+function openPayWindow() {
   closeAuthModal();
   let wrap=document.getElementById("pf-pay-window"); if(wrap)wrap.remove();
   wrap=document.createElement("div"); wrap.id="pf-pay-window";
@@ -336,8 +335,8 @@ function openGumroadOverlay() {
  * signed in but not entitled -> account window with Pay;
  * entitled -> no buy buttons are rendered by the course. */
 document.addEventListener("click", (e) => {
-  const a = e.target.closest?.('a[href*="parlezfrancais.gumroad.com"], .buy-btn, .buybar-btn, .activate-buy-again');
-  if (!a || a.id === "pf-gumroad-anchor") return;
+  const a = e.target.closest?.('.buy-btn, .buybar-btn, .activate-buy-again');
+  if (!a) return;
   e.preventDefault(); e.stopPropagation();
   if (!user) openAuthModal("buy");
   else if (!entitled) openAuthModal("pay");
@@ -362,7 +361,7 @@ document.addEventListener("click", async (e) => {
 new MutationObserver(() => { if (document.getElementById("pf-account-settings") && !document.getElementById("pf-account-settings").innerHTML) renderAccount(); })
   .observe(document.body, { childList: true, subtree: true });
 
-/* Boot + return-from-Google / return-from-Gumroad handling. */
+/* Boot + return-from-Google / return handling. */
 (async () => {
   const isRecovery=location.hash.includes("type=recovery"); if(isRecovery)window.__pfRecovery=true;
   const params = new URLSearchParams(location.search);
@@ -518,7 +517,7 @@ document.head.appendChild(st);})();
 
 /* eye206: activation button copied from photo + green check rays */
 (function(){var st=document.createElement("style");st.textContent="#pf-activate-btn{background:linear-gradient(145deg,#0b1e4b,#132a63)!important;background-color:#0b1e4b!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;border:0!important;border-radius:999px!important;box-shadow:0 5px 0 #22c55e,0 18px 34px rgba(34,197,94,.38)!important}";document.head.appendChild(st);})();
-/* eye208: buy buttons are not Gumroad links; no long-press preview */
+/* eye208/227: buy buttons are not external links; no long-press preview */
 (function(){
   function strip(){
     document.querySelectorAll('a[href*="gumroad.com"],.buy-btn,.buybar-btn,.activate-buy-again').forEach(function(a){
@@ -542,13 +541,13 @@ document.querySelectorAll(".logo-mark").forEach(function(el){el.setAttribute("ar
 (function(){var st=document.createElement("style");st.textContent="#bottomnav button,nav.bottom button,#tabs button,nav.tabs button{touch-action:manipulation!important;-webkit-tap-highlight-color:transparent!important;transition:none!important;animation:none!important}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}";document.head.appendChild(st);})();
 
 
-/* eye222: amber quiz button kept (Nicolas approved), other eye217-220 changes reverted */
+/* eye222: amber quiz button kept (approved), other eye217-220 changes reverted */
 (function(){var st=document.createElement("style");st.textContent=
 "button.done-note.locked,.done-note.locked{background:#fff4d6!important;border:1.5px solid #d97706!important;color:#7c2d12!important;-webkit-text-fill-color:#7c2d12!important;border-radius:20px!important;padding:16px 18px!important;font-weight:800!important;line-height:1.55!important;box-shadow:0 10px 24px rgba(217,119,6,.22)!important;opacity:1!important;width:100%!important;text-align:center!important}"
 +"html[data-theme=dark] button.done-note.locked,html[data-theme=dark] .done-note.locked{background:#3a2a10!important;border-color:#f59e0b!important;color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}";
 document.head.appendChild(st);})();
 
-/* eye223: distance between grammar card and first lesson + between lesson boxes (Nicolas asked to keep) */
+/* eye223: distance between grammar card and first lesson + between lesson boxes (kept) */
 (function(){var st=document.createElement("style");st.textContent=
 ".grammar-entry+ol.lessons{margin-top:26px!important}ol.lessons{display:flex!important;flex-direction:column!important;gap:18px!important}";
 document.head.appendChild(st);})();
@@ -558,3 +557,15 @@ document.head.appendChild(st);})();
 (function(){var st=document.createElement("style");st.textContent=".checkbtn{color:transparent!important;-webkit-text-fill-color:transparent!important}.checkbtn.on{background:#fff!important;border:3px solid #16a34a!important;color:#16a34a!important;-webkit-text-fill-color:#16a34a!important;font-size:26px!important;font-weight:900!important;box-shadow:0 2px 10px rgba(22,163,74,.35)!important}html[data-theme=dark] .checkbtn{color:transparent!important;-webkit-text-fill-color:transparent!important}html[data-theme=dark] .checkbtn.on{background:#052e16!important;border-color:#4ade80!important;color:#4ade80!important;-webkit-text-fill-color:#4ade80!important}";document.head.appendChild(st);})();
 /* eye226: lesson cards clearly visible */
 (function(){var st=document.createElement("style");st.textContent=".lessonrow{background:#fff!important;border:1.5px solid #b9c4e4!important;box-shadow:0 4px 16px rgba(16,26,77,.10)!important;opacity:1!important}html[data-theme=dark] .lessonrow{background:#1c1c22!important;border-color:#4b5568!important;box-shadow:0 4px 16px rgba(0,0,0,.45)!important}";document.head.appendChild(st);})();
+
+/* eye227: A1/A2 selected glowing green, both themes; unselected readable */
+(function(){var st=document.createElement("style");st.textContent=
+".levelcard[aria-pressed=true]{background:linear-gradient(135deg,#22b14c,#15803d)!important;background-color:#16a34a!important;border:3px solid #4ade80!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 0 3px rgba(74,222,128,.45),0 0 26px rgba(34,197,94,.75),0 14px 34px rgba(22,163,74,.35)!important;opacity:1!important}"
++".levelcard[aria-pressed=true] *{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}"
++".levelcard[aria-pressed=false]{opacity:1!important}"
++"html[data-theme=dark] .levelcard[aria-pressed=true]{background:linear-gradient(135deg,#22b14c,#14532d)!important;border-color:#4ade80!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 0 3px rgba(74,222,128,.5),0 0 30px rgba(34,197,94,.85)!important}"
++"html[data-theme=dark] .levelcard[aria-pressed=true] *{color:#fff!important;-webkit-text-fill-color:#fff!important}"
++".speak-levels button[aria-pressed=true]{background:#16a34a!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 0 18px rgba(34,197,94,.8)!important}";
+document.head.appendChild(st);})();
+/* eye227: keyboard activation for href-less buy buttons */
+document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var a=e.target.closest&&e.target.closest(".buy-btn,.buybar-btn,.activate-buy-again");if(a){e.preventDefault();a.click();}});

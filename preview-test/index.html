@@ -1550,7 +1550,7 @@ button.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile.tile,button.cat.ca
 <header class="top wrap" style="background:linear-gradient(180deg,#081233 0%,#0d1847 58%,#16235c 100%);opacity:1;visibility:visible">
   <div class="toprow">
     <div class="brandrow">
-      <span class="logo-mark" role="img" aria-label="საფრანგეთის დროშა"></span>
+      <span class="logo-mark" role="img" aria-label="Parlez français logo"></span>
       <p class="brand" style="color:#ffffff;opacity:1;visibility:visible">Parlez <span class="red" style="color:#ff3b2f;opacity:1;visibility:visible">français</span></p>
       <span class="brand-divider" aria-hidden="true"></span>
       <span class="brand-level" id="brand-sub" style="color:#d9def6;opacity:1;visibility:visible">A1–A2</span>
@@ -25440,17 +25440,18 @@ function cellEn(cell){
   c=(kept.length?kept[0]:'').trim();
   return TITLE_EN[c]||c;
 }
-/* Admin preview: only inside the Muse preview. Never on the public
-   customer version (GitHub Pages or a public /s/ share link), where
-   the toggle is not rendered and cannot unlock anything. */
-var ADMIN_PREVIEW_ALLOWED = !/github\.io$/i.test(location.hostname) && location.pathname.indexOf('/s/')!==0;
+/* Creator preview (eye227): strictly gated to the signed-in creator
+   account (Supabase is_creator, set by pf-auth as window.PF_CREATOR).
+   Signed-out visitors and customers can never see or use the toggle,
+   on any hostname. Creator access itself comes from the server. */
+function adminPreviewAllowed(){ return window.PF_CREATOR===true; }
 /* Customer view shows the exact locked site a buyer sees before
    purchase: it temporarily ignores both Admin preview and any
    licence saved on this device, without deleting either, so
    switching back restores full access at once. */
 function effectiveUnlocked(){
-  if(ADMIN_PREVIEW_ALLOWED&&state.customerView)return false;
-  return window.PF_SERVER_ENTITLED===true || (ADMIN_PREVIEW_ALLOWED && state.adminPreview);
+  if(adminPreviewAllowed()&&state.customerView)return false;
+  return window.PF_SERVER_ENTITLED===true || (adminPreviewAllowed() && state.adminPreview);
 }
 /* One toggle with both views side by side, inside settings only —
    no admin bar taking page space. */
@@ -25490,8 +25491,8 @@ var state = {
   bank:{words:{query:'',hideKa:false},sentences:{query:'',hideKa:false}},
   flash:null,           /* {groupId,order,index,flipped,knownCount} */
   dialogue:{rolePlay:false,revealed:{},playingAll:false,openCase:0}, dialogueQuery:'', unlocked:false, licenseKey:'',
-  /* Starts locked, like a customer; settings can switch to Admin
-     preview (full course) and back. Never available on public. */
+  /* Starts locked, like a customer; only the signed-in creator
+     account can switch views in settings. Never for customers. */
   adminPreview:false, customerView:false,
   speak:null, grammarQuery:'', grammarLevel:'all', grammarOpen:{'lesson-1':true}, audioErrorFr:null,
   srs:{}, mistakes:[], activity:{}, exam:null, challengeDone:{}, achieve:null
@@ -27399,7 +27400,7 @@ function buyStepsHtml(){
 /* Once unlocked (licence key or Admin preview), every buy/pricing prompt
    disappears and only this small full-access status is shown instead. */
 function unlockedStatusHtml(){
-  var admin=!state.unlocked&&ADMIN_PREVIEW_ALLOWED&&state.adminPreview;
+  var admin=!state.unlocked&&adminPreviewAllowed()&&state.adminPreview;
   return '<section class="unlocked-status" role="status"><span class="us-ic" aria-hidden="true">'+icon('check',18)+'</span><span>'
     +'<b>'+(admin?tx('Admin preview — სრული კურსი გახსნილია','Admin preview — full access is active'):tx('სრული კურსი გახსნილია','Full access is active'))+'</b>'
     +'<span class="us-sub">'+tx('კურსი გახსნილია — ყველა გაკვეთილი, დიალოგი, სიტყვა და ფრაზა ხელმისაწვდომია.','The course is unlocked — every lesson, dialogue, word and sentence is available.')+'</span>'
@@ -27575,7 +27576,7 @@ function lockView(tab){
   h+='<h1 class="page">'+esc(titles[tab]||t('lockedTitle'))+'</h1>';
   h+=sectionBenefitHtml(tab);
   h+='<div style="margin-top:20px">'+lockedPreviewHtml(tab)+'</div>';
-  h+='<a class="buy-btn" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'+tx('სრული კურსის ყიდვა Gumroad-ზე 4,99 ევროდ, ერთჯერადი გადახდით — გაიხსნება ახალ ჩანართში','Buy the full course on Gumroad for €4.99, one-time payment — opens in a new tab')+'">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+='<a class="buy-btn" role="button" tabindex="0" aria-label="'+tx('სრული კურსის ყიდვა 4,99 ევროდ, ერთჯერადი გადახდა','Buy the full course for €4.99, one-time payment')+'">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyTrustHtml();
   /* Buy steps live only in the home sales area and Add to Home Screen
      only in settings — locked tabs keep just the buy button + key box. */
@@ -27681,7 +27682,7 @@ function pricingHtml(){
   h+='<p class="price-close">'+(en
     ?'Life in France gets easier when you understand the language.<span class="dim">Start today, one small step at a time — pay once and the full course is yours.</span>'
     :'ცხოვრება საფრანგეთში უფრო მარტივი ხდება, როცა ენას იგებ. <span class="dim">დღესვე დაიწყე პატარა ნაბიჯით — ერთხელ გადაიხადე და სრული კურსი შენია.</span>')+'</p>';
-  h+='<a class="buy-btn" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'+tx('სრული კურსის ყიდვა Gumroad-ზე 4,99 ევროდ, ერთჯერადი გადახდით — გაიხსნება ახალ ჩანართში','Buy the full course on Gumroad for €4.99, one-time payment — opens in a new tab')+'">'+icon('bag',20)+t('buyNow')+'</a>';
+  h+='<a class="buy-btn" role="button" tabindex="0" aria-label="'+tx('სრული კურსის ყიდვა 4,99 ევროდ, ერთჯერადი გადახდა','Buy the full course for €4.99, one-time payment')+'">'+icon('bag',20)+t('buyNow')+'</a>';
   h+=buyTrustHtml();
   h+=buyStepsHtml();
   h+=unlockFormHtml();
@@ -29264,7 +29265,7 @@ function renderSettings(){
   var h='';
   /* Preview-only view switch: Admin preview and the locked customer
      view side by side, here in settings and nowhere on the page. */
-  if(ADMIN_PREVIEW_ALLOWED){
+  if(adminPreviewAllowed()){
     h+='<section class="setsec"><h3>'+tx('ხედი — მხოლოდ შენთვის','View — only for you')+'</h3>'+viewToggleHtml()
       +'<p class="dim" style="margin-top:10px;font-size:14px;line-height:1.5">'
       +(!effectiveUnlocked()
@@ -29375,7 +29376,7 @@ function openActivateSheet(){
   document.getElementById('activate-title').textContent=tx('კოდის გააქტიურება','Activate your key');
   document.getElementById('activate-close').setAttribute('aria-label',tx('დახურვა','Close'));
   document.getElementById('activate-body').innerHTML=unlockFormHtml('sheet-')
-    +'<a class="activate-buy-again" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer">'
+    +'<a class="activate-buy-again" role="button" tabindex="0">'
     +tx('ჯერ არ გიყიდია? იყიდე — 4,99 €','Haven’t bought it yet? Buy — €4.99')+'</a>';
   var input=document.getElementById('sheet-license-key');
   if(input&&activateKeyDraft)input.value=activateKeyDraft;
@@ -29472,7 +29473,7 @@ function renderNav(){
   document.documentElement.lang=state.lang;
   document.title=state.lang==='en'?'Parlez français A1–A2 in English':'Parlez français A1–A2 ქართულად';
   var logoMark=document.querySelector('.logo-mark');
-  if(logoMark)logoMark.setAttribute('aria-label',tx('საფრანგეთის დროშა','Flag of France'));
+  if(logoMark)logoMark.setAttribute('aria-label',tx('Parlez français logo','Parlez français logo'));
   var navs=document.querySelectorAll('nav.tabs,nav.bottom');
   for(var i=0;i<navs.length;i++)navs[i].setAttribute('aria-label',tx('მთავარი ნავიგაცია','Main navigation'));
 }
@@ -29549,8 +29550,8 @@ function renderBuyBar(){
       +'<span class="buybar-safe">'+icon('shield',24)+'<span>'
       +(en?'Secure payment':'უსაფრთხო გადახდა')
       +'</span></span>'
-      +'<a class="buybar-btn" href="https://parlezfrancais.gumroad.com/l/baifeg" target="_blank" rel="noopener noreferrer" aria-label="'
-      +(en?'Buy the full course on Gumroad for €4.99, one-time payment':'იყიდე სრული კურსი Gumroad-ზე 4,99 ევროდ, ერთჯერადი გადახდით')+'">'
+      +'<a class="buybar-btn" role="button" tabindex="0" aria-label="'
+      +(en?'Buy the full course for €4.99, one-time payment':'იყიდე სრული კურსი 4,99 ევროდ, ერთჯერადი გადახდით')+'">'
       +icon('cart',23)+'<span>'+(en?'Buy':'ყიდვა')+'</span></a>'
       +'</div>';
   positionBuyBar();
@@ -29776,7 +29777,7 @@ function saveResume(scrollOverride){
       speakFr:(state.speak&&state.speak.pool&&state.speak.pool[state.speak.index])
         ?state.speak.pool[state.speak.index].item.fr:null,
       achieveView:(state.achieve&&state.achieve.view)||null};
-    if(ADMIN_PREVIEW_ALLOWED){
+    if(adminPreviewAllowed()){
       rec.adminPreview=state.adminPreview===true;
       rec.customerView=state.customerView===true;
     }
@@ -29791,8 +29792,8 @@ function restoreResume(){
     if(!r||typeof r.at!=='number')return 0;
     var age=Date.now()-r.at;
     if(age<0||age>RESUME_WINDOW_MS)return 0;
-    if(ADMIN_PREVIEW_ALLOWED&&r.adminPreview===true){ state.adminPreview=true; state.customerView=false; }
-    else if(ADMIN_PREVIEW_ALLOWED&&r.customerView===true){ state.customerView=true; state.adminPreview=false; }
+    if(adminPreviewAllowed()&&r.adminPreview===true){ state.adminPreview=true; state.customerView=false; }
+    else if(adminPreviewAllowed()&&r.customerView===true){ state.customerView=true; state.adminPreview=false; }
     var tabs=['today','lessons','dialogues','words','sentences','speak','grammar','achieve'];
     var route=null;
     if(r.route&&tabs.indexOf(r.route.tab)>-1){
@@ -30231,7 +30232,7 @@ document.addEventListener('click',function(e){
     /* Settings-only view switch. Customer view locks the course like
        a buyer sees it before purchase; Admin preview restores full
        access. Neither touches the saved licence or progress. */
-    if(ADMIN_PREVIEW_ALLOWED){
+    if(adminPreviewAllowed()){
       var chosenView=el.getAttribute('data-view');
       if(chosenView==='customer'){ state.customerView=true; state.adminPreview=false; }
       else if(chosenView==='admin'){ state.customerView=false; state.adminPreview=true; }
@@ -30431,9 +30432,7 @@ if(resumeScrollY>0){
 .pf-auth-label{display:block;font-weight:800;margin-top:12px;font-size:14px}
 .pf-auth-label input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px 16px;border-radius:14px;border:1px solid var(--border,#cfd6ea);background:var(--surface,#fff);color:inherit;font:inherit}
 </style>
-<a id="pf-gumroad-anchor" href="https://parlezfrancais.gumroad.com/l/baifeg?wanted=true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true" tabindex="-1">ყიდვა</a>
 <script src="config.js"></script>
-<script src="https://gumroad.com/js/gumroad.js"></script>
-<script type="module" src="pf-auth.js?v=eye226x"></script>
+<script type="module" src="pf-auth.js?v=eye227x"></script>
 </body>
 </html>
