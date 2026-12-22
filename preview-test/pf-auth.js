@@ -81,8 +81,8 @@ export async function claimLicense(key) {
 }
 window.PF_CLAIM_LICENSE = async (key, prefix = "") => {
   const status = document.getElementById(prefix + "unlock-status");
-  if (!user) { openAuthModal("claim"); if (status) status.textContent = tx("ჯერ შედი Google-ით, მერე გაააქტიურე გასაღები.", "Sign in with Google first, then activate the key."); return; }
-  if (status) status.textContent = tx("გასაღები მოწმდება სერვერზე…", "Checking the key on the server…");
+  if (!user) { openAuthModal("claim"); if (status) status.textContent = tx("ჯერ შედი Google-ით, მერე გაააქტიურე კოდი.", "Sign in with Google first, then activate the key."); return; }
+  if (status) status.textContent = tx("კოდი მოწმდება…", "Checking the key on the server…");
   try {
     await claimLicense(key);
     localStorage.removeItem("pf_pending_purchase");
@@ -93,14 +93,14 @@ window.PF_CLAIM_LICENSE = async (key, prefix = "") => {
 };
 function errorText(code) {
   return {
-    license_already_claimed: tx("ეს გასაღები უკვე სხვა Google ანგარიშზეა გააქტიურებული და მეორედ აღარ მუშაობს.", "This key is already activated on another Google account and cannot be used again."),
-    invalid_license: tx("გასაღები ვერ მოიძებნა. შეამოწმე ელფოსტიდან დაკოპირებული კოდი.", "Key not found. Check the code copied from your email."),
-    refunded: tx("ეს შეძენა დაბრუნებულია, წვდომა გათიშულია.", "This purchase was refunded; access is off."),
-    chargebacked: tx("ეს შეძენა სადავოა, წვდომა გათიშულია.", "This purchase is disputed; access is off."),
+    license_already_claimed: tx("ეს კოდი უკვე სხვა Google ანგარიშზეა გააქტიურებული და მეორედ აღარ მუშაობს.", "This key is already activated on another Google account and cannot be used again."),
+    invalid_license: tx("კოდი ვერ მოიძებნა. შეამოწმე ელფოსტიდან დაკოპირებული კოდი.", "Key not found. Check the code copied from your email."),
+    refunded: tx("გადახდა დაბრუნებულია, წვდომა გათიშულია.", "This purchase was refunded; access is off."),
+    chargebacked: tx("გადახდა სადავოა, წვდომა გათიშულია.", "This purchase is disputed; access is off."),
     login_required: tx("ჯერ შედი Google-ით.", "Sign in with Google first."),
     network_error: tx("სერვერთან კავშირი ვერ დამყარდა. სცადე კიდევ ერთხელ.", "Could not reach the server. Try again."),
-    network_timeout: tx("სერვერი დიდხანს პასუხობს. სცადე კიდევ ერთხელ.", "The server took too long. Try again."),
-  }[code] || tx("ვერ მოხერხდა: ", "Failed: ") + code;
+    network_timeout: tx("სერვერი დიდხანს არ პასუხობს. ისევ სცადე.", "The server took too long. Try again."),
+  }[code] || tx("შეცდომა: ", "Failed: ") + code;
 }
 
 /* ---- Progress sync (server wins when newer; local stays as cache) ---- */
@@ -176,7 +176,7 @@ function manageHtml(){const u=esc(user?.user_metadata?.username||user?.user_meta
 <button type="button" class="pf-auth-ghost" data-pf="save-username">${tx("სახელის შენახვა","Save username")}</button>
 <label class="pf-auth-label">${tx("ახალი პაროლი","New password")}<span style="position:relative;display:block;margin-top:6px;line-height:0"><input id="pf-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო","At least 8 characters")}" style="width:100%;padding-right:52px;box-sizing:border-box;margin-top:0!important"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-password" style="position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#64748b;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></span></label>
 <button type="button" class="pf-auth-ghost" data-pf="set-password">${tx("პაროლის შეცვლა","Change password")}</button>
-<button type="button" class="pf-auth-ghost" data-pf="reset-password">${tx("პაროლის აღდგენის ბმული ელფოსტაზე","Email me a password reset link")}</button>
+<button type="button" class="pf-auth-ghost" data-pf="reset-password">${tx("პაროლის აღდგენის კოდი ელფოსტით","Email me a password reset link")}</button>
 <button type="button" class="pf-auth-ghost" data-pf="delete-account" style="color:#b91c1c;border-color:#fecaca">${tx("ანგარიშის წაშლა","Delete account")}</button>
 <p class="pf-auth-dim">${tx("წვდომა","Access")}: ${entitled?tx("სრული კურსი აქტიურია","Full course active"):tx("უფასო ვერსია","Free version")}${user?.created_at?" · "+tx("ანგარიში შექმნილია","Account created")+" "+new Date(user.created_at).toLocaleDateString():""}</p></div>`;}
 let authMode="signup";
@@ -198,7 +198,7 @@ function renderModal(msg = "", isErr = false) {
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<span style="position:relative;display:block;margin-top:6px;line-height:0"><input id="pf-login-password" type="password" autocomplete="current-password" style="width:100%;padding-right:52px;box-sizing:border-box;margin-top:0!important"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-login-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#64748b;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></span></label>
       <button type="button" class="pf-auth-primary" data-pf="email-login">${tx("შესვლა", "Sign in")}</button>
       <button type="button" data-pf="forgot-password" style="border:0;background:none;color:#1e3a8a;font-weight:800;padding:4px;cursor:pointer">${tx("დაგავიწყდა პაროლი?","Forgot password?")}</button>
-      <button type="button" class="pf-auth-ghost" data-pf="show-signup">${tx("არ გაქვს ანგარიში? შექმნა", "No account? Create one")}</button>`
+      <button type="button" class="pf-auth-ghost" data-pf="show-signup">${tx("არ გაქვს ანგარიში? შექმენი", "No account? Create one")}</button>`
       : `<p class="pf-auth-dim">${tx("ყიდვამდე ჯერ შექმენი ანგარიში. კურსი და პროგრესი შენს ანგარიშზე შეინახება.", "Create an account before buying. The course and progress will be saved to your account.")}</p>
       <label class="pf-auth-label">${tx("მომხმარებლის სახელი","Username")}<input id="pf-username" autocomplete="username"></label><label class="pf-auth-label">${tx("ელფოსტა","Email")}<input id="pf-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com"></label>
       <label class="pf-auth-label">${tx("პაროლი", "Password")}<span style="position:relative;display:block;margin-top:6px;line-height:0"><input id="pf-login-password" type="password" autocomplete="new-password" style="width:100%;padding-right:52px;box-sizing:border-box;margin-top:0!important"><button type="button" class="pf-auth-ghost" data-pf="toggle-password" data-target="pf-login-password" aria-label="${tx("პაროლის ჩვენება","Show password")}" style="position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#64748b;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg></button></span></label>
@@ -215,8 +215,8 @@ function renderModal(msg = "", isErr = false) {
     h += `<p class="pf-auth-dim">${signedInText()}</p>`;
     if (needsPassword()) h += passwordFormHtml();
     h += `<button type="button" class="pf-auth-primary" data-pf="pay">${tx("გადახდა — 4,99 €", "Pay — €4.99")}</button>
-      <p class="pf-auth-dim">${tx("გადახდა გაიხსნება ამავე საიტზე. გასაღები ელფოსტით მოვა; ერთხელ გაააქტიურე და მერე მხოლოდ ანგარიშში შესვლა იმუშავებს.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only account sign-in works.")}</p>
-      <label class="pf-auth-label">${tx("უკვე იყიდე? ლიცენზიის გასაღები", "Already bought? Licence key")}
+      <p class="pf-auth-dim">${tx("გადახდა ამავე საიტზე გაიხსნება. კოდი ელფოსტით მოგივა; ერთხელ გაააქტიურე და მერე კურსი ანგარიშში შესვლით გაიხსნება.", "Payment opens on this site. The key arrives by email; activate it once and afterwards only account sign-in works.")}</p>
+      <label class="pf-auth-label">${tx("უკვე იყიდე? ლიცენზიის კოდი", "Already bought? Licence key")}
       <input id="pf-license" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PF-XXXX-XXXX"></label>
       <button type="button" class="pf-auth-google" data-pf="claim">${tx("გააქტიურება", "Activate")}</button>${manageHtml()}
       <button type="button" class="pf-auth-ghost" data-pf="sign-out">${tx("გამოსვლა", "Sign out")}</button>`;
@@ -224,9 +224,9 @@ function renderModal(msg = "", isErr = false) {
   body.innerHTML = h;
 }
 
-function renderResetCode(msg=""){const body=document.getElementById("pf-auth-body");const title=document.getElementById("pf-auth-title");if(!body)return;title.textContent=tx("პაროლის აღდგენა","Reset password");body.innerHTML=(msg?`<p class="pf-auth-status err">${esc(msg)}</p>`:"")+`<p class="pf-auth-dim">${tx("ელფოსტაზე 6-ნიშნა კოდი გამოგეგზავნა. ჩაწერე აქ, ამავე გვერდზე.","A 6-digit code was sent to your email. Enter it here, on this same page.")}</p><label class="pf-auth-label">${tx("კოდი","Code")}<input id="pf-reset-code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"></label><label class="pf-auth-label">${tx("ახალი პაროლი","New password")}<span style="position:relative;display:block"><input id="pf-reset-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო","At least 8 characters")}" style="width:100%;padding-right:52px;box-sizing:border-box"><button type="button" data-pf="toggle-password" data-target="pf-reset-password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#94a3b8;cursor:pointer">👁</button></span></label><button type="button" class="pf-auth-primary" data-pf="reset-code">${tx("პაროლის შეცვლა","Change password")}</button>`;}
+function renderResetCode(msg=""){const body=document.getElementById("pf-auth-body");const title=document.getElementById("pf-auth-title");if(!body)return;title.textContent=tx("პაროლის აღდგენა","Reset password");body.innerHTML=(msg?`<p class="pf-auth-status err">${esc(msg)}</p>`:"")+`<p class="pf-auth-dim">${tx("ელფოსტით 6-ნიშნა კოდი გამოგიგზავნეთ. ჩაწერე აქ, ამავე გვერდზე.","A 6-digit code was sent to your email. Enter it here, on this same page.")}</p><label class="pf-auth-label">${tx("კოდი","Code")}<input id="pf-reset-code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456"></label><label class="pf-auth-label">${tx("ახალი პაროლი","New password")}<span style="position:relative;display:block"><input id="pf-reset-password" type="password" autocomplete="new-password" minlength="8" placeholder="${tx("მინიმუმ 8 სიმბოლო","At least 8 characters")}" style="width:100%;padding-right:52px;box-sizing:border-box"><button type="button" data-pf="toggle-password" data-target="pf-reset-password" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#94a3b8;cursor:pointer">👁</button></span></label><button type="button" class="pf-auth-primary" data-pf="reset-code">${tx("პაროლის შეცვლა","Change password")}</button>`;}
 function cleanEmail(v){return String(v||"").trim().toLowerCase().replace(/\s+/g,"");}
-function requireEmail(v){const email=cleanEmail(v); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error(tx("ელფოსტა არასწორადაა ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com")); return email;}
+function requireEmail(v){const email=cleanEmail(v); if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error(tx("ელფოსტა არასწორად არის ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com")); return email;}
 async function onModalClick(e) {
   const btn = e.target.closest?.("[data-pf]");
   if (!btn || busy) return;
@@ -260,7 +260,7 @@ async function onModalClick(e) {
       if(password.length<8)throw new Error(tx("პაროლი მინიმუმ 8 სიმბოლო უნდა იყოს.","Password must be at least 8 characters."));
       try{await invoke("password-reset",{action:"confirm",email:window.__pfResetEmail,code,password});}catch(e){throw new Error(tx("კოდი არასწორია ან ვადა გაუვიდა. სცადე თავიდან.","Code is wrong or expired. Try again."));}
       const {error}=await supabase.auth.signInWithPassword({email:window.__pfResetEmail,password}); if(error)throw error;
-      await refreshEntitlement(); closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი წარმატებით შეიცვალა ✓","Password changed successfully ✓"));
+      await refreshEntitlement(); closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "email-signup") {
       const email = requireEmail(document.getElementById("pf-email").value);
       const password = document.getElementById("pf-login-password").value;
@@ -275,21 +275,21 @@ async function onModalClick(e) {
       const { error } = await supabase.auth.updateUser({ password, data: { pf_password_set: true } });
       if (error) throw error;
       await refreshEntitlement();
-      window.__pfRecovery=false; closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი წარმატებით შეიცვალა ✓","Password changed successfully ✓"));
+      window.__pfRecovery=false; closeAuthModal(); window.render?.(); showSuccessToast(tx("პაროლი შეიცვალა ✓","Password changed successfully ✓"));
     } else if (action === "save-username") {
       const username=document.getElementById("pf-manage-username").value.trim(); if(!username) throw new Error(tx("ჩაწერე სახელი.","Enter a username."));
       const {data,error}=await supabase.auth.updateUser({data:{username}}); if(error)throw error; user=data.user||user; renderModal(tx("სახელი შენახულია.","Username saved."));
     } else if (action === "reset-password") {
       await invoke("password-reset",{action:"request",email:user.email}); window.__pfResetEmail=user.email; renderResetCode();
     } else if (action === "delete-account") {
-      if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად წაშლა? წვდომა და პროგრესი დაიკარგება — დააჭირე კიდევ ერთხელ","Really delete? Access and progress will be lost — tap again");return;}
+      if(btn.dataset.armed!=="1"){btn.dataset.armed="1";btn.textContent=tx("ნამდვილად გინდა წაშლა? წვდომა და პროგრესი დაიკარგება — დააჭირე კიდევ ერთხელ","Really delete? Access and progress will be lost — tap again");return;}
       await invoke("delete-account",{confirm:"DELETE"});
       await supabase.auth.signOut(); entitled=false;creator=false;user=null;window.PF_SERVER_ENTITLED=false;closeAuthModal();window.render?.();
     } else if (action === "pay") {
       openGumroadOverlay();
     } else if (action === "claim") {
       const key = document.getElementById("pf-license").value.trim();
-      if (!key) throw new Error(tx("ჩაწერე გასაღები.", "Enter the key."));
+      if (!key) throw new Error(tx("ჩაწერე კოდი.", "Enter the key."));
       await claimLicense(key);
       sessionStorage.removeItem(PENDING_BUY);
       closeAuthModal(); window.render?.();
@@ -300,7 +300,7 @@ async function onModalClick(e) {
     }
   } catch (err) {
     const keep={}; ["pf-username","pf-email"].forEach(id=>{const el=document.getElementById(id); if(el)keep[id]=el.value;});
-    const em=err.message||""; const msg=/already registered|already exists/i.test(em) ? tx("ეს ელფოსტა უკვე დარეგისტრირებულია. შედი ანგარიშში, ან დააჭირე „დაგავიწყდა პაროლი?“","This email is already registered. Sign in, or tap Forgot password?") : /invalid login credentials/i.test(em) ? tx("ელფოსტა ან პაროლი არასწორია. თუ დაგავიწყდა, დააჭირე „დაგავიწყდა პაროლი?“","Email or password is wrong. If you forgot it, tap Forgot password?") : /invalid format|Unable to validate email/i.test(em) ? tx("ელფოსტა არასწორადაა ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com") : (errorText(em) === em ? em : errorText(em));
+    const em=err.message||""; const msg=/already registered|already exists/i.test(em) ? tx("ეს ელფოსტა უკვე დარეგისტრირებულია. შედი ანგარიშში, ან დააჭირე „დაგავიწყდა პაროლი?“","This email is already registered. Sign in, or tap Forgot password?") : /invalid login credentials/i.test(em) ? tx("ელფოსტა ან პაროლი არასწორია. თუ დაგავიწყდა, დააჭირე „დაგავიწყდა პაროლი?“","Email or password is wrong. If you forgot it, tap Forgot password?") : /invalid format|Unable to validate email/i.test(em) ? tx("ელფოსტა არასწორად არის ჩაწერილი. მაგალითად: name@gmail.com","Email is written incorrectly. Example: name@gmail.com") : (errorText(em) === em ? em : errorText(em));
     if(/already registered|already exists/i.test(em)) authMode="login";
     renderModal(msg, true);
     Object.entries(keep).forEach(([id,v])=>{const el=document.getElementById(id); if(el)el.value=v;});
@@ -320,7 +320,7 @@ function openGumroadOverlay() {
   wrap.onclick=e=>{if(e.target===wrap)wrap.remove()};
   const launch=()=>{
     Paddle.Initialize({token:"live_e67616cc68256b5a2816d188764",eventCallback:e=>{
-      if(e.name==="checkout.completed") alert(tx("გადახდა მიღებულია. აქტივაციის კოდი ელფოსტაზე გამოგეგზავნება.","Payment received. Activation code will be emailed."));
+      if(e.name==="checkout.completed") alert(tx("გადახდა მიღებულია. აქტივაციის კოდი ელფოსტით გამოგეგზავნება.","Payment received. Activation code will be emailed."));
     }});
     Paddle.Checkout.open({
       items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],
@@ -351,7 +351,7 @@ function renderAccount() {
   host.innerHTML = `<h3>${tx("ანგარიში", "Account")}</h3>` + (user
     ? `<p class="dim" style="font-size:14px;line-height:1.5">${signedInText()}${creator ? " · " + tx("შემქმნელი — სრული წვდომა გადახდის გარეშე", "Creator — full access without paying") : entitled ? " · " + tx("სრული წვდომა აქტიურია", "Full access active") : ""}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის მართვა", "Manage account")}</button><button type="button" class="pill" data-pf-settings="sign-out">${tx("გამოსვლა", "Sign out")}</button></div>`
-    : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შექმენი ანგარიში ან შედი, რომ კურსი და პროგრესი შენს ანგარიშზე შეინახოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
+    : `<p class="dim" style="font-size:14px;line-height:1.5">${tx("შექმენი ანგარიში ან შედი, რომ კურსი და პროგრესი შენს ანგარიშზე შენახული იყოს.", "Sign in with Google so the course and progress are saved to your account.")}</p>
        <div class="btnrow"><button type="button" class="pill solid" data-pf-settings="account">${tx("ანგარიშის შექმნა / შესვლა", "Create account / Sign in")}</button></div>`);
 }
 document.addEventListener("click", async (e) => {
@@ -443,7 +443,7 @@ function pfGamesHtml(){
  const set=pfMatchSetCur,ka=[...set].sort((a,b)=>a[1].localeCompare(b[1]));
  const chip=(label,attr,fr)=>{const done=pfMatchDone.has(fr),bad=pfMatchBad&&pfMatchBad.includes(fr+"|"+attr);return `<button type="button" class="pf-chip ${done?"ok":bad?"bad":pfMatchSel===fr&&attr==="fr"?"sel":""}" data-pf-match-${attr}="${fr}" ${done?"disabled":""}>${done?"✓ ":""}${label}</button>`;};
  return `<div id="pf-games-wrap"><section class="card pf-game" id="pf-games"><h2>${tx("დააკავშირე სიტყვები","Match the words")}</h2><div class="pf-bar"><i style="width:${pfMatchDone.size/6*100}%"></i></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="display:grid;gap:9px">${set.map(([fr])=>chip(fr,"fr",fr)).join("")}</div><div style="display:grid;gap:9px">${ka.map(([fr,k])=>chip(k,"ka",fr)).join("")}</div></div><p style="font-weight:900">${pfMatchDone.size}/6 ${pfMatchDone.size===6?"":""}</p><button type="button" class="pill solid" data-pf-match-next="1">${tx("შემდეგი სიტყვები →","Next words →")}</button>
- </section><section class="card pf-game" id="pf-missing" style="margin-top:20px;position:relative"><button type="button" class="pill" data-pf-missing-say="1" style="position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;background:#dbeafe;color:#172554;border:0;font-size:24px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" style="width:30px!important;height:30px!important;flex:none" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="#172554"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><h2 style="font-size:24px;margin:0 64px 8px 0">${tx("შეავსე გამოტოვებული სიტყვა","Missing word")}</h2><p class="dim" style="margin:0 0 14px">${pfMissCur.ka}</p><p style="font-size:24px;font-weight:900;line-height:1.35;margin:0 0 18px;color:${pfMissState==="ok"?"#16a34a":"#172554"}">${pfMissState==="ok"?pfMissCur.full:pfMissCur.sentence}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${pfMissCur.options.map(w=>`<button type="button" class="pf-chip pf-word ${pfMissState&&w===pfMissCur.ans?"ok":pfMissState==="bad:"+w?"bad":""}" data-pf-missing="${w}">${w}</button>`).join("")}</div><p style="font-weight:900;min-height:24px;margin:14px 0 10px;line-height:1.4;color:${pfMissState==="ok"?"#16a34a":"#dc2626"}">${pfMissState.startsWith("bad")?tx("სცადე კიდევ.","Try again."):""}</p><button type="button" class="pill solid" data-pf-missing-next="1">${tx("შემდეგი წინადადება →","Next sentence →")}</button>${!pfMissShowKa?`<button type="button" class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:800;padding:10px 20px;font-size:15px;margin-top:10px" data-pf-missing-ka="1">${tx("თარგმანი","Translation")}</button>`:""}${pfMissShowKa?`<div class="pf-box ok" style="margin:14px 0 0">${pfMissCur.sentence.replace("___",pfMissCur.ans)}<br>${pfMissCur.ka}</div>`:""}</section></div>`;
+ </section><section class="card pf-game" id="pf-missing" style="margin-top:20px;position:relative"><button type="button" class="pill" data-pf-missing-say="1" style="position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;background:#dbeafe;color:#172554;border:0;font-size:24px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" style="width:30px!important;height:30px!important;flex:none" viewBox="0 0 24 24" fill="none" stroke="#172554" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="#172554"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><h2 style="font-size:24px;margin:0 64px 8px 0">${tx("ჩასვი გამოტოვებული სიტყვა","Missing word")}</h2><p class="dim" style="margin:0 0 14px">${pfMissCur.ka}</p><p style="font-size:24px;font-weight:900;line-height:1.35;margin:0 0 18px;color:${pfMissState==="ok"?"#16a34a":"#172554"}">${pfMissState==="ok"?pfMissCur.full:pfMissCur.sentence}</p><div style="display:flex;gap:8px;flex-wrap:wrap">${pfMissCur.options.map(w=>`<button type="button" class="pf-chip pf-word ${pfMissState&&w===pfMissCur.ans?"ok":pfMissState==="bad:"+w?"bad":""}" data-pf-missing="${w}">${w}</button>`).join("")}</div><p style="font-weight:900;min-height:24px;margin:14px 0 10px;line-height:1.4;color:${pfMissState==="ok"?"#16a34a":"#dc2626"}">${pfMissState.startsWith("bad")?tx("სცადე კიდევ.","Try again."):""}</p><button type="button" class="pill solid" data-pf-missing-next="1">${tx("შემდეგი წინადადება →","Next sentence →")}</button>${!pfMissShowKa?`<button type="button" class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:800;padding:10px 20px;font-size:15px;margin-top:10px" data-pf-missing-ka="1">${tx("თარგმანი","Translation")}</button>`:""}${pfMissShowKa?`<div class="pf-box ok" style="margin:14px 0 0">${pfMissCur.sentence.replace("___",pfMissCur.ans)}<br>${pfMissCur.ka}</div>`:""}</section></div>`;
 }
 function pfMountGames(){if(!entitled||document.getElementById("pf-games")||!document.getElementById("pf-builder"))return;const b=document.getElementById("pf-builder");if(b)b.insertAdjacentHTML("afterend",pfGamesHtml());}
 new MutationObserver(pfMountGames).observe(document.body,{childList:true,subtree:true});setInterval(()=>{pfMountBuilder();pfMountGames();},800);
