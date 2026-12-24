@@ -380,38 +380,33 @@ function openPayWindow(gift=false) {
   closeAuthModal();
   let wrap=document.getElementById("pf-pay-window"); if(wrap)wrap.remove();
   wrap=document.createElement("div"); wrap.id="pf-pay-window";
-  wrap.style.cssText="position:fixed;inset:0;z-index:99999;background:#0a193c;display:flex;align-items:stretch;justify-content:center;padding:10px;box-sizing:border-box";
+  wrap.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.32);display:flex;align-items:center;justify-content:center;padding:20px 16px;box-sizing:border-box";
   const isApple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
   let method=isApple?"apple_pay":"google_pay";
   const methods={card:{label:"ბარათი",big:"ბარათით გადახდა — 4,99 €",note:"შემდეგ ეკრანზე ბარათის ნომერს, ვადას და CVC-ს შეიყვან უსაფრთხო Paddle-ის ველში."},apple_pay:{label:"Apple Pay",big:"Apple Pay",note:"ტელეფონზე გაიხსნება Apple Pay-ის ფანჯარა — დაადასტურება Face ID-ით ან თითის ანაბეჭდით."},google_pay:{label:"G Pay",big:"G Pay",note:"გაიხსნება Google Pay-ის ფანჯარა — აირჩიე ბარათი და დაადასტურე გადახდა."},paypal:{label:"PayPal",big:"PayPal",note:"გაიხსნება PayPal-ის უსაფრთხო ფანჯარა — შედი ანგარიშში და დაადასტურე გადახდა."}};
-  const btn=(m,inner)=>`<button type="button" data-method="${m}" style="height:58px;border-radius:16px;border:2px solid #d7deef;background:#fff;font-size:17px;font-weight:900;color:#101a45;cursor:pointer">${inner}</button>`;
-  wrap.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Parlez français — 4,99 €" style="background:#0a193c;border:2px dashed rgba(255,255,255,.45);border-radius:26px;overflow:hidden;width:min(460px,100%);display:flex;flex-direction:column;animation:pfPop .28s cubic-bezier(.2,.9,.25,1.15)">
-   <div style="display:flex;align-items:center;gap:12px;padding:16px 18px;color:#fff">
-     <span style="flex:1;min-width:0"><b style="display:block;font-size:19px">Parlez <span style="color:#fb7185">français</span></b><small style="opacity:.85;font-weight:700">${gift?tx("საჩუქარი მეგობრისთვის","Gift for a friend"):tx("სრული კურსი A1–A2","Full course A1–A2")}</small></span>
-     <b style="font-size:23px;color:#fbbf24">4,99 €</b>
-     <button type="button" id="pf-pay-close" aria-label="დახურვა" style="border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:38px;height:38px;font-size:19px;cursor:pointer">×</button>
-   </div>
-   <div id="pf-pay-chooser" style="flex:1;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:20px 18px 16px;color:#101a45">
-     <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px"><span style="width:34px;height:34px;border-radius:9px;background:#0a193c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:1000">P</span><b style="font-size:22px">Paddle</b>${gift?`<span style="background:#fff3cf;color:#8a5a00;border-radius:999px;padding:6px 10px;font-weight:900;font-size:13px">🎁 საჩუქარი</span>`:""}</div>
-     <label style="display:block;font-weight:800;margin-bottom:16px">${gift?tx("მეგობრის ელფოსტა","Friend's email"):"Email"}<input id="pf-pay-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" value="${gift?"":esc(user?.email||"")}" placeholder="you@example.com" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:15px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45;outline:none"></label>
-     <label style="display:block;font-weight:800;margin-bottom:16px">Country<select id="pf-pay-country" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:15px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45"><option value="FR" selected>France</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="BE">Belgium</option><option value="IT">Italy</option><option value="ES">Spain</option><option value="NL">Netherlands</option><option value="GB">United Kingdom</option><option value="US">United States</option></select></label>
-     <label style="display:block;font-weight:800;margin-bottom:20px">Postcode<input id="pf-pay-postcode" inputmode="numeric" autocomplete="off" placeholder="34000" style="display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:15px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45;outline:none"></label>
-     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${btn("card","ბარათი")}${btn("apple_pay","Apple Pay")}${btn("google_pay","<span style='color:#4285f4'>G</span> Pay")}${btn("paypal","<i style='color:#003087'>PayPal</i>")}</div>
-     <button type="button" id="pf-pay-big" style="width:100%;height:64px;margin-top:16px;border:0;border-radius:16px;background:#000;color:#fff;font-size:20px;font-weight:1000;cursor:pointer"></button>
+  const btn=(m,inner)=>`<button type="button" data-method="${m}" style="height:52px;border-radius:15px;border:2px solid #d7deef;background:#fff;font-size:16px;font-weight:900;color:#101a45;cursor:pointer;-webkit-tap-highlight-color:transparent">${inner}</button>`;
+  wrap.innerHTML=`<div role="dialog" aria-modal="true" aria-label="Parlez français — 4,99 €" style="background:#fff;border-radius:26px;overflow:hidden;width:min(420px,100%);max-height:min(720px,calc(100dvh - 40px));display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(10,25,60,.35);animation:pfPop .28s cubic-bezier(.2,.9,.25,1.15)">
+   <div id="pf-pay-chooser" style="overflow:auto;background:#fff;padding:16px 18px 14px;color:#101a45">
+     <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><span style="width:30px;height:30px;border-radius:8px;background:#0a193c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:1000">P</span><b style="font-size:20px">Paddle</b>${gift?`<span style="background:#fff3cf;color:#8a5a00;border-radius:999px;padding:5px 9px;font-weight:900;font-size:12px">🎁 საჩუქარი</span>`:""}<span style="flex:1"></span><b style="font-size:18px">4,99 €</b><button type="button" id="pf-pay-close" aria-label="დახურვა" style="border:0;background:#eef2ff;color:#101a45;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer">×</button></div>
+     <label style="display:block;font-weight:800;font-size:14px;margin-bottom:10px">${gift?tx("მეგობრის ელფოსტა","Friend's email"):"Email"}<input id="pf-pay-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" value="${gift?"":esc(user?.email||"")}" placeholder="you@example.com" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:12px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45;outline:none"></label>
+     <label style="display:block;font-weight:800;font-size:14px;margin-bottom:10px">Country<select id="pf-pay-country" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:12px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45"><option value="FR" selected>France</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="BE">Belgium</option><option value="IT">Italy</option><option value="ES">Spain</option><option value="NL">Netherlands</option><option value="GB">United Kingdom</option><option value="US">United States</option></select></label>
+     <label style="display:block;font-weight:800;font-size:14px;margin-bottom:12px">Postcode<input id="pf-pay-postcode" inputmode="numeric" autocomplete="off" placeholder="34000" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:12px;border:2px solid #d7deef;border-radius:16px;font-size:16px;background:#fff;color:#101a45;outline:none"></label>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${btn("card","ბარათი")}${btn("apple_pay","Apple Pay")}${btn("google_pay","<span style='color:#4285f4'>G</span> Pay")}${btn("paypal","<i style='color:#003087'>PayPal</i>")}</div>
+     <button type="button" id="pf-pay-big" style="width:100%;height:56px;margin-top:12px;border:0;border-radius:16px;background:#000;color:#fff;font-size:20px;font-weight:1000;cursor:pointer"></button>
      <p id="pf-pay-err" style="display:none;margin:12px 0 0;color:#b91c1c;font-weight:900"></p>
-     <div id="pf-pay-note" style="margin-top:16px;background:#fff7df;border:1px solid #f3d27a;border-radius:16px;padding:15px;color:#8a5a00;font-weight:700;line-height:1.5"></div>
-     <p style="text-align:center;color:#64748b;font-size:13px;margin:16px 0 2px">Secure checkout by <b>Paddle</b> · Paddle is the merchant of record<br>Terms · Privacy · Refund policy</p>
+     <div id="pf-pay-note" style="margin-top:10px;background:#fff7df;border:1px solid #f3d27a;border-radius:14px;padding:10px 12px;color:#8a5a00;font-weight:700;font-size:13px;line-height:1.4"></div>
+     <p style="text-align:center;color:#64748b;font-size:12px;margin:10px 0 0">Secure checkout by <b>Paddle</b> · Paddle is the merchant of record<br>Terms · Privacy · Refund policy</p>
    </div>
-   <div id="pf-pay-frame-wrap" style="display:none;flex:1;flex-direction:column;background:#fff;border-radius:24px 24px 0 0;overflow:hidden">
-     <button type="button" id="pf-pay-back" style="align-self:flex-start;margin:12px 14px 0;border:0;background:#eef2ff;color:#0a193c;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer">← ${tx("გადახდის მეთოდის შეცვლა","Change payment method")}</button>
+   <div id="pf-pay-frame-wrap" style="display:none;flex:1;min-height:0;flex-direction:column;background:#fff;overflow:hidden">
+     <div style="display:flex;align-items:center;justify-content:space-between;padding-right:12px"><button type="button" id="pf-pay-back" style="align-self:flex-start;margin:12px 14px 0;border:0;background:#eef2ff;color:#0a193c;border-radius:999px;padding:10px 14px;font-weight:900;cursor:pointer">← ${tx("გადახდის მეთოდის შეცვლა","Change payment method")}</button><button type="button" id="pf-pay-close2" aria-label="დახურვა" style="border:0;background:#eef2ff;color:#101a45;border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer;margin-top:12px">×</button></div>
      <div class="paddle-checkout-frame" style="flex:1;overflow:auto;background:#fff"></div>
    </div>
   </div>`;
   document.body.appendChild(wrap);
   const paint=()=>{wrap.querySelectorAll("[data-method]").forEach(b=>{const on=b.dataset.method===method;b.style.borderColor=on?"#0a193c":"#d7deef";b.style.background=on?"#eef2ff":"#fff";b.style.boxShadow=on?"0 0 0 1px #0a193c":"none";});wrap.querySelector("#pf-pay-big").textContent=methods[method].big;wrap.querySelector("#pf-pay-note").textContent=methods[method].note;};
-  wrap.querySelectorAll("[data-method]").forEach(b=>b.onclick=()=>{method=b.dataset.method;paint();});
+  wrap.querySelectorAll("[data-method]").forEach(b=>b.onclick=()=>{method=b.dataset.method;paint();startCheckout();});
   paint();
-  wrap.querySelector("#pf-pay-close").onclick=()=>wrap.remove();
+  wrap.querySelector("#pf-pay-close").onclick=()=>wrap.remove();wrap.querySelector("#pf-pay-close2").onclick=()=>wrap.remove();wrap.onclick=e=>{if(e.target===wrap)wrap.remove();};
   wrap.querySelector("#pf-pay-back").onclick=()=>{try{Paddle.Checkout.close()}catch{}wrap.querySelector("#pf-pay-frame-wrap").style.display="none";wrap.querySelector("#pf-pay-chooser").style.display="block";};
   const launch=(email,country,postcode)=>{
     window.__pfPayGift=gift;
@@ -421,21 +416,21 @@ function openPayWindow(gift=false) {
         try{localStorage.setItem("pf_pending_purchase","1")}catch{}window.render?.();setTimeout(()=>{window.PF_MOUNT_ACTIVATE_BOX?.();document.getElementById("pf-activate-box")?.scrollIntoView({behavior:"smooth",block:"center"})},350);}
       if(e.name==="checkout.error"){const w=document.getElementById("pf-pay-window");if(w){w.querySelector("#pf-pay-frame-wrap").style.display="none";w.querySelector("#pf-pay-chooser").style.display="block";const er=w.querySelector("#pf-pay-err");er.textContent=tx("ეს გადახდის მეთოდი ამ მოწყობილობაზე მიუწვდომელია. სხვა მეთოდი აირჩიე.","This payment method is unavailable on this device. Choose another method.");er.style.display="block";}}
     }});window.__pfPaddleInit=true;}
-    Paddle.Checkout.open({items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],customer:{email,address:{countryCode:country,postalCode:postcode}},customData:gift?{gift:"1",buyer_email:user?.email||""}:{gift:"0"},settings:{displayMode:"inline",variant:"one-page",allowedPaymentMethods:[method],frameTarget:"paddle-checkout-frame",frameInitialHeight:650,frameStyle:"width:100%;min-width:280px;background:transparent;border:none",theme:"light",locale:"en",allowLogout:false}});
+    Paddle.Checkout.open({items:[{priceId:"pri_01macc914fdzq2dzbx3w2x0m08",quantity:1}],customer:{email,address:postcode?{countryCode:country,postalCode:postcode}:{countryCode:country}},customData:gift?{gift:"1",buyer_email:user?.email||""}:{gift:"0"},settings:{displayMode:"inline",variant:"one-page",allowedPaymentMethods:[method],frameTarget:"paddle-checkout-frame",frameInitialHeight:560,frameStyle:"width:100%;min-width:280px;background:transparent;border:none",theme:"light",locale:"en",allowLogout:false}});
   };
-  wrap.querySelector("#pf-pay-big").onclick=()=>{
+  const startCheckout=()=>{
     const email=(wrap.querySelector("#pf-pay-email").value||"").trim().toLowerCase().replace(/\s+/g,"");
     const country=wrap.querySelector("#pf-pay-country").value, postcode=wrap.querySelector("#pf-pay-postcode").value.trim();
-    const err=wrap.querySelector("#pf-pay-err"); const fail=m=>{err.textContent=m;err.style.display="block";};
+    const err=wrap.querySelector("#pf-pay-err"); const fail=m=>{err.textContent=m;err.style.display="block";wrap.querySelector("#pf-pay-email").focus();err.scrollIntoView({block:"nearest"});};
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email))return fail(gift?tx("მეგობრის ელფოსტა სწორად ჩაწერე.","Enter your friend's email correctly."):tx("ელფოსტა სწორად ჩაწერე.","Enter your email correctly."));
     if(gift&&user?.email&&email===user.email.toLowerCase())return fail(tx("ეს შენი ელფოსტაა. მეგობრის ელფოსტა ჩაწერე.","That is your email. Enter your friend's email."));
-    if(!postcode)return fail(tx("საფოსტო ინდექსი ჩაწერე. მაგალითად: 34000","Enter the postcode. Example: 34000"));
     err.style.display="none";
     wrap.querySelector("#pf-pay-chooser").style.display="none";
     const fw=wrap.querySelector("#pf-pay-frame-wrap");fw.style.display="flex";
     if(window.Paddle)launch(email,country,postcode);
     else{const sc=document.createElement("script");sc.src="https://cdn.paddle.com/paddle/v2/paddle.js";sc.onload=()=>launch(email,country,postcode);sc.onerror=()=>{fw.style.display="none";wrap.querySelector("#pf-pay-chooser").style.display="block";fail(tx("გადახდა ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი.","Checkout could not load. Check your connection."));};document.head.appendChild(sc);}
   };
+  wrap.querySelector("#pf-pay-big").onclick=startCheckout;
 }
 
 /* Buy interception: signed out -> small Google window first;
