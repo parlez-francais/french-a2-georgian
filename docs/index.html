@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>Parlez français — კურსი ახალ ბმულზე გადავიდა</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#f8f9fc;color:#14213d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Georgian",sans-serif}
+  main{width:min(560px,100%);background:#fff;border:1px solid #e6e9f2;border-radius:26px;padding:36px 30px;text-align:center;box-shadow:0 18px 50px rgba(20,33,61,.08)}
+  .kicker{margin:0 0 10px;color:#e86a17;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+  h1{margin:0 0 14px;font-size:30px;line-height:1.25}
+  p{margin:0 0 14px;font-size:17px;line-height:1.55;color:#3c4763}
+  a.button{display:inline-block;margin-top:10px;padding:15px 26px;border-radius:999px;background:#14213d;color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+  .small{margin-top:16px;font-size:14px;color:#7a8499}
+</style>
+<script>
+(function(){
+  var live = "https://parlezfrancais.pages.dev/";
+  var hash = window.location.hash || "";
+  // Preserve only in-app hash routes; never forward query/auth params.
+  if (hash && hash.indexOf("#/") !== 0) hash = "";
+  var target = live + hash;
+  document.addEventListener("DOMContentLoaded", function(){
+    var link = document.getElementById("go");
+    if (link) link.href = target;
+    var note = document.getElementById("note");
+    var seconds = 4;
+    var timer = setInterval(function(){
+      seconds -= 1;
+      if (note) note.textContent = "ავტომატურად გადახვალ " + seconds + " წამში…";
+      if (seconds <= 0) { clearInterval(timer); window.location.replace(target); }
+    }, 1000);
+    var cancel = document.getElementById("cancel");
+    if (cancel) cancel.addEventListener("click", function(){
+      clearInterval(timer);
+      if (note) note.textContent = "ავტომატური გადასვლა გაჩერდა.";
+      cancel.remove();
+    });
+  });
+})();
+</script>
+</head>
+<body>
+<main>
+  <p class="kicker">Parlez français</p>
+  <h1>კურსი ახალ ბმულზე გადავიდა</h1>
+  <p>გამოიყენე ახალი ბმული. იგივე ანგარიში, იგივე პრემიუმი და იგივე პროგრესი დაგხვდება.</p>
+  <p><strong>parlezfrancais.pages.dev</strong></p>
+  <a class="button" id="go" href="https://parlezfrancais.pages.dev/">ახალ საიტზე გადასვლა</a>
+  <p class="small" id="note">ავტომატურად გადახვალ 4 წამში…</p>
+  <p class="small"><a href="#" id="cancel">გაჩერება</a></p>
+</main>
+</body>
+</html>
