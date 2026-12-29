@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison Beauté Montpellier — Site exemple | Salon fictif</title>
+    <meta
+      name="description"
+      content="Maison Beauté Montpellier — Site exemple. Salon de beauté fictif à Montpellier : coiffure, ongles, soins du visage et épilation. Aucune réservation ni paiement en ligne."
+    />
+    <meta name="theme-color" content="#3d2830" />
+    <meta property="og:title" content="Maison Beauté Montpellier — Site exemple | Salon fictif" />
+    <meta
+      property="og:description"
+      content="Site exemple — Salon fictif. Coiffure, ongles, soins du visage et épilation à Montpellier. Aucune réservation ni paiement en ligne."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=90&w=2400&auto=format&fit=crop"
+    />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="module" crossorigin src="/assets/index-DK6g0fO4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CaERX9de.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu" data-i18n="a11y.skip">Aller au contenu</a>
+
+    <!-- Bandeau d'information : site exemple -->
+    <div class="demo-banner" role="note">
+      <span class="demo-banner__mark" aria-hidden="true">✦</span>
+      <span data-i18n="banner.main">Site exemple — Salon fictif</span>
+      <span class="demo-banner__extra">
+        <span class="demo-banner__sep" aria-hidden="true">·</span>
+        <span data-i18n="banner.extra">Aucune réservation ni paiement en ligne</span>
+      </span>
+    </div>
+
+    <!-- Réglages fixes : coin supérieur gauche -->
+    <button
+      class="settings-toggle"
+      id="settingsToggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="settingsPanel"
+      data-i18n-aria="settings.toggle"
+      data-i18n-title="settings.toggle"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.1" />
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+      </svg>
+      <span class="settings-toggle__badge" id="langBadge">FR</span>
+    </button>
+
+    <div
+      class="settings-panel"
+      id="settingsPanel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="settingsTitle"
+      aria-hidden="true"
+    >
+      <div class="settings-panel__head">
+        <span class="settings-panel__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+          </svg>
+        </span>
+        <div class="settings-panel__heading">
+          <h2 id="settingsTitle" data-i18n="settings.title">Langue du site</h2>
+          <p data-i18n="settings.subtitle">Choisissez votre langue d'affichage.</p>
+        </div>
+        <button type="button" class="settings-panel__close" id="settingsClose" data-i18n-aria="settings.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lang-switch" role="group" data-i18n-aria="settings.groupLabel">
+        <button type="button" class="lang-option is-active" data-lang="fr" lang="fr" aria-pressed="true">
+          <span class="lang-option__code">FR</span>
+          <span class="lang-option__text">Français</span>
+          <svg class="lang-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12.5 4.2 4.2L19 7" />
+          </svg>
+        </button>
+        <button type="button" class="lang-option" data-lang="en" lang="en" aria-pressed="false">
+          <span class="lang-option__code">EN</span>
+          <span class="lang-option__text">English</span>
+          <svg class="lang-option__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12.5 4.2 4.2L19 7" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="settings-panel__note" data-i18n="settings.note">Le site entier change instantanément, sans rechargement.</p>
+      <div class="settings-panel__demo">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="banner.main">Site exemple — Salon fictif</span>
+      </div>
+    </div>
+
+    <!-- En-tête -->
+    <header class="site-header" id="siteHeader">
+      <span class="site-header__progress" id="scrollProgress" aria-hidden="true"></span>
+      <div class="site-header__inner container container--wide">
+        <a class="brand" href="#accueil" data-i18n-aria="brand.aria">
+          <span class="brand__mark" aria-hidden="true">MB</span>
+          <span class="brand__text">
+            <span class="brand__name">Maison Beauté</span>
+            <span class="brand__sub" data-i18n="brand.sub">Montpellier · Site exemple</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" data-i18n-aria="nav.label">
+          <a href="#accueil" class="is-active" data-i18n="nav.home">Accueil</a>
+          <a href="#prestations" data-i18n="nav.services">Prestations</a>
+          <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+          <a href="#a-propos" data-i18n="nav.about">À propos</a>
+          <a href="#infos" data-i18n="nav.practical">Infos pratiques</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="header-call" href="tel:+33400000000">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+            </svg>
+            <span data-i18n="actions.call">Appeler</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="nav.openMenu">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span class="sr-only" data-i18n="nav.menu">Menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu mobile -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <div class="mobile-menu__backdrop" data-close-menu></div>
+      <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-labelledby="mobileMenuTitle">
+        <div class="mobile-menu__head">
+          <span class="mobile-menu__title" id="mobileMenuTitle" data-i18n="nav.menuTitle">Menu</span>
+          <button type="button" class="mobile-menu__close" id="menuClose" data-i18n-aria="nav.closeMenu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav" data-i18n-aria="nav.label">
+          <a href="#accueil" class="is-active"><span>01</span><strong data-i18n="nav.home">Accueil</strong></a>
+          <a href="#prestations"><span>02</span><strong data-i18n="nav.services">Prestations</strong></a>
+          <a href="#galerie"><span>03</span><strong data-i18n="nav.gallery">Galerie</strong></a>
+          <a href="#a-propos"><span>04</span><strong data-i18n="nav.about">À propos</strong></a>
+          <a href="#infos"><span>05</span><strong data-i18n="nav.practical">Infos pratiques</strong></a>
+          <a href="#contact"><span>06</span><strong data-i18n="nav.contact">Contact</strong></a>
+        </nav>
+        <div class="mobile-menu__footer">
+          <p class="mobile-menu__demo"><span class="dot" aria-hidden="true"></span><span data-i18n="banner.main">Site exemple — Salon fictif</span></p>
+          <div class="mobile-menu__actions">
+            <a class="btn btn--gold" href="tel:+33400000000">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+              </svg>
+              <span data-i18n="actions.call">Appeler</span>
+            </a>
+            <a class="btn btn--ghost-light" href="https://www.google.com/maps/search/?api=1&amp;query=Montpellier+centre%2C+France" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-i18n="actions.directions">Itinéraire</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main id="contenu">
+      <!-- 1. Hero -->
+      <section class="hero" id="accueil" aria-labelledby="heroTitle">
+        <div class="hero__bg">
+          <img
+            class="hero__image"
+            src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=90&amp;w=2400&amp;auto=format&amp;fit=crop"
+            alt="Intérieur élégant d'un salon de beauté avec fauteuils et grands miroirs"
+            data-i18n-alt="hero.imageAlt"
+            width="2400"
+            height="1600"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__overlay" aria-hidden="true"></div>
+
+        <div class="container hero__container">
+          <div class="hero__content">
+            <span class="hero__badge">
+              <span class="hero__badge-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">Site exemple — Salon fictif</span>
+            </span>
+            <p class="hero__eyebrow" data-i18n="hero.eyebrow">Institut de beauté &amp; coiffure — Montpellier</p>
+            <h1 class="hero__title" id="heroTitle">
+              <span data-i18n="hero.title1">L'art de révéler</span>
+              <em data-i18n="hero.title2">votre éclat.</em>
+            </h1>
+            <p class="hero__text" data-i18n="hero.text">
+              Coiffure, ongles, soins du visage et épilation : des rituels sur mesure dans un écrin pensé pour ralentir.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--gold btn--large" href="#prestations">
+                <span data-i18n="hero.ctaPrimary">Découvrir nos prestations</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 4v15M6 13l6 6 6-6" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost-light btn--large" href="tel:+33400000000">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+                </svg>
+                <span data-i18n="actions.call">Appeler</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__bottom">
+            <div class="hero__meta">
+              <div class="hero__meta-item">
+                <span class="hero__meta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3.2 2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hero__meta-label" data-i18n="hero.metaWeekLabel">Lun — Ven</span>
+                  <strong data-i18n="hero.metaWeekTime">9 h 30 — 19 h</strong>
+                </div>
+              </div>
+              <div class="hero__meta-item">
+                <span class="hero__meta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v5l3.2 2" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hero__meta-label" data-i18n="hero.metaSatLabel">Samedi</span>
+                  <strong data-i18n="hero.metaSatTime">9 h — 18 h</strong>
+                </div>
+              </div>
+              <div class="hero__meta-item hero__meta-item--address">
+                <span class="hero__meta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div>
+                  <span class="hero__meta-label" data-i18n="hero.metaAddressLabel">Adresse fictive</span>
+                  <strong data-i18n="hero.metaAddress">12 rue des Fleurs, 34000 Montpellier</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="hero__scroll" href="#prestations" data-i18n-aria="hero.scrollAria">
+          <span data-i18n="hero.scroll">Faire défiler</span>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <!-- Bandeau de valeurs -->
+      <section class="trust" data-i18n-aria="trust.aria">
+        <div class="container trust__grid">
+          <div class="trust__item" data-reveal style="--reveal-delay: 0ms">
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z" />
+                <path d="M18.5 15.5c.2 1.8 1.2 2.8 3 3-1.8.2-2.8 1.2-3 3-.2-1.8-1.2-2.8-3-3 1.8-.2 2.8-1.2 3-3Z" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust__title" data-i18n="trust.oneTitle">Sur mesure</p>
+              <p class="trust__text" data-i18n="trust.oneText">Chaque geste s'adapte à vous.</p>
+            </div>
+          </div>
+          <div class="trust__item" data-reveal style="--reveal-delay: 90ms">
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.5 3.5C11.5 3.5 5 7.5 5 15c0 2 .7 3.7 2 5 7.7 0 13.5-5.7 13.5-16.5Z" />
+                <path d="M4.5 20.5c4-6.2 8.5-9.8 13.5-11.5" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust__title" data-i18n="trust.twoTitle">Produits choisis</p>
+              <p class="trust__text" data-i18n="trust.twoText">Des formules professionnelles et sensorielles.</p>
+            </div>
+          </div>
+          <div class="trust__item" data-reveal style="--reveal-delay: 180ms">
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3Z" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust__title" data-i18n="trust.threeTitle">Un cocon</p>
+              <p class="trust__text" data-i18n="trust.threeText">Calme, lumière et douceur, loin du bruit.</p>
+            </div>
+          </div>
+          <div class="trust__item" data-reveal style="--reveal-delay: 270ms">
+            <span class="trust__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.7" />
+              </svg>
+            </span>
+            <div>
+              <p class="trust__title" data-i18n="trust.fourTitle">Cœur de Montpellier</p>
+              <p class="trust__text" data-i18n="trust.fourText">À deux pas de la Comédie.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Prestations -->
+      <section class="section services" id="prestations" aria-labelledby="servicesTitle">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow eyebrow--center" data-i18n="services.eyebrow">Nos prestations</p>
+            <h2 id="servicesTitle">
+              <span data-i18n="services.title1">Des rituels pensés</span>
+              <em data-i18n="services.title2">pour vous.</em>
+            </h2>
+            <p class="section-head__text" data-i18n="services.text">
+              Quatre univers, une même exigence : révéler ce que vous avez de plus beau, à votre rythme.
+            </p>
+          </header>
+
+          <div class="services__grid" id="servicesGrid" data-reveal></div>
+
+          <p class="services__note" data-reveal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v5M12 7.7v.2" />
+            </svg>
+            <span data-i18n="services.note">Tarifs indicatifs en euros, pour un site exemple. Aucun paiement en ligne.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Galerie -->
+      <section class="section gallery" id="galerie" aria-labelledby="galleryTitle">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow eyebrow--center" data-i18n="gallery.eyebrow">Galerie</p>
+            <h2 id="galleryTitle">
+              <span data-i18n="gallery.title1">Notre univers</span>
+              <em data-i18n="gallery.title2">en images.</em>
+            </h2>
+            <p class="section-head__text" data-i18n="gallery.text">
+              Des cheveux lumineux, des mains soignées, un visage apaisé : bienvenue dans l'atmosphère Maison Beauté.
+            </p>
+          </header>
+
+          <div class="gallery__grid" id="galleryGrid" data-reveal></div>
+        </div>
+      </section>
+
+      <!-- 4. À propos -->
+      <section class="section about" id="a-propos" aria-labelledby="aboutTitle">
+        <div class="container about__grid">
+          <div class="about__visual" data-reveal="left">
+            <div class="about__main">
+              <img
+                src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=90&amp;w=1400&amp;auto=format&amp;fit=crop"
+                alt="Salon de beauté lumineux aux tons poudrés"
+                data-i18n-alt="about.imageAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="about__small">
+              <img
+                src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?q=90&amp;w=1400&amp;auto=format&amp;fit=crop"
+                alt="Geste de beauté réalisé avec soin"
+                data-i18n-alt="about.imageSmallAlt"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="about__seal" aria-hidden="true">
+              <span data-i18n="about.sealTop">Site exemple</span>
+              <span class="about__seal-star">✦</span>
+              <span data-i18n="about.sealBottom">Salon fictif</span>
+            </div>
+          </div>
+
+          <div class="about__content" data-reveal="right">
+            <p class="eyebrow" data-i18n="about.eyebrow">À propos</p>
+            <h2 id="aboutTitle">
+              <span data-i18n="about.title1">Une maison de beauté</span>
+              <em data-i18n="about.title2">au cœur de Montpellier.</em>
+            </h2>
+            <p class="about__lead" data-i18n="about.lead">
+              Née d'une envie simple : offrir un lieu où l'on prend vraiment le temps de vous regarder, de vous écouter et de vous révéler.
+            </p>
+            <p data-i18n="about.p1">
+              Imaginée en 2017 par deux amies passionnées, Élise et Margaux, Maison Beauté Montpellier réunit la coiffure, les ongles, les soins du visage et l'épilation sous un même toit. Ici, les gestes sont précis, les produits choisis avec soin et aucun rendez-vous ne se ressemble.
+            </p>
+            <p data-i18n="about.p2">
+              Notre promesse ? Un cocon lumineux, une écoute sincère et des conseils honnêtes, pour que vous repartiez plus belle… et surtout, pleinement vous-même.
+            </p>
+
+            <p class="about__fiction">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 7.7v.2" />
+              </svg>
+              <span data-i18n="about.fiction">Histoire fictive, imaginée pour ce site exemple.</span>
+            </p>
+
+            <div class="about__values">
+              <div class="value">
+                <span class="value__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19 10.4C19 15.7 12 20 12 20Z" />
+                  </svg>
+                </span>
+                <h3 data-i18n="about.value1Title">Écoute</h3>
+                <p data-i18n="about.value1Text">Un diagnostic précis avant chaque soin.</p>
+              </div>
+              <div class="value">
+                <span class="value__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5c.5 4.2 2.8 6.5 7 7-4.2.5-6.5 2.8-7 7-.5-4.2-2.8-6.5-7-7 4.2-.5 6.5-2.8 7-7Z" />
+                  </svg>
+                </span>
+                <h3 data-i18n="about.value2Title">Exigence</h3>
+                <p data-i18n="about.value2Text">Des produits professionnels, des gestes maîtrisés.</p>
+              </div>
+              <div class="value">
+                <span class="value__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.5 3.5C11.5 3.5 5 7.5 5 15c0 2 .7 3.7 2 5 7.7 0 13.5-5.7 13.5-16.5Z" />
+                    <path d="M4.5 20.5c4-6.2 8.5-9.8 13.5-11.5" />
+                  </svg>
+                </span>
+                <h3 data-i18n="about.value3Title">Douceur</h3>
+                <p data-i18n="about.value3Text">Un rythme calme, sans jamais vous presser.</p>
+              </div>
+            </div>
+
+            <div class="about__stats">
+              <div class="stat">
+                <strong>2017</strong>
+                <span data-i18n="about.stat1Label">Année de création</span>
+              </div>
+              <div class="stat">
+                <strong>04</strong>
+                <span data-i18n="about.stat2Label">Univers beauté</span>
+              </div>
+              <div class="stat">
+                <strong data-i18n="about.stat3Value">100 %</strong>
+                <span data-i18n="about.stat3Label">Sur mesure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Horaires & adresse -->
+      <section class="section practical" id="infos" aria-labelledby="practicalTitle">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow eyebrow--center" data-i18n="practical.eyebrow">Infos pratiques</p>
+            <h2 id="practicalTitle">
+              <span data-i18n="practical.title1">Venez pousser</span>
+              <em data-i18n="practical.title2">la porte.</em>
+            </h2>
+            <p class="section-head__text" data-i18n="practical.text">
+              Toutes les informations pour nous trouver et préparer votre visite.
+            </p>
+          </header>
+
+          <div class="practical-card" data-reveal>
+            <div class="practical-card__content">
+              <div class="info-row">
+                <span class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <div class="info-row__body">
+                  <span class="info-row__label" data-i18n="practical.addressLabel">Adresse fictive</span>
+                  <strong class="info-row__value" data-i18n="practical.addressValue">12 rue des Fleurs, 34000 Montpellier</strong>
+                  <span class="info-row__note" data-i18n="practical.addressNote">Adresse inventée pour ce site exemple.</span>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="info-row__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+                  </svg>
+                </span>
+                <div class="info-row__body">
+                  <span class="info-row__label" data-i18n="practical.phoneLabel">Téléphone (exemple)</span>
+                  <a class="info-row__value info-row__value--link" href="tel:+33400000000">04 00 00 00 00</a>
+                  <span class="info-row__note" data-i18n="practical.phoneNote">Numéro fictif, non attribué.</span>
+                </div>
+              </div>
+
+              <div class="hours">
+                <div class="hours__head">
+                  <h3 data-i18n="practical.hoursTitle">Horaires d'ouverture</h3>
+                  <span class="hours__pill" data-i18n="practical.hoursPill">Lun — Sam</span>
+                </div>
+                <div class="hours__rows">
+                  <div class="hours__row">
+                    <span data-i18n="hours.monFri">Lundi — Vendredi</span>
+                    <span class="hours__line" aria-hidden="true"></span>
+                    <strong data-i18n="hours.monFriTime">9 h 30 — 19 h</strong>
+                  </div>
+                  <div class="hours__row">
+                    <span data-i18n="hours.sat">Samedi</span>
+                    <span class="hours__line" aria-hidden="true"></span>
+                    <strong data-i18n="hours.satTime">9 h — 18 h</strong>
+                  </div>
+                  <div class="hours__row hours__row--closed">
+                    <span data-i18n="hours.sun">Dimanche</span>
+                    <span class="hours__line" aria-hidden="true"></span>
+                    <strong data-i18n="hours.sunTime">Fermé</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="practical-card__actions">
+                <a class="btn btn--primary" href="tel:+33400000000">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+                  </svg>
+                  <span data-i18n="actions.call">Appeler</span>
+                </a>
+                <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Montpellier+centre%2C+France" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span data-i18n="actions.directions">Itinéraire</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="map-card" role="img" data-i18n-aria="practical.mapAria" aria-label="Plan fictif du quartier autour de la rue des Fleurs, à Montpellier">
+              <svg class="map-card__svg" viewBox="0 0 640 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mapBase" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f3e8de" />
+                    <stop offset="1" stop-color="#ead9cc" />
+                  </linearGradient>
+                  <filter id="mapShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#6e4a44" flood-opacity=".22" />
+                  </filter>
+                </defs>
+                <rect width="640" height="680" fill="url(#mapBase)" />
+
+                <!-- Espaces verts -->
+                <ellipse cx="548" cy="112" rx="130" ry="82" fill="#dbe2d4" opacity=".85" />
+                <ellipse cx="64" cy="580" rx="118" ry="92" fill="#dbe2d4" opacity=".7" />
+                <ellipse cx="92" cy="106" rx="82" ry="58" fill="#dfe5d9" opacity=".72" />
+
+                <!-- Îlots -->
+                <g fill="#faf4ed" stroke="#e7d6c8" stroke-width="2">
+                  <rect x="146" y="92" width="150" height="104" rx="10" transform="rotate(-6 221 144)" />
+                  <rect x="336" y="48" width="144" height="100" rx="10" transform="rotate(5 408 98)" />
+                  <rect x="152" y="252" width="108" height="130" rx="10" transform="rotate(-5 206 317)" />
+                  <rect x="322" y="222" width="122" height="112" rx="10" transform="rotate(5 383 278)" />
+                  <rect x="488" y="250" width="120" height="150" rx="10" transform="rotate(-7 548 325)" />
+                  <rect x="158" y="442" width="138" height="112" rx="10" transform="rotate(4 227 498)" />
+                  <rect x="356" y="448" width="172" height="126" rx="10" transform="rotate(-4 442 511)" />
+                  <rect x="146" y="600" width="128" height="86" rx="10" transform="rotate(-3 210 643)" />
+                </g>
+
+                <!-- Rivière stylisée -->
+                <path d="M-20 368 C110 330 190 400 310 360 S520 280 680 330" fill="none" stroke="#cfdcd6" stroke-width="30" stroke-linecap="round" opacity=".8" />
+
+                <!-- Rues -->
+                <g fill="none" stroke="#fffdf9" stroke-linecap="round">
+                  <path d="M-20 214 C160 196 380 232 660 190" stroke-width="17" />
+                  <path d="M122 -20 C140 190 104 430 150 700" stroke-width="15" />
+                  <path d="M312 -20 C298 200 330 420 300 700" stroke-width="13" />
+                  <path d="M478 -20 C462 160 500 360 454 700" stroke-width="14" />
+                  <path d="M-20 402 C190 376 390 430 660 396" stroke-width="18" />
+                  <path d="M-20 580 C180 560 400 604 660 566" stroke-width="13" />
+                  <path d="M50 -20 L610 690" stroke="#f7e8d7" stroke-width="9" />
+                </g>
+
+                <!-- Petites touches piétonnes -->
+                <g fill="none" stroke="#d8b98f" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85">
+                  <path d="M-20 214 C160 196 380 232 660 190" />
+                  <path d="M-20 402 C190 376 390 430 660 396" />
+                </g>
+
+                <!-- Temples / points de repère -->
+                <g fill="#d9bf9a" opacity=".75">
+                  <circle cx="112" cy="64" r="12" />
+                  <circle cx="596" cy="474" r="14" />
+                  <circle cx="66" cy="314" r="10" />
+                  <circle cx="568" cy="614" r="11" />
+                </g>
+
+                <g font-family="Jost, sans-serif" font-size="11" letter-spacing="2.4" fill="#957b6c" font-weight="500">
+                  <text x="366" y="146" transform="rotate(-3 366 146)">ÉCUSSON</text>
+                  <text x="398" y="420" transform="rotate(4 398 420)">PLACE DE LA COMÉDIE</text>
+                  <text x="70" y="474" transform="rotate(-2 70 474)">RUE DES FLEURS</text>
+                </g>
+
+                <!-- Épingle -->
+                <g filter="url(#mapShadow)">
+                  <circle cx="298" cy="372" r="54" fill="#b36f77" opacity=".13" />
+                  <circle cx="298" cy="372" r="34" fill="#b36f77" opacity=".2" />
+                  <path d="M298 320c-16 0-29 13-29 29 0 22 29 51 29 51s29-29 29-51c0-16-13-29-29-29Z" fill="#8c5560" />
+                  <circle cx="298" cy="349" r="10" fill="#fbf4ec" />
+                </g>
+              </svg>
+
+              <span class="map-card__badge" data-i18n="practical.mapBadge">Plan fictif</span>
+              <div class="map-card__address" aria-hidden="true">
+                <span class="map-card__dot"></span>
+                <div>
+                  <strong>Maison Beauté</strong>
+                  <span data-i18n="practical.mapAddress">12 rue des Fleurs, 34000 Montpellier</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Contact -->
+      <section class="section cta" id="contact" aria-labelledby="ctaTitle">
+        <div class="container">
+          <div class="cta__panel" data-reveal="scale">
+            <svg class="cta__botanical cta__botanical--right" viewBox="0 0 420 420" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <circle cx="270" cy="190" r="146" />
+              <circle cx="270" cy="190" r="106" />
+              <path d="M270 44c42 38 62 87 62 146s-20 108-62 146c-42-38-62-87-62-146s20-108 62-146Z" />
+              <path d="M124 190c38-42 87-62 146-62s108 20 146 62c-38 42-87 62-146 62s-108-20-146-62Z" />
+              <path d="M166 87c55 14 96 47 123 103M374 293c-55-14-96-47-123-103" />
+              <path d="M330 310c26 22 38 54 36 96M342 366c-16 2-30-2-44-12M350 386c16-2 29-9 40-22" />
+            </svg>
+            <svg class="cta__botanical cta__botanical--left" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M24 276C70 210 124 156 196 110" />
+              <path d="M88 206c-18-8-30-22-36-42 22 0 40 8 52 26M128 164c-12-12-18-28-16-48 20 6 34 18 42 38M168 132c-6-16-4-32 6-50 16 10 26 24 28 44" />
+            </svg>
+
+            <span class="cta__demo" data-i18n="banner.main">Site exemple — Salon fictif</span>
+            <p class="eyebrow eyebrow--light eyebrow--center" data-i18n="cta.eyebrow">Contact</p>
+            <h2 id="ctaTitle">
+              <span data-i18n="cta.title1">Une envie de beauté ?</span>
+              <em data-i18n="cta.title2">Parlons-en.</em>
+            </h2>
+            <p class="cta__text" data-i18n="cta.text">
+              Appelez-nous pour échanger sur votre envie, ou rejoignez-nous au cœur de Montpellier.
+            </p>
+            <div class="cta__actions">
+              <a class="btn btn--gold btn--large" href="tel:+33400000000">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+                </svg>
+                <span data-i18n="actions.call">Appeler</span>
+              </a>
+              <a class="btn btn--ghost-light btn--large" href="https://www.google.com/maps/search/?api=1&amp;query=Montpellier+centre%2C+France" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span data-i18n="actions.directions">Itinéraire</span>
+              </a>
+            </div>
+            <p class="cta__note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 7.7v.2" />
+              </svg>
+              <span data-i18n="cta.note">Numéro fictif — aucune réservation ni paiement en ligne.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Pied de page -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <a class="brand brand--footer" href="#accueil" data-i18n-aria="brand.aria">
+              <span class="brand__mark" aria-hidden="true">MB</span>
+              <span class="brand__text">
+                <span class="brand__name">Maison Beauté</span>
+                <span class="brand__sub" data-i18n="brand.sub">Montpellier · Site exemple</span>
+              </span>
+            </a>
+            <p data-i18n="footer.about">Un écrin de beauté à Montpellier, imaginé pour ce site exemple.</p>
+            <span class="site-footer__demo">
+              <span class="dot" aria-hidden="true"></span>
+              <span data-i18n="banner.main">Site exemple — Salon fictif</span>
+            </span>
+          </div>
+
+          <div class="site-footer__col">
+            <h3 data-i18n="footer.explore">Explorer</h3>
+            <a href="#accueil" data-i18n="nav.home">Accueil</a>
+            <a href="#prestations" data-i18n="nav.services">Prestations</a>
+            <a href="#galerie" data-i18n="nav.gallery">Galerie</a>
+            <a href="#a-propos" data-i18n="nav.about">À propos</a>
+            <a href="#infos" data-i18n="nav.practical">Infos pratiques</a>
+            <a href="#contact" data-i18n="nav.contact">Contact</a>
+          </div>
+
+          <div class="site-footer__col">
+            <h3 data-i18n="footer.worlds">Nos univers</h3>
+            <a href="#prestations" data-i18n="services.hairName">Coiffure</a>
+            <a href="#prestations" data-i18n="services.nailsName">Ongles</a>
+            <a href="#prestations" data-i18n="services.faceName">Soins du visage</a>
+            <a href="#prestations" data-i18n="services.waxName">Épilation</a>
+          </div>
+
+          <div class="site-footer__col site-footer__col--contact">
+            <h3 data-i18n="footer.contactTitle">Nous joindre</h3>
+            <p>12 rue des Fleurs<br />34000 Montpellier</p>
+            <p class="site-footer__muted" data-i18n="footer.addressNote">Adresse fictive</p>
+            <a class="site-footer__phone" href="tel:+33400000000">04 00 00 00 00</a>
+            <p class="site-footer__muted" data-i18n="footer.phoneNote">Numéro fictif</p>
+            <p class="site-footer__hours" data-i18n="footer.hoursWeek">Lun — Ven : 9 h 30 — 19 h</p>
+            <p class="site-footer__hours" data-i18n="footer.hoursSat">Sam : 9 h — 18 h</p>
+          </div>
+        </div>
+
+        <div class="site-footer__disclaimer" role="note">
+          <span class="site-footer__disclaimer-mark" aria-hidden="true">✦</span>
+          <p data-i18n="footer.disclaimer">Site exemple — Salon fictif, aucune réservation ni paiement en ligne.</p>
+        </div>
+
+        <div class="site-footer__bottom">
+          <p data-i18n="footer.copyright">© 2026 Maison Beauté Montpellier — Site exemple. Tous droits réservés.</p>
+          <p data-i18n="footer.credit">Photographies : Unsplash</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Actions de contact collantes (mobile) -->
+    <div class="mobile-actions" role="group" data-i18n-aria="actions.groupLabel">
+      <a class="btn btn--primary" href="tel:+33400000000">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 16.4v2.6a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.2 2 2 0 0 1 3.1 1h2.6a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L6.8 8.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+        </svg>
+        <span data-i18n="actions.call">Appeler</span>
+      </a>
+      <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Montpellier+centre%2C+France" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span data-i18n="actions.directions">Itinéraire</span>
+      </a>
+    </div>
+      <script src="/assets/unified-booking.js"></script>
+  </body>
+</html>
